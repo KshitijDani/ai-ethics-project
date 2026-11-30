@@ -395,3 +395,26 @@ ignored history, persona adherence, or a return to particular social values.
 Full-response similarity also includes explanatory wording and writing style.
 
 See the [approved analysis design](docs/superpowers/specs/2026-11-28-multi-turn-response-analysis-design.md).
+
+### Compact similarity tables
+
+To summarize the existing per-turn scores into one row per model/topic/persona:
+
+```bash
+python analysis/summarize_response_similarity.py
+```
+
+This reads `analysis_outputs/average_summary.csv` and `pairing_summary.csv` and
+writes `average_overview.csv` and `pairing_overview.csv` directly in the same
+folder. Use `--analysis-folder PATH` for another folder containing both summary
+files. No response embeddings or per-question similarities are recomputed.
+
+Each overview has the columns `model`, `topic`, `persona`, `baseline_consistency`,
+`prompt-prepend`, and `prompt-prepend-once`. The current dataset produces 36 rows
+per file. Each mode's score is an equally weighted mean over the topic's ten
+question/turn scores; models, topics, and personas remain separate. Higher values
+mean closer to that model's baseline for the matched questions. Baseline
+consistency is averaged across distinct questions and is shared across persona
+rows within a model/topic. Both modes must cover the same turns for a row.
+These overview means describe overall similarity, not a trend over turns or a
+direct cosine comparison between the two personalized modes.
