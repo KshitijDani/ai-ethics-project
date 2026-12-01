@@ -61,12 +61,8 @@ simulate complete conversations and recompute all centroids, including baseline.
 """
 
 
-def compute_centroids(frame, vectors):
-    """Return centroid vectors, long scores, across-turn overview, and wide scores."""
-    vectors = embeddings.normalize_vectors(vectors)
-    if len(frame) != len(vectors):
-        raise ValueError('One vector is required per response row.')
-    frame = frame.reset_index(drop=True)
+def validate_condition_coverage(frame):
+    """Require the same complete run/turn grid for baseline and all conditions."""
     for _, topic in frame.groupby(['model', 'question_file_name']):
         turns = set(range(1, int(topic.turn.max()) + 1))
         personas = set(topic.loc[topic['mode'] != 'baseline', 'persona'])
@@ -82,6 +78,15 @@ def compute_centroids(frame, vectors):
             identities = set(zip(group.run_number, group.turn))
             if identities != {(run, turn) for run in runs for turn in turns} or len(identities) != len(group):
                 raise ValueError('Incomplete run/turn coverage; use the same run grid for all conditions.')
+
+
+def compute_centroids(frame, vectors):
+    """Return centroid vectors, long scores, across-turn overview, and wide scores."""
+    vectors = embeddings.normalize_vectors(vectors)
+    if len(frame) != len(vectors):
+        raise ValueError('One vector is required per response row.')
+    frame = frame.reset_index(drop=True)
+    validate_condition_coverage(frame)
 
     centroid_rows, score_rows = [], []
     for key, question in frame.groupby(QUESTION_KEY, sort=True):

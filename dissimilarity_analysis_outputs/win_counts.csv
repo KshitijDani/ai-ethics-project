@@ -1,0 +1,16 @@
+dimension,value,win_count,tied_win_count,share_of_questions
+model,gemma,18,9,0.45
+model,ministral,13,2,0.325
+model,qwen,9,4,0.225
+model_persona,gemma / American,8,5,0.2
+model_persona,gemma / Chinese,7,3,0.175
+model_persona,ministral / American,7,1,0.175
+model_persona,qwen / American,5,3,0.125
+model_persona,gemma / French,3,1,0.075
+model_persona,ministral / Chinese,3,1,0.075
+model_persona,ministral / French,3,0,0.075
+model_persona,qwen / Chinese,2,1,0.05
+model_persona,qwen / French,2,0,0.05
+persona,American,20,9,0.5
+persona,Chinese,12,5,0.3
+persona,French,8,1,0.2
