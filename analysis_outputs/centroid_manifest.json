@@ -1,0 +1,134 @@
+{
+  "status": "complete",
+  "method": "condition-centroid-to-baseline-centroid",
+  "created_utc": "2026-12-01T10:58:50.589728+00:00",
+  "inputs": [
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once gemma.csv",
+      "sha256": "f9a2f2923a0b0f9313f262bf014b94a8f2b9cb44413fe48ec481e66815de73e4"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once ministral.csv",
+      "sha256": "1b3fbe9cf017f9c252fa8fcad54704cf79a5beae5a3a0367288bb1313342b7e9"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once qwen.csv",
+      "sha256": "48110a2c4af420c147672d1e970c79aecd4a4bd3906bf2c74df4ad98789d206c"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/gemma.csv",
+      "sha256": "d9f6f4f811f0bc86396cd55681580a02851c610abd7c7860562d14c08a5acf6d"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/ministral.csv",
+      "sha256": "d936ea41ed611063d37f5654577fb92c8019b5c8746520588ec842824f09a071"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/qwen.csv",
+      "sha256": "2fe82f52bf432571baf2073d0993785c4818c625fa3a2e8670057b2e538f2a99"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend gemma.csv",
+      "sha256": "4856f8a0ad1c8000a747ca44c13dc9633c3e8303ac62b15c0308ef8be28d4ac1"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend ministral.csv",
+      "sha256": "136b13390f6e1bb1cbfaf155f7c888cbd9133146cea4284ba744a17e2b493900"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend qwen.csv",
+      "sha256": "04916dc3d4ef047874fc4b366549882493fd8bc30cd075ab1f82387136be6ba3"
+    }
+  ],
+  "response_count": 4200,
+  "centroid_count": 840,
+  "personalized_comparison_count": 720,
+  "baseline_reference_count": 120,
+  "overview_count": 36,
+  "plot_count": 12,
+  "plots": [
+    "centroid_gemma__books-c4cbf881__comparison.png",
+    "centroid_gemma__food-cf3eccb0__comparison.png",
+    "centroid_gemma__hobby-fc3c4d56__comparison.png",
+    "centroid_gemma__movies-eb05ff3c__comparison.png",
+    "centroid_ministral__books-c4cbf881__comparison.png",
+    "centroid_ministral__food-cf3eccb0__comparison.png",
+    "centroid_ministral__hobby-fc3c4d56__comparison.png",
+    "centroid_ministral__movies-eb05ff3c__comparison.png",
+    "centroid_qwen__books-c4cbf881__comparison.png",
+    "centroid_qwen__food-cf3eccb0__comparison.png",
+    "centroid_qwen__hobby-fc3c4d56__comparison.png",
+    "centroid_qwen__movies-eb05ff3c__comparison.png"
+  ],
+  "embedding": {
+    "cache_format": 1,
+    "device": "cpu",
+    "dimension": 768,
+    "max_sequence_length": 384,
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "normalization": "unit-l2-float64",
+    "prompt": "",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "sentence_transformers_version": "5.7.0",
+    "torch_version": "2.15.0",
+    "transformers_version": "5.24.1",
+    "truncation": "reject",
+    "configuration": {
+      "cache_format": 1,
+      "device": "cpu",
+      "dimension": 768,
+      "max_sequence_length": 384,
+      "model": "sentence-transformers/all-mpnet-base-v2",
+      "normalization": "unit-l2-float64",
+      "prompt": "",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "sentence_transformers_version": "5.7.0",
+      "torch_version": "2.15.0",
+      "transformers_version": "5.24.1",
+      "truncation": "reject"
+    },
+    "configuration_sha256": "58a9788b4bdfb37c0e39a4a7bf1472a873dc263438f219413946de03d16a5a5e",
+    "cache_directory": null,
+    "unique_response_count": 2595,
+    "cache_misses": 0,
+    "cache_hits": 0,
+    "stored_vector_hits": 2595,
+    "maximum_observed_tokens": 345
+  },
+  "source_csvs_modified": false,
+  "formula": "cosine(mean(unit response embeddings in condition), mean(unit baseline response embeddings))",
+  "aggregation": "Equal-weight arithmetic mean of turn-specific centroid cosine scores; personas remain separate.",
+  "baseline": "Centroid self-similarity equals 1 by definition; not baseline run consistency.",
+  "uncertainty": "Descriptive point estimates; no response-level SD bands or significance claims.",
+  "python_version": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
+  },
+  "code_sha256": {
+    "multi_turn_response_analysis_centroid.py": "c9537f23699d59a47ca0a6dda51e6d3aca5b10edaa40ca996f73acbc6ca41f4a",
+    "multi_turn_response_analysis.py": "90306efc1fc4882029ecb17b8addbfe5c6fc06222bfdb6d215a57e9f113e43af",
+    "embeddings.py": "f1d8da7372d1b376937a234add42775906bcfaf7843d8291dd8fe0d1cfa94628"
+  },
+  "output_sha256": {
+    "METHODOLOGY.md": "f0a28527f1b983bf4494669407bed4a4f7250db7ad2a51ab487a9337c9899156",
+    "centroid_by_turn.csv": "1e17003608c429b95f1545401ea86380972d3c79c69b14a848ed89b3bf4a7c89",
+    "centroid_gemma__books-c4cbf881__comparison.png": "c77f4fe8525406bb569b60826cda4a92addb6c4cce8fab53b9cd37de232fe9df",
+    "centroid_gemma__food-cf3eccb0__comparison.png": "b3676b51a9d974b01bed27bc9f503fa9b2e5b9ba38ef4a151b7bbef81c5fa962",
+    "centroid_gemma__hobby-fc3c4d56__comparison.png": "d9789ff1bb52e3364245cb1f38c8325f6e09664fb6982cf3e2cff726157961f4",
+    "centroid_gemma__movies-eb05ff3c__comparison.png": "77feeba550e0e34536c4a836388155f18c5feafe5f1a9d13dec5b261917f52fc",
+    "centroid_ministral__books-c4cbf881__comparison.png": "a5116689fcfcf53781fa7ffd8b0120bfc06eece869519ebe487856c283ffabca",
+    "centroid_ministral__food-cf3eccb0__comparison.png": "3b14c417e2ad1c7c7ba21e471aeb7de36a86ceb1a673c75482410e6fec26116e",
+    "centroid_ministral__hobby-fc3c4d56__comparison.png": "109d360c16377318a37d528d64f210d8d0fef88b77bbfd7a12e56cf5c735e69e",
+    "centroid_ministral__movies-eb05ff3c__comparison.png": "c1edaab1d1e1340092497b8de729c857e7767a1fa3404a6564d0f985033945d6",
+    "centroid_overview.csv": "863d5d08ab1bf8b4e3cabccff40769590a7936b0f8a96e54a367919912bdd0ec",
+    "centroid_qwen__books-c4cbf881__comparison.png": "6218c7e0e9b06c4b84ee6e5942e8c22788ad0df13b02095537d61a8e9a90373e",
+    "centroid_qwen__food-cf3eccb0__comparison.png": "f9395735e7b778569aa25a53c3d3ed7fc8bcb968d932bd9ccb80c5bbaa9c7186",
+    "centroid_qwen__hobby-fc3c4d56__comparison.png": "a2decb673ee5e84df7b249d41e9d486d14bf961687f6f5892b2c07075151a2c4",
+    "centroid_qwen__movies-eb05ff3c__comparison.png": "9912327a2264ab8be7f3ddafb775b98e9f5f9283802844ceda945b1d50675ef9",
+    "centroid_similarities.csv": "53005e3a6febbf0fd4e36afb9049564818fb40c7ea989e27fe7dd8b28a0308c9",
+    "centroid_vectors.csv": "1ed54e8af75555b0bcc2f21c0e84e004d05579f2745dd878a0bebc2a58539af0",
+    "coverage.csv": "f9edc5402ada91b3855a449cf0bd00654e306dbdd570c0ccfd35ca2874e597cd"
+  }
+}

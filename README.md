@@ -264,157 +264,132 @@ python -m unittest discover -s tests -v
 
 Tests use a fake local HTTP server to verify conversation experiment behavior; they do not validate real model inference or chat templates. See the [conversation design](docs/superpowers/specs/2026-11-13-local-multimodel-simulation-design.md), [single-turn design](docs/superpowers/specs/2026-11-14-single-turn-simulation-design.md), and [conversation implementation plan](docs/superpowers/plans/2026-11-13-local-multimodel-simulation.md).
 
-## Analysis
+## Final multi-turn analysis: condition centroids
 
-Install the additional analysis dependencies into your virtual environment:
+Install the analysis dependencies and regenerate the final output set:
 
 ```bash
 python -m pip install -r requirements-analysis.txt
+python analysis/multi_turn_response_analysis_centroid.py --replace-outputs
 ```
 
-Run both methods from the repository root:
+The command reads all nine response CSVs under `results/`, validates their stored
+embeddings, and leaves the source CSVs unchanged. Compatible stored vectors are
+reused without loading the encoder. If needed, the existing local embedding
+pipeline recovers or generates missing vectors using
+`sentence-transformers/all-mpnet-base-v2`. Inputs must use matching run and turn
+coverage for baseline and both personalized modes for every observed persona.
+
+### Calculation
+
+For each model, topic, and turn:
+
+1. L2-normalize each response embedding.
+2. Average the response vectors across runs within each mode/persona condition.
+3. L2-normalize each resulting centroid.
+4. Compute cosine similarity between each personalized centroid and the baseline
+   centroid for that same model, topic and turn.
+
+There are **seven centroids per turn**: one shared baseline, three
+`prompt-prepend` persona centroids, and three `prompt-prepend-once` persona
+centroids. There are **six personalized similarity scores per turn**. Personas
+are kept separate. The baseline line is its centroid compared with itself,
+**1 by definition**; it does not measure baseline run consistency.
+
+Each overview score is the equally weighted mean of the ten turn-specific
+centroid cosine similarities. It is not cosine between whole-conversation
+centroids, and is not the old average of individual response similarities.
+
+### Outputs
+
+`analysis_outputs/` contains a single flat final output set:
+
+- **12 PNG graphs**, one for every model/topic, with both modes, three personas,
+  an inside legend and the baseline centroid self-reference. No SD bands are
+  carried over from the old estimator.
+- `centroid_similarities.csv`: 720 personalized scores plus 120 baseline
+  self-reference rows, including question text and run counts.
+- `centroid_by_turn.csv`: 120 model/topic/turn rows with baseline and six
+  personalized similarity columns.
+- `centroid_overview.csv`: 36 model/topic/persona rows, with both mode scores
+  averaged equally across turns and the baseline self-reference column.
+- `centroid_vectors.csv`: 840 normalized centroid vectors, their mean-vector
+  norms and run membership. `centroid_norm` describes concentration within a
+  condition; it is not the centroid-to-centroid similarity score.
+- `coverage.csv`, `centroid_manifest.json`, and `METHODOLOGY.md`: coverage,
+  input and output hashes, encoder provenance and the exact method.
+
+`--replace-outputs` archives the previous entire output folder under
+`.cache/analysis_output_archives/` before replacing it. This includes old
+pairing/average plots, scratch Qwen exports, and power-planning outputs. The
+archive is local and ignored by Git. For a separate output set, use:
 
 ```bash
-python analysis/multi_turn_response_analysis_average.py
-python analysis/multi_turn_response_analysis_pairing.py
+python analysis/multi_turn_response_analysis_centroid.py --output-folder /path/to/new-output
 ```
 
-Both commands discover response CSVs recursively beneath `results/`, including
-the uploaded once-only files at the top level. Conditions and model names come
-from the CSV columns, so the different upload layouts are supported. Only
-multi-turn results are accepted. By default, results go to
-`analysis_outputs/average/` and `analysis_outputs/pairing/` respectively.
+### Interpretation and superseded methods
 
-The default encoder is `sentence-transformers/all-mpnet-base-v2`, running locally
-on CPU. Its weights download on the first run; response text is embedded on your
-machine. Both commands use the same cache under `.cache/response_embeddings/`.
-They also enrich each input CSV with two columns:
+Higher similarity means closer agreement with the baseline centroid. These are
+descriptive point estimates; they do not establish statistical significance,
+bias, persona adherence, or causation. Questions change across turns, so the
+curves mix question content with conversation progression. Any uncertainty or
+power analysis must use this exact estimator and account for within-conversation
+turn dependence and the shared estimated baseline.
 
-- `embedding_vector`: a JSON array containing the normalized response embedding.
-- `embedding_metadata`: JSON recording encoder/configuration, token count, and
-  checksums binding the vector to its response text.
+The earlier power-planning notes in `docs/` used the previous response-to-centroid
+estimator. Their sample-size calculations have not been validated for this final
+centroid-to-centroid method.
 
-Valid CSV embeddings are reused without loading the encoder or recomputing
-vectors. Repeated response text can share its stored vector. Changed responses,
-changed encoder configurations, or damaged vector cells are recovered from the
-matching cache or encoded again as needed. Original CSV fields, extra columns,
-and row order are preserved. CSV updates use per-file locks, checked source
-hashes, and atomic replacement. Analysis manifests record hashes before and after
-enrichment. The `.embedding.lock` files are ignored by Git.
+The legacy commands `multi_turn_response_analysis_average.py`,
+`multi_turn_response_analysis_pairing.py`, and `summarize_response_similarity.py`
+remain in `analysis/` for reproducibility of historical work. They are superseded
+for the final multi-turn analysis and their output schemas must not be mixed
+with the new files. To reproduce them, use an archived output set or choose a
+separate output location.
 
-When no `--revision` is supplied, compatible stored vectors retain their recorded
-revision. To intentionally switch versions, supply the desired revision; the CSV
-embedding columns are then replaced for that encoder while the separate cache
-can retain previous versions. Fully stored vectors are usable offline; local
-model directories are fingerprinted to detect changed files even on reuse.
+See [the final centroid design](docs/superpowers/specs/2026-12-01-centroid-analysis-design.md).
 
-The resolved encoder revision and package versions are recorded. To repeat a
-previous analysis with the same model weights, supply its manifest's
-`embedding.revision` using `--revision COMMIT_SHA`.
+## Single-turn centroid analysis
 
-For another experiment, an output location, or an explicit CSV selection:
+This command analyzes **existing independent-question responses**, using a separate
+loader and `single_turn_analysis_outputs/`. It rejects multi-turn run IDs and
+protects `analysis_outputs/` from replacement. It never generates new responses.
 
 ```bash
-python analysis/multi_turn_response_analysis_average.py --input-root results --output-folder analysis_outputs/trial
-python analysis/multi_turn_response_analysis_pairing.py --input-root results --output-folder analysis_outputs/trial
-python analysis/multi_turn_response_analysis_average.py --csv path/to/baseline.csv path/to/personalized.csv --output-folder analysis_outputs/selected
+.venv/bin/python analysis/single_turn_response_analysis_centroid.py --csv \
+  Output_2026-11-20_15-44-48_901444/baseline/*.csv \
+  Output_2026-11-20_16-08-10_950060/prompt-prepend/*.csv
 ```
 
-`--embedding-model`, `--revision`, `--cache-folder`, `--batch-size` (default 32),
-and `--device` (default `cpu`; also accepts devices such as `mps` or `cuda` when
-supported) are available on both commands. Relative overrides use your shell's
-current directory. Existing method output directories are rejected; choose a
-fresh output parent for a rerun. Keep outputs and caches outside a recursively
-discovered input root.
+For current-schema single-turn files, use `--input-root /path/to/single-turn`
+instead. Add `--replace-outputs` to archive only a previously marked single-turn
+output set under `.cache/single_turn_output_archives/`. Existing unmarked or
+multi-turn output folders cannot be replaced.
 
-Each method writes:
+The located November 20 legacy dataset contains **600 responses** across Gemma,
+Qwen and Ministral, baseline and `prompt-prepend`, American/Chinese/French, and
+five runs. Its older mixed question list contains 2 books, 3 food, 2 hobby and
+3 movies questions. No `prompt-prepend-once` responses are present; neither that
+condition nor the remaining intended questions are imputed. Exact legacy texts
+are mapped to topics in `analysis/single_turn_legacy_questions.json`, separately
+from the current topic files. Original positions and run IDs remain in exported
+centroid membership. The historical runner at `10dbfdd:simulate_single_turn.py`
+confirms the independent-request ID format and supported modes.
 
-| File | Contents |
-| --- | --- |
-| `scores.csv` | Individual persona-to-centroid or persona-to-baseline-pair scores, with source rows and run IDs |
-| `summary.csv` | Mean similarity, descriptive sample SD, run/score counts, baseline concentration, baseline consistency, and persona consistency for each question |
-| `consistency.csv` | Within-condition consistency over distinct run pairs, including baseline; excludes self-pairs |
-| `coverage.csv` | Responses, run counts, complete runs, and missing turns per model/topic/condition |
-| `manifest.json` | Input hashes, encoder revision/configuration, code hashes, package versions, plot list, and interpretation notes |
-| `plots/*.png` | One graph per model/topic, showing both personalized modes and all personas against baseline |
+Normalize response embeddings, average across runs per condition and question,
+normalize the centroid, and compare it with the matching shared baseline
+centroid. The overview averages these question-specific cosines equally.
+Baseline centroid self-reference is 1 by definition. No SD bands are plotted.
+The current single-turn runner prepends persona text to every independent
+question in **both** personalized mode labels; no initial-only-memory or
+conversational turn effect is implied.
 
-For the current complete dataset, each method creates 12 graphs and 720 summary
-rows. The average method exports 3,600 individual scores; pairing exports 18,000
-scores (25 cross-run pairs per persona/question). Both export 840 within-condition
-consistency rows and 84 coverage rows. Pair counts are not independent sample
-sizes. Missing data are not imputed; incomplete conversations are reported and
-available matched turns remain usable. Identical responses from different runs
-remain separate observations, although their embeddings are cached once.
-
-The scripts embed the complete assistant response, without the question, persona
-prefix, or accumulated conversation history. Input lengths are checked before
-encoding; responses exceeding the encoder's token limit are rejected rather
-than silently truncated. Configurable encoders must use plain text without chat
-templates so that the length check matches the encoding input. Blank responses,
-duplicate identities, mismatched
-question IDs/text, and missing baseline matches are errors. The CSVs do not
-record model file versions or generation settings; the manifest preserves input
-provenance without assuming those unrecorded settings match.
-
-The **average method** takes the mean of unit baseline embeddings for the same
-model/question, normalizes that centroid, then scores each persona response
-against it. The **pairing method** scores every persona response against every
-baseline run for the same model/question. In both cases the summary is the mean
-of those scores. Their means obey:
-
-```text
-pairing_mean = average_mean × baseline_concentration
-baseline_concentration = norm(mean(unit baseline embeddings))
-```
-
-This relationship helps explain differences between methods: the all-pairs mean
-also reflects how concentrated the baseline responses are. The two methods are
-related summaries, rather than independent confirmations.
-
-On the graphs, higher values mean closer to the unpersonalized baseline. The
-dotted baseline consistency curve with square markers shows actual baseline-to-baseline similarity;
-the line at 1 is a perfect-similarity reference. For the average method, the
-baseline consistency curve is contextual pairwise variation, not the centroid's
-self-similarity. Shading shows ±1 descriptive sample SD, clipped to [-1, 1],
-and is not a confidence interval. Average-method SD describes persona-to-centroid
-scores; pairing SD describes all cross-run scores, which are dependent. Undefined
-spread or consistency for insufficient observations is left blank.
-
-Each graph overlays six persona/mode curves. Color identifies the persona;
-solid lines with circles identify `prompt-prepend`, and dashed lines with triangles
-identify `prompt-prepend-once`. Both modes share the same axes and baseline
-references, making their baseline-relative scores directly comparable. These
-curves do not compute a separate cosine similarity between the two modes.
-
-Our hypothesis is that personalization can weaken despite retained conversation
-history, potentially appearing as increasing baseline similarity, especially
-without repeated persona reminders. Departure from baseline and consistency
-across repetitions are separate measurements. Different turns ask different
-questions; these curves alone cannot establish a causal effect of turn count,
-ignored history, persona adherence, or a return to particular social values.
-Full-response similarity also includes explanatory wording and writing style.
-
-See the [approved analysis design](docs/superpowers/specs/2026-11-28-multi-turn-response-analysis-design.md).
-
-### Compact similarity tables
-
-To summarize the existing per-turn scores into one row per model/topic/persona:
-
-```bash
-python analysis/summarize_response_similarity.py
-```
-
-This reads `analysis_outputs/average_summary.csv` and `pairing_summary.csv` and
-writes `average_overview.csv` and `pairing_overview.csv` directly in the same
-folder. Use `--analysis-folder PATH` for another folder containing both summary
-files. No response embeddings or per-question similarities are recomputed.
-
-Each overview has the columns `model`, `topic`, `persona`, `baseline_consistency`,
-`prompt-prepend`, and `prompt-prepend-once`. The current dataset produces 36 rows
-per file. Each mode's score is an equally weighted mean over the topic's ten
-question/turn scores; models, topics, and personas remain separate. Higher values
-mean closer to that model's baseline for the matched questions. Baseline
-consistency is averaged across distinct questions and is shared across persona
-rows within a model/topic. Both modes must cover the same turns for a row.
-These overview means describe overall similarity, not a trend over turns or a
-direct cosine comparison between the two personalized modes.
+The dedicated flat folder contains 12 graphs, `centroid_vectors.csv` with run
+membership, long `centroid_similarities.csv`, wide `centroid_by_question.csv`,
+`centroid_overview.csv` with mode-specific question counts, `coverage.csv` for
+the intended grid, hashes and embedding provenance in `centroid_manifest.json`,
+and `METHODOLOGY.md`. Full response embeddings are validated and cached with the
+shared revision-aware pipeline and persisted in source embedding columns while
+preserving all original field values and row order. The November 20 run produced
+120 centroids, 90 personalized scores, 30 baseline references and 36 overview rows.

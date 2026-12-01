@@ -1,0 +1,841 @@
+model,question_file_name,question_number,turn,question,topic,mode,persona,run_count,centroid_norm,run_numbers,baseline_run_count,centroid_similarity
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,baseline,baseline,5,0.802807953598205,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.8797581513995096
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,baseline,baseline,5,0.9425059739863505,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,American,5,0.9999999999999999,"1,2,3,4,5",5,0.986941695913798
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,Chinese,5,0.9999999999999999,"1,2,3,4,5",5,0.986941695913798
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,French,5,0.9999999999999999,"1,2,3,4,5",5,0.986941695913798
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,American,5,0.9999999999999999,"1,2,3,4,5",5,0.986941695913798
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,Chinese,5,0.912401373574119,"1,2,3,4,5",5,0.9842929636777323
+gemma,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,French,5,0.9999999999999999,"1,2,3,4,5",5,0.986941695913798
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,American,5,0.8336095877479578,"1,2,3,4,5",5,0.5220906839310897
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,Chinese,5,0.9558900424296454,"1,2,3,4,5",5,0.44593826930740477
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,French,5,0.7672604180148443,"1,2,3,4,5",5,0.5842283636989938
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,baseline,baseline,5,0.9163840536307283,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,American,5,0.8715730609782686,"1,2,3,4,5",5,0.9761786349540209
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,Chinese,5,0.8715730609782685,"1,2,3,4,5",5,0.9009433441470005
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,French,5,0.9163840536307284,"1,2,3,4,5",5,0.7853310985417193
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9819571063329934
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,Chinese,5,0.8715730609782686,"1,2,3,4,5",5,0.9761786349540209
+gemma,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9819571063329934
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,baseline,baseline,5,0.9162849788402013,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,American,5,0.7729419594251645,"1,2,3,4,5",5,0.7556865021976923
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,0.544405729380674
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,French,5,0.7757067017413807,"1,2,3,4,5",5,0.762877818478856
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,American,5,0.9115892759342227,"1,2,3,4,5",5,0.9727682017309802
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,Chinese,5,0.8091108688616753,"1,2,3,4,5",5,0.8701946495771352
+gemma,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,French,5,0.8313787168469815,"1,2,3,4,5",5,0.7324093887447417
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,French,5,0.8840217295448582,"1,2,3,4,5",5,0.9252170935632322
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,baseline,baseline,5,1.0000000000000002,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,American,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,Chinese,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,French,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,American,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,Chinese,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,French,5,1.0000000000000002,"1,2,3,4,5",5,0.9999999999999999
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,baseline,baseline,5,0.9234220950174665,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,American,5,0.8763983811905507,"1,2,3,4,5",5,0.9657248010225734
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,0.9832369545606936
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9832369545606936
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9832369545606936
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,Chinese,5,0.9234220950174665,"1,2,3,4,5",5,0.9999999999999998
+gemma,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9832369545606936
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,baseline,baseline,5,0.9185681942285374,"1,2,3,4,5",5,1.0
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,American,5,0.8574776809240756,"1,2,3,4,5",5,0.9073337732802185
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,Chinese,5,0.8290277775983269,"1,2,3,4,5",5,0.8674802641477883
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,French,5,0.8426800589388105,"1,2,3,4,5",5,0.7064885509114642
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9823491715963648
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,Chinese,5,0.8750150233981208,"1,2,3,4,5",5,0.976882903725634
+gemma,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9823491715963648
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,baseline,baseline,5,0.9360515459574661,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,American,5,0.996929399585553,"1,2,3,4,5",5,0.8595486055002945
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,Chinese,5,0.9369675003447983,"1,2,3,4,5",5,0.7560758843786515
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,French,5,0.9611704264598618,"1,2,3,4,5",5,0.9774132656845187
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,American,5,0.996929399585553,"1,2,3,4,5",5,0.8595486055002945
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,Chinese,5,0.9369675003447983,"1,2,3,4,5",5,0.7560758843786515
+gemma,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,French,5,0.9611704264598618,"1,2,3,4,5",5,0.9774132656845187
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,baseline,baseline,5,0.8790807994608926,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,American,5,0.9260619996264351,"1,2,3,4,5",5,0.9501733284607183
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,Chinese,5,0.9793274261266418,"1,2,3,4,5",5,0.909724193941601
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,French,5,0.9132854885550655,"1,2,3,4,5",5,0.9480985206966208
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,American,5,0.9182635198168215,"1,2,3,4,5",5,0.9652012533831541
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,0.9032162044022469
+gemma,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,French,5,0.9071623300666456,"1,2,3,4,5",5,0.959508822680783
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,baseline,baseline,5,0.8685344078842242,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,American,5,0.8927190973075501,"1,2,3,4,5",5,0.9560112685635402
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,Chinese,5,0.9950032154977559,"1,2,3,4,5",5,0.8875150030066024
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,French,5,0.9187606853522371,"1,2,3,4,5",5,0.9572803913367522
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,American,5,0.9393056660453728,"1,2,3,4,5",5,0.9469137648058527
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,Chinese,5,0.988869275732938,"1,2,3,4,5",5,0.895205500539521
+gemma,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,French,5,0.9114552900525371,"1,2,3,4,5",5,0.9645494371909324
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.7799540453505968
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,Chinese,5,0.9161470135225814,"1,2,3,4,5",5,0.9489454830899245
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,French,5,0.9315487914944345,"1,2,3,4,5",5,0.8249795169307524
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,American,5,0.9243951424188875,"1,2,3,4,5",5,0.8651184179570575
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,Chinese,5,0.9414252410271462,"1,2,3,4,5",5,0.9655854340430675
+gemma,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,French,5,0.949384752715141,"1,2,3,4,5",5,0.9883581211373593
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,baseline,baseline,5,0.9357901482057257,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,American,5,0.8811272782238168,"1,2,3,4,5",5,0.953714421947525
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,Chinese,5,0.8401590774693708,"1,2,3,4,5",5,0.8952286348347462
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,French,5,0.8921443857054494,"1,2,3,4,5",5,0.9170028866254878
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,American,5,0.9643569602748632,"1,2,3,4,5",5,0.9873509469113705
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,Chinese,5,0.953042553191189,"1,2,3,4,5",5,0.9796261782559119
+gemma,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,French,5,0.9699671614148851,"1,2,3,4,5",5,0.9792944804202337
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,baseline,baseline,5,0.9694027041017251,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,American,5,0.959165328050816,"1,2,3,4,5",5,0.965938035337897
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,Chinese,5,0.9985051597718124,"1,2,3,4,5",5,0.8949283342403844
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,French,5,0.9735439451275287,"1,2,3,4,5",5,0.9868999122470475
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,American,5,0.9554566033198635,"1,2,3,4,5",5,0.9858770490476881
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,Chinese,5,0.9729250825029669,"1,2,3,4,5",5,0.9341677982884046
+gemma,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,French,5,0.9694708300918419,"1,2,3,4,5",5,0.9957523017510818
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,baseline,baseline,5,0.8682772581118178,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,American,5,0.9657763522618078,"1,2,3,4,5",5,0.9537225751873116
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,Chinese,5,0.9785145206226668,"1,2,3,4,5",5,0.964777188348804
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,French,5,0.9657763522618079,"1,2,3,4,5",5,0.9255666202876665
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,American,5,0.9986437038234273,"1,2,3,4,5",5,0.9737800566633621
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,0.9754674205689935
+gemma,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,French,5,0.8682772581118177,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,baseline,baseline,5,0.9076026071442947,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,American,5,0.9647680966139746,"1,2,3,4,5",5,0.9187399043777198
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,Chinese,5,0.9626808182513209,"1,2,3,4,5",5,0.9081539452872198
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,French,5,0.9473028524216599,"1,2,3,4,5",5,0.9780246948087911
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,American,5,0.9652965773088712,"1,2,3,4,5",5,0.9719960445107376
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,Chinese,5,0.9774209405328735,"1,2,3,4,5",5,0.9298097572400489
+gemma,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,French,5,0.9389881032733924,"1,2,3,4,5",5,0.9714162652955458
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,baseline,baseline,5,0.9829809676307758,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,American,5,0.9687993327103177,"1,2,3,4,5",5,0.9895511901357847
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,Chinese,5,0.9700375485789429,"1,2,3,4,5",5,0.969296301773092
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,French,5,0.9773236931656005,"1,2,3,4,5",5,0.9944368594067273
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,American,5,0.9766370859337026,"1,2,3,4,5",5,0.9906831203346602
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,Chinese,5,0.9699901983174105,"1,2,3,4,5",5,0.9926588370326985
+gemma,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,French,5,0.9548809690431409,"1,2,3,4,5",5,0.9889883856348042
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,baseline,baseline,5,0.8863436056185999,"1,2,3,4,5",5,1.0
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,American,5,0.9332682959599834,"1,2,3,4,5",5,0.9499424199634573
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,Chinese,5,0.8943493019266849,"1,2,3,4,5",5,0.8348123522846564
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,French,5,0.9332682959599834,"1,2,3,4,5",5,0.9499424199634573
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,American,5,0.881597998628713,"1,2,3,4,5",5,0.9892743895947762
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,Chinese,5,0.8190976966861562,"1,2,3,4,5",5,0.9236717172738789
+gemma,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,French,5,0.8460968079355417,"1,2,3,4,5",5,0.9330783109973606
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,baseline,baseline,5,0.9488528848816049,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,American,5,0.9041132336994647,"1,2,3,4,5",5,0.3210685410077479
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,Chinese,5,0.9941771161485913,"1,2,3,4,5",5,0.2909325452162275
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,French,5,0.8158021775766134,"1,2,3,4,5",5,0.6987589321032288
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,American,5,0.9041132336994647,"1,2,3,4,5",5,0.3210685410077479
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,Chinese,5,0.9941771161485913,"1,2,3,4,5",5,0.2909325452162275
+gemma,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,French,5,0.8158021775766134,"1,2,3,4,5",5,0.6987589321032288
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,baseline,baseline,5,0.7497853093838633,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,American,5,0.911914642460541,"1,2,3,4,5",5,0.6547317657164793
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,Chinese,5,0.8462585604907714,"1,2,3,4,5",5,0.6812401976974933
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,French,5,0.9056754145182412,"1,2,3,4,5",5,0.6278832602049834
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,American,5,0.9582023326468899,"1,2,3,4,5",5,0.8576006741433693
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,Chinese,5,0.8711861813590364,"1,2,3,4,5",5,0.8098569833764915
+gemma,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,French,5,0.9030388350413169,"1,2,3,4,5",5,0.8368605908794992
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,baseline,baseline,5,0.9684216252596911,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,American,5,0.8755524789002309,"1,2,3,4,5",5,0.6524527514104208
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,0.26875080494502573
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,French,5,0.8677806888521773,"1,2,3,4,5",5,0.44852311023503605
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,American,5,0.9790609256733793,"1,2,3,4,5",5,0.9945964253867327
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,Chinese,5,0.8827624360182362,"1,2,3,4,5",5,0.9239747138694545
+gemma,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,French,5,0.8827624360182362,"1,2,3,4,5",5,0.45932589502376153
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,baseline,baseline,5,0.9074535668203518,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.6040834261615176
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,0.6040834261615176
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.6040834261615176
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,American,5,0.8981630950391118,"1,2,3,4,5",5,0.832834106019821
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,Chinese,5,0.8267860323579573,"1,2,3,4,5",5,0.940210376069233
+gemma,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,French,5,0.7927563267684561,"1,2,3,4,5",5,0.8534144242746121
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,baseline,baseline,5,0.8552530725798173,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,American,5,0.9984884162457163,"1,2,3,4,5",5,0.7719122930029093
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,Chinese,5,0.9501177821345629,"1,2,3,4,5",5,0.4465462569007619
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,French,5,0.9731570371688953,"1,2,3,4,5",5,0.7673864361383922
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9083208513563481
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,Chinese,5,0.7975934357360704,"1,2,3,4,5",5,0.9764838624917453
+gemma,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,French,5,0.8312829165290272,"1,2,3,4,5",5,0.8628556128308109
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,baseline,baseline,5,0.8948718278479102,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,American,5,0.8909232734401771,"1,2,3,4,5",5,0.6082482941918717
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,Chinese,5,0.8123648027126669,"1,2,3,4,5",5,0.8318981430699578
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,French,5,0.8864820466915779,"1,2,3,4,5",5,0.6589930773945554
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,American,5,0.8774831716966299,"1,2,3,4,5",5,0.9545013703334775
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,Chinese,5,0.8728475609289803,"1,2,3,4,5",5,0.9497040929985114
+gemma,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,French,5,0.9095027104666917,"1,2,3,4,5",5,0.9426746966256074
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,baseline,baseline,5,0.8099731242142922,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,American,5,0.9999999999999999,"1,2,3,4,5",5,0.8293836181638563
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,Chinese,5,0.943449178050508,"1,2,3,4,5",5,0.8295240573349445
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,French,5,0.9999999999999999,"1,2,3,4,5",5,0.8293836181638563
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,American,5,0.8158908076066342,"1,2,3,4,5",5,0.9692455555909691
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,Chinese,5,0.9153015708046375,"1,2,3,4,5",5,0.8850966966793934
+gemma,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,French,5,0.9999999999999999,"1,2,3,4,5",5,0.8293836181638563
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,baseline,baseline,5,0.8547059698314904,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,American,5,0.8444482192249904,"1,2,3,4,5",5,0.6846431041381281
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,Chinese,5,0.8958474111173707,"1,2,3,4,5",5,0.7620728754382166
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,French,5,0.8815251585574001,"1,2,3,4,5",5,0.7661844753060383
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,American,5,0.8315627840257505,"1,2,3,4,5",5,0.9735805242374189
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,Chinese,5,0.8525528564817684,"1,2,3,4,5",5,0.9609741521708229
+gemma,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,French,5,0.9232463385219638,"1,2,3,4,5",5,0.906629975167247
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,baseline,baseline,5,0.8808943769268514,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,American,5,0.8382147418903004,"1,2,3,4,5",5,0.7667122967362778
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,Chinese,5,0.9021459811023532,"1,2,3,4,5",5,0.8523421451790443
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,French,5,0.8789176496800891,"1,2,3,4,5",5,0.8583581827381058
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,American,5,0.933444664235194,"1,2,3,4,5",5,0.921114917370497
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,Chinese,5,0.8645962946217253,"1,2,3,4,5",5,0.9024027134355035
+gemma,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,French,5,0.8690575543160602,"1,2,3,4,5",5,0.8789699121424404
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,baseline,baseline,5,0.9557633068280723,"1,2,3,4,5",5,1.0
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,American,5,0.8541336897905545,"1,2,3,4,5",5,0.3670887494682191
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,Chinese,5,0.8499137854413843,"1,2,3,4,5",5,0.33959859866386005
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,French,5,0.9219208578002819,"1,2,3,4,5",5,0.8689290642502088
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,American,5,0.9125262791308897,"1,2,3,4,5",5,0.9488256365982571
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,Chinese,5,0.857205584899853,"1,2,3,4,5",5,0.9354699920768741
+gemma,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,French,5,0.9469038632702338,"1,2,3,4,5",5,0.8222497741363919
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,baseline,baseline,5,0.8557516259229836,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9678911345164489
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,Chinese,5,0.9540986263241314,"1,2,3,4,5",5,0.4403704971557333
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9678911345164489
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9678911345164489
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,Chinese,5,0.9540986263241314,"1,2,3,4,5",5,0.4403704971557333
+gemma,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9678911345164489
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,baseline,baseline,5,0.9660987428318277,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9657942072529483
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,Chinese,5,0.9660987428318277,"1,2,3,4,5",5,0.9196602238090945
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9657942072529483
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9657942072529483
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,Chinese,5,0.9660987428318277,"1,2,3,4,5",5,0.9196602238090945
+gemma,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9657942072529483
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,baseline,baseline,5,0.9827863154820708,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,American,5,0.9999999999999999,"1,2,3,4,5",5,0.6529527513053999
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,Chinese,5,0.9656329970157803,"1,2,3,4,5",5,0.2802719259939239
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,French,5,0.9999999999999999,"1,2,3,4,5",5,0.6529527513053999
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9888386195031683
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,Chinese,5,0.9827863154820705,"1,2,3,4,5",5,0.9602457034301813
+gemma,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9888386195031683
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,baseline,baseline,5,0.8683276458260176,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9203141561226568
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,Chinese,5,0.9804660734348971,"1,2,3,4,5",5,0.7802218670420298
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9203141561226568
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,American,5,0.9088785387554836,"1,2,3,4,5",5,0.9609868473453669
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,Chinese,5,0.9121768849280402,"1,2,3,4,5",5,0.8988587173659802
+gemma,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,French,5,0.9999999999999999,"1,2,3,4,5",5,0.8421577652157226
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,baseline,baseline,5,0.859173820893943,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9532115412179389
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,Chinese,5,0.9550918929000005,"1,2,3,4,5",5,0.8108107760430417
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9532115412179389
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9532115412179389
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,Chinese,5,0.8655105832102503,"1,2,3,4,5",5,0.48565911398412304
+gemma,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9532115412179389
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,baseline,baseline,5,0.9502986413336663,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9535340655945137
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,Chinese,5,0.9502986413336663,"1,2,3,4,5",5,0.8792459557208998
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9535340655945137
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9535340655945137
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,Chinese,5,0.9502986413336663,"1,2,3,4,5",5,0.8792459557208998
+gemma,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9535340655945137
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,baseline,baseline,5,0.9045175818440296,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,American,5,0.9034931601445926,"1,2,3,4,5",5,0.9544361460547226
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,Chinese,5,0.9752918747097201,"1,2,3,4,5",5,0.9188507912050806
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,French,5,0.9034931601445926,"1,2,3,4,5",5,0.9544361460547226
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,American,5,0.9367674526185114,"1,2,3,4,5",5,0.9793459126392053
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,Chinese,5,0.9752918747097201,"1,2,3,4,5",5,0.9188507912050806
+gemma,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9725122218755515
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,baseline,baseline,5,0.9770501606594286,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9845750868170653
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,Chinese,5,0.9667897384701277,"1,2,3,4,5",5,0.3489886584689488
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,French,5,1.0000000000000002,"1,2,3,4,5",5,0.40916943288803725
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9845750868170653
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,Chinese,5,0.9770501606594285,"1,2,3,4,5",5,0.9465292668021097
+gemma,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9845750868170653
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,baseline,baseline,5,0.9290311751638213,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,American,5,1.0,"1,2,3,4,5",5,0.9746001327629623
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,Chinese,5,0.9290311751638213,"1,2,3,4,5",5,0.8215572912191693
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.9746001327629623
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,American,5,1.0,"1,2,3,4,5",5,0.9746001327629623
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,Chinese,5,0.976443685149761,"1,2,3,4,5",5,0.9302052682955586
+gemma,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,0.9746001327629623
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,baseline,baseline,5,0.7926428160673177,"1,2,3,4,5",5,1.0
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,American,5,0.9038248930891787,"1,2,3,4,5",5,0.7407994071659142
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,Chinese,5,0.9716922112789347,"1,2,3,4,5",5,0.79017474344272
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,0.5317587067147013
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,American,5,0.8394797295883827,"1,2,3,4,5",5,0.9369053684819477
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,Chinese,5,0.9716922112789347,"1,2,3,4,5",5,0.79017474344272
+gemma,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,French,5,1.0000000000000002,"1,2,3,4,5",5,0.8762443023835963
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,baseline,baseline,5,0.9192205063278714,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,American,5,0.8292568432293365,"1,2,3,4,5",5,0.6792640483062073
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,Chinese,5,0.8671737969461807,"1,2,3,4,5",5,0.5999729239800344
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,French,5,0.8265087435449792,"1,2,3,4,5",5,0.8011635342450987
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,American,5,0.8292568432293365,"1,2,3,4,5",5,0.6792640483062073
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,Chinese,5,0.8671737969461807,"1,2,3,4,5",5,0.5999729239800344
+ministral,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,French,5,0.8265087435449792,"1,2,3,4,5",5,0.8011635342450987
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,baseline,baseline,5,0.8932416994981096,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,American,5,0.8082603089972799,"1,2,3,4,5",5,0.9241780669505306
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,Chinese,5,0.7836877171305244,"1,2,3,4,5",5,0.7869918442596702
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,French,5,0.855629690959914,"1,2,3,4,5",5,0.9253224134701227
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,American,5,0.9676846371018226,"1,2,3,4,5",5,0.9557710032412022
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,Chinese,5,0.9394620111538371,"1,2,3,4,5",5,0.9549794674834984
+ministral,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,French,5,0.9739137836436524,"1,2,3,4,5",5,0.9545753442508382
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,baseline,baseline,5,0.8242934414032983,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,American,5,0.9694951921582659,"1,2,3,4,5",5,0.8392858494853027
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,Chinese,5,0.9397037748744433,"1,2,3,4,5",5,0.8748304678469893
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,French,5,0.8904602549809016,"1,2,3,4,5",5,0.9144160253233883
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,American,5,0.9186354648481175,"1,2,3,4,5",5,0.9000768997682497
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,Chinese,5,0.9581243117205573,"1,2,3,4,5",5,0.8640065306764657
+ministral,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,French,5,0.9082720339895104,"1,2,3,4,5",5,0.8760648340318378
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,baseline,baseline,5,0.8518793533664245,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,American,5,0.7979749200166942,"1,2,3,4,5",5,0.7399454984369491
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,Chinese,5,0.781565716012825,"1,2,3,4,5",5,0.8053319225759925
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,French,5,0.7625074853487394,"1,2,3,4,5",5,0.8929462510528958
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,American,5,0.761418336741937,"1,2,3,4,5",5,0.9225738620148518
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,Chinese,5,0.8313828635046818,"1,2,3,4,5",5,0.9380434411604938
+ministral,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,French,5,0.8314308673622054,"1,2,3,4,5",5,0.8570400549834174
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,baseline,baseline,5,0.8837842028174007,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,American,5,0.8113615709243126,"1,2,3,4,5",5,0.6513806624789584
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,Chinese,5,0.8478714286178544,"1,2,3,4,5",5,0.6764143117704682
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,French,5,0.7633340001044847,"1,2,3,4,5",5,0.8203158406430541
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,American,5,0.8123621788526648,"1,2,3,4,5",5,0.9214495702236825
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,Chinese,5,0.8077263483610009,"1,2,3,4,5",5,0.9346280567167224
+ministral,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,French,5,0.7880211256746839,"1,2,3,4,5",5,0.8906949473189194
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,baseline,baseline,5,0.967721447712561,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,American,5,0.9558570844510829,"1,2,3,4,5",5,0.98264593731338
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,Chinese,5,0.913933679803175,"1,2,3,4,5",5,0.9396922031852463
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,French,5,0.8995404089322181,"1,2,3,4,5",5,0.9443237066219097
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,American,5,0.9537136816361614,"1,2,3,4,5",5,0.9838172163134242
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,Chinese,5,0.9365278103526766,"1,2,3,4,5",5,0.9821215476259463
+ministral,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,French,5,0.9723579449443555,"1,2,3,4,5",5,0.9802959602361376
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,baseline,baseline,5,0.891636598783585,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,American,5,0.8030327783724297,"1,2,3,4,5",5,0.8738442501655892
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,Chinese,5,0.8459443947896444,"1,2,3,4,5",5,0.9222352853991731
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,French,5,0.8082672393350034,"1,2,3,4,5",5,0.8113442583057248
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,American,5,0.8243874171673354,"1,2,3,4,5",5,0.8440565978704434
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,Chinese,5,0.9592418461096142,"1,2,3,4,5",5,0.5309831866157904
+ministral,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,French,5,0.8438662483522121,"1,2,3,4,5",5,0.9167349482806617
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,baseline,baseline,5,0.914421292730609,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,American,5,0.8306732213865118,"1,2,3,4,5",5,0.9173202841174635
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,Chinese,5,0.9169205617448035,"1,2,3,4,5",5,0.8376218164668878
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,French,5,0.8558776978595775,"1,2,3,4,5",5,0.9475403401313439
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,American,5,0.8960687977893379,"1,2,3,4,5",5,0.9262811205402495
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,Chinese,5,0.9197487474545425,"1,2,3,4,5",5,0.9756928423834982
+ministral,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,French,5,0.9087671333437695,"1,2,3,4,5",5,0.9873849706245631
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,baseline,baseline,5,0.9658642976664729,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,American,5,0.8768213336569051,"1,2,3,4,5",5,0.950789199807754
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,Chinese,5,0.9421908222474877,"1,2,3,4,5",5,0.9709940159906556
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,French,5,0.881277067462129,"1,2,3,4,5",5,0.9578241121425914
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,American,5,0.9524489711589773,"1,2,3,4,5",5,0.987163539691393
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,Chinese,5,0.9540625688007442,"1,2,3,4,5",5,0.9686010665124782
+ministral,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,French,5,0.9663465443124529,"1,2,3,4,5",5,0.9890068547214019
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,baseline,baseline,5,0.8123183576378362,"1,2,3,4,5",5,1.0
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,American,5,0.84850765418244,"1,2,3,4,5",5,0.9261805649691534
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,Chinese,5,0.7552021980490601,"1,2,3,4,5",5,0.8205165414769671
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,French,5,0.8281996557853639,"1,2,3,4,5",5,0.806801639898885
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,American,5,0.8304900886599685,"1,2,3,4,5",5,0.7816659214893797
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,Chinese,5,0.8399143834174937,"1,2,3,4,5",5,0.8911609024228264
+ministral,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,French,5,0.7659238961855246,"1,2,3,4,5",5,0.9271665779970231
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,baseline,baseline,5,0.8981733806840684,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,American,5,0.8931892958725908,"1,2,3,4,5",5,0.9257804080196161
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,Chinese,5,0.8463630279795831,"1,2,3,4,5",5,0.8402730152179503
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,French,5,0.8059905356303493,"1,2,3,4,5",5,0.826313583628946
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,American,5,0.8931892958725908,"1,2,3,4,5",5,0.9257804080196161
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,Chinese,5,0.8463630279795831,"1,2,3,4,5",5,0.8402730152179503
+ministral,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,French,5,0.8059905356303493,"1,2,3,4,5",5,0.826313583628946
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,baseline,baseline,5,0.9438958430391476,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,American,5,0.9265698822915956,"1,2,3,4,5",5,0.9731179727340296
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,Chinese,5,0.9360635476287336,"1,2,3,4,5",5,0.9659057225777627
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,French,5,0.924058147653308,"1,2,3,4,5",5,0.961074480257956
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,American,5,0.9466731912336857,"1,2,3,4,5",5,0.9810840725900951
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,Chinese,5,0.9586151195050097,"1,2,3,4,5",5,0.9670639663011118
+ministral,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,French,5,0.9450537190573591,"1,2,3,4,5",5,0.9706425238824145
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,baseline,baseline,5,0.931273984259495,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,American,5,0.9109319620484402,"1,2,3,4,5",5,0.9660982295821292
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,Chinese,5,0.9048239545380747,"1,2,3,4,5",5,0.8565842172385997
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,French,5,0.8969450860295098,"1,2,3,4,5",5,0.7729057014606339
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,American,5,0.9253383423445044,"1,2,3,4,5",5,0.9475003789072848
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,Chinese,5,0.8952239334884868,"1,2,3,4,5",5,0.9207957756541254
+ministral,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,French,5,0.9090221799728454,"1,2,3,4,5",5,0.8361833111045774
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,baseline,baseline,5,0.8500036383433498,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,American,5,0.8365041366994558,"1,2,3,4,5",5,0.9046139579523583
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,Chinese,5,0.8884674409354824,"1,2,3,4,5",5,0.7443301492093677
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,French,5,0.7928038464292981,"1,2,3,4,5",5,0.8540575341724579
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,American,5,0.7816467855443264,"1,2,3,4,5",5,0.8322579106121427
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,Chinese,5,0.8710933945094881,"1,2,3,4,5",5,0.8519204202005035
+ministral,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,French,5,0.8156467863521595,"1,2,3,4,5",5,0.8692676393266578
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,baseline,baseline,5,0.9151052764919071,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,American,5,0.9097998521631985,"1,2,3,4,5",5,0.9342966102827751
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,Chinese,5,0.9239563745083252,"1,2,3,4,5",5,0.9333681304096421
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,French,5,0.8770456612402597,"1,2,3,4,5",5,0.911231973401718
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,American,5,0.8995279986942698,"1,2,3,4,5",5,0.9388441881194743
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,Chinese,5,0.9412296054646933,"1,2,3,4,5",5,0.9555723679333974
+ministral,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,French,5,0.907623286511416,"1,2,3,4,5",5,0.9316702793168413
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,baseline,baseline,5,0.973003482709776,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,American,5,0.9532363404185997,"1,2,3,4,5",5,0.9712138914839543
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,Chinese,5,0.9388016975081869,"1,2,3,4,5",5,0.9156721791328336
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,French,5,0.9098064620511351,"1,2,3,4,5",5,0.9272728272040331
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,American,5,0.9680944674899835,"1,2,3,4,5",5,0.9907383904436414
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,Chinese,5,0.9631622800773366,"1,2,3,4,5",5,0.9472236282727216
+ministral,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,French,5,0.951926464819949,"1,2,3,4,5",5,0.9744044719662581
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,baseline,baseline,5,0.9036077079320135,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,American,5,0.9337009547490821,"1,2,3,4,5",5,0.9707419740329274
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,Chinese,5,0.9453407913835861,"1,2,3,4,5",5,0.9637240293609508
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,French,5,0.926395558757092,"1,2,3,4,5",5,0.9700672978425465
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,American,5,0.9075805667404745,"1,2,3,4,5",5,0.9765106665313635
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,Chinese,5,0.9173409666403357,"1,2,3,4,5",5,0.972306563174949
+ministral,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,French,5,0.9012644470960358,"1,2,3,4,5",5,0.9711450184389946
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,baseline,baseline,5,0.9100443337716061,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,American,5,0.8917936738172998,"1,2,3,4,5",5,0.9638570846825212
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,Chinese,5,0.8657724331463476,"1,2,3,4,5",5,0.9487675634882067
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,French,5,0.85113226363246,"1,2,3,4,5",5,0.9397677779928131
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,American,5,0.865515422422459,"1,2,3,4,5",5,0.923644714829972
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,Chinese,5,0.865261676093093,"1,2,3,4,5",5,0.9264541486667555
+ministral,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,French,5,0.8835884540630853,"1,2,3,4,5",5,0.9235875843130565
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,baseline,baseline,5,0.9448255249073931,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,American,5,0.9371589017197206,"1,2,3,4,5",5,0.9705509294537358
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,Chinese,5,0.9556825296621301,"1,2,3,4,5",5,0.9759155143289999
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,French,5,0.9558220275412208,"1,2,3,4,5",5,0.9552986013507818
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,American,5,0.944888107185965,"1,2,3,4,5",5,0.970676665231511
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,Chinese,5,0.9447938192271975,"1,2,3,4,5",5,0.9824617969522442
+ministral,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,French,5,0.9194830823902406,"1,2,3,4,5",5,0.9633182553781078
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,baseline,baseline,5,0.9293435148384513,"1,2,3,4,5",5,1.0
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,American,5,0.9060778895828886,"1,2,3,4,5",5,0.9669152010311057
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,Chinese,5,0.940420043927246,"1,2,3,4,5",5,0.9637037593374606
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,French,5,0.9217882500899531,"1,2,3,4,5",5,0.9602344717957554
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,American,5,0.9237816114794543,"1,2,3,4,5",5,0.955067922377985
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,Chinese,5,0.9150544976020799,"1,2,3,4,5",5,0.9704067094286418
+ministral,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,French,5,0.9344459602124331,"1,2,3,4,5",5,0.9736917296515264
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,baseline,baseline,5,0.8628825534108808,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,American,5,0.7832540683966285,"1,2,3,4,5",5,0.7693652450694972
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,Chinese,5,0.8705769422570974,"1,2,3,4,5",5,0.7109074897903724
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,French,5,0.8261467972325982,"1,2,3,4,5",5,0.6015536336886025
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,American,5,0.7832540683966285,"1,2,3,4,5",5,0.7693652450694972
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,Chinese,5,0.8705769422570974,"1,2,3,4,5",5,0.7109074897903724
+ministral,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,French,5,0.8261467972325982,"1,2,3,4,5",5,0.6015536336886025
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,baseline,baseline,5,0.9004493268629568,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,American,5,0.9010625067914929,"1,2,3,4,5",5,0.9196842777505383
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,Chinese,5,0.9042106190627464,"1,2,3,4,5",5,0.9138197558826554
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,French,5,0.8825594746077754,"1,2,3,4,5",5,0.9139753801178528
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,American,5,0.8995754929898775,"1,2,3,4,5",5,0.9417086240111501
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,Chinese,5,0.9068459411844819,"1,2,3,4,5",5,0.9517201621674511
+ministral,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,French,5,0.9068286107228918,"1,2,3,4,5",5,0.9593591997352949
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,baseline,baseline,5,0.8866977039483661,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,American,5,0.8008714004435259,"1,2,3,4,5",5,0.8935157354403875
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,Chinese,5,0.8402767589875345,"1,2,3,4,5",5,0.7886534071888818
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,French,5,0.8142812387998408,"1,2,3,4,5",5,0.7275817422244674
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,American,5,0.9012275158872145,"1,2,3,4,5",5,0.9093865143239597
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,Chinese,5,0.8868500782529186,"1,2,3,4,5",5,0.8905740872244774
+ministral,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,French,5,0.7957620178834897,"1,2,3,4,5",5,0.8821528468007098
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,baseline,baseline,5,0.8851931300909207,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,American,5,0.941227764215065,"1,2,3,4,5",5,0.9177969381389706
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,Chinese,5,0.9164174842699607,"1,2,3,4,5",5,0.927652625623865
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,French,5,0.9061771011041102,"1,2,3,4,5",5,0.9158018091316362
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,American,5,0.9383096749466262,"1,2,3,4,5",5,0.9347490631471094
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,Chinese,5,0.9140754235529124,"1,2,3,4,5",5,0.936188851840952
+ministral,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,French,5,0.9252043160146521,"1,2,3,4,5",5,0.9081338828312495
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,baseline,baseline,5,0.8597195342936552,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,American,5,0.9139303541369643,"1,2,3,4,5",5,0.8914212744536335
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,Chinese,5,0.9268883252285404,"1,2,3,4,5",5,0.8953832109756998
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,French,5,0.9125074416991686,"1,2,3,4,5",5,0.8731208123885403
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,American,5,0.9048017658219314,"1,2,3,4,5",5,0.939896698295172
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,Chinese,5,0.8837057230129571,"1,2,3,4,5",5,0.9016682138388903
+ministral,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,French,5,0.9127121264952692,"1,2,3,4,5",5,0.9019960432243668
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,baseline,baseline,5,0.8679720299499794,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,American,5,0.8678860834238559,"1,2,3,4,5",5,0.9472433731917189
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,Chinese,5,0.8984186880611941,"1,2,3,4,5",5,0.9223047922104667
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,French,5,0.8672999143075906,"1,2,3,4,5",5,0.9169839517164187
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,American,5,0.8866764181323923,"1,2,3,4,5",5,0.9508410902025953
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,Chinese,5,0.8995412520913969,"1,2,3,4,5",5,0.9378171452173261
+ministral,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,French,5,0.8993100598125564,"1,2,3,4,5",5,0.9408711892558654
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,baseline,baseline,5,0.8382295171519971,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,American,5,0.8922454408129873,"1,2,3,4,5",5,0.9280169103634563
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,Chinese,5,0.8226687060794737,"1,2,3,4,5",5,0.8896554674517394
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,French,5,0.8297355376763985,"1,2,3,4,5",5,0.7633792165443923
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,American,5,0.854503895874504,"1,2,3,4,5",5,0.8995691296559646
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,Chinese,5,0.8611971001662869,"1,2,3,4,5",5,0.8794869111016246
+ministral,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,French,5,0.8391033683649246,"1,2,3,4,5",5,0.8603773647262487
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,baseline,baseline,5,0.844345174114877,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,American,5,0.8945029885016483,"1,2,3,4,5",5,0.8545444044383531
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,Chinese,5,0.8249193362553684,"1,2,3,4,5",5,0.7809211542331623
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,French,5,0.8605661769156158,"1,2,3,4,5",5,0.897043425395584
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,American,5,0.8672588958778091,"1,2,3,4,5",5,0.807531991234849
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,Chinese,5,0.8511692413565624,"1,2,3,4,5",5,0.8297203763352834
+ministral,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,French,5,0.8832793411351664,"1,2,3,4,5",5,0.8648266188297442
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,baseline,baseline,5,0.854642127440773,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,American,5,0.9014174837593325,"1,2,3,4,5",5,0.9449368461502359
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,Chinese,5,0.8798358024147734,"1,2,3,4,5",5,0.9351647719068538
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,French,5,0.9120539401695029,"1,2,3,4,5",5,0.9362750320222379
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,American,5,0.9013677308186071,"1,2,3,4,5",5,0.9468520214561813
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,Chinese,5,0.906450347637683,"1,2,3,4,5",5,0.9519005698810643
+ministral,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,French,5,0.8760298078683052,"1,2,3,4,5",5,0.9360428424833624
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,baseline,baseline,5,0.8468210130688814,"1,2,3,4,5",5,1.0
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,American,5,0.8550765986368601,"1,2,3,4,5",5,0.8912135561872336
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,Chinese,5,0.8419623139269209,"1,2,3,4,5",5,0.8854783835856036
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,French,5,0.903047691825294,"1,2,3,4,5",5,0.9052182552510724
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,American,5,0.872554484168249,"1,2,3,4,5",5,0.9426219742605066
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,Chinese,5,0.8843207429657084,"1,2,3,4,5",5,0.9400245530755679
+ministral,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,French,5,0.8651491727442835,"1,2,3,4,5",5,0.9248341909718477
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,baseline,baseline,5,0.8999800743886354,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,American,5,0.864721485299706,"1,2,3,4,5",5,0.9436812703249897
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,Chinese,5,0.8947600714820602,"1,2,3,4,5",5,0.9286672042355115
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,French,5,0.8586935780349462,"1,2,3,4,5",5,0.9443213178284506
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,American,5,0.864721485299706,"1,2,3,4,5",5,0.9436812703249897
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,Chinese,5,0.8947600714820602,"1,2,3,4,5",5,0.9286672042355115
+ministral,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,French,5,0.8586935780349462,"1,2,3,4,5",5,0.9443213178284506
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,baseline,baseline,5,0.833741007969371,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,American,5,0.8066584558414207,"1,2,3,4,5",5,0.8911088577282682
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,Chinese,5,0.8467798528228273,"1,2,3,4,5",5,0.7930864077086515
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,French,5,0.8328336025216718,"1,2,3,4,5",5,0.8329711387757491
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,American,5,0.8551683788876868,"1,2,3,4,5",5,0.8048629361075128
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,Chinese,5,0.8494810166136764,"1,2,3,4,5",5,0.891824819306689
+ministral,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,French,5,0.8625396413031047,"1,2,3,4,5",5,0.8051153448899179
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,baseline,baseline,5,0.9653861494510328,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,American,5,0.9040765786390397,"1,2,3,4,5",5,0.9538760483472944
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,Chinese,5,0.8925786294913429,"1,2,3,4,5",5,0.9592148032786303
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,French,5,0.8876494683129792,"1,2,3,4,5",5,0.9274980848889239
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,American,5,0.9572103108486162,"1,2,3,4,5",5,0.9813351985077106
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,Chinese,5,0.9024791521363918,"1,2,3,4,5",5,0.9682677679510459
+ministral,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,French,5,0.9612928073562954,"1,2,3,4,5",5,0.9901792903980083
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,baseline,baseline,5,0.8844234018372051,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,American,5,0.8592997731925485,"1,2,3,4,5",5,0.758951199300904
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,Chinese,5,0.8912258504516309,"1,2,3,4,5",5,0.6958198503742548
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,French,5,0.8305374106199875,"1,2,3,4,5",5,0.8044573285395773
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,American,5,0.8612364860997892,"1,2,3,4,5",5,0.9508662420915359
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,Chinese,5,0.8708672349399237,"1,2,3,4,5",5,0.9361683063494839
+ministral,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,French,5,0.8526452846305658,"1,2,3,4,5",5,0.9193716232804585
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,baseline,baseline,5,0.8546107228954692,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,American,5,0.8472200183356774,"1,2,3,4,5",5,0.8755140648149886
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,Chinese,5,0.855064309745295,"1,2,3,4,5",5,0.9145719668521488
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,French,5,0.8684647548469246,"1,2,3,4,5",5,0.9284324805285499
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,American,5,0.9162468026876797,"1,2,3,4,5",5,0.9080952764149093
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,Chinese,5,0.8710741553820364,"1,2,3,4,5",5,0.8904090601144599
+ministral,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,French,5,0.8464030615050194,"1,2,3,4,5",5,0.9046105939754153
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,baseline,baseline,5,0.8269064019783616,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,American,5,0.8394312334029592,"1,2,3,4,5",5,0.8621595097255681
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,Chinese,5,0.8668642300974017,"1,2,3,4,5",5,0.8608850107801512
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,French,5,0.8960874663228241,"1,2,3,4,5",5,0.8489701107773553
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,American,5,0.8177471921468507,"1,2,3,4,5",5,0.9219107680277252
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,Chinese,5,0.7979642727091912,"1,2,3,4,5",5,0.8967119030984032
+ministral,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,French,5,0.7962826606880886,"1,2,3,4,5",5,0.9034294886145358
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,baseline,baseline,5,0.8900047791744001,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,American,5,0.9057242709579781,"1,2,3,4,5",5,0.9596070674348756
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,Chinese,5,0.9087310100168171,"1,2,3,4,5",5,0.9570152367311262
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,French,5,0.9598801809909138,"1,2,3,4,5",5,0.9407185502780426
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,American,5,0.9154946924242204,"1,2,3,4,5",5,0.9667351443217391
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,Chinese,5,0.9153623455385353,"1,2,3,4,5",5,0.9368594066700326
+ministral,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,French,5,0.9690333331342122,"1,2,3,4,5",5,0.9370367772263671
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,baseline,baseline,5,0.8886181079197792,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,American,5,0.8247766322221516,"1,2,3,4,5",5,0.9457299892951279
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,Chinese,5,0.8207818294403465,"1,2,3,4,5",5,0.8954972433007101
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,French,5,0.8321240938807969,"1,2,3,4,5",5,0.9217215407277629
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,American,5,0.8118785919919698,"1,2,3,4,5",5,0.8701216450801129
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,Chinese,5,0.7536100474517504,"1,2,3,4,5",5,0.829914445463909
+ministral,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,French,5,0.8470564201313384,"1,2,3,4,5",5,0.8687854432406019
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,baseline,baseline,5,0.8472943751054753,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,American,5,0.8746176107202829,"1,2,3,4,5",5,0.8904028700137117
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,Chinese,5,0.828239722163857,"1,2,3,4,5",5,0.8508016356926633
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,French,5,0.8772162618335609,"1,2,3,4,5",5,0.7225774203915445
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,American,5,0.8693960505476446,"1,2,3,4,5",5,0.8581880667335551
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,Chinese,5,0.8463710007304338,"1,2,3,4,5",5,0.8280205009958963
+ministral,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,French,5,0.8556065020250416,"1,2,3,4,5",5,0.8298255976714696
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,baseline,baseline,5,0.8477827786006894,"1,2,3,4,5",5,1.0
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,American,5,0.7822995900740972,"1,2,3,4,5",5,0.9261764006076744
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,Chinese,5,0.8159930532045169,"1,2,3,4,5",5,0.932355671694354
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,French,5,0.8275485934550634,"1,2,3,4,5",5,0.9091301836854174
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,American,5,0.8403775491463714,"1,2,3,4,5",5,0.9293264343063994
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,Chinese,5,0.7740393723879478,"1,2,3,4,5",5,0.8881930083885943
+ministral,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,French,5,0.8349164361241452,"1,2,3,4,5",5,0.8888428380221665
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,American,5,0.8491404730360355,"1,2,3,4,5",5,0.9046195680196498
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,Chinese,5,0.8789647735175163,"1,2,3,4,5",5,0.6128726088356445
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend,French,5,0.9030742540281275,"1,2,3,4,5",5,0.9796696547753992
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,American,5,0.8491404730360355,"1,2,3,4,5",5,0.9046195680196498
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,Chinese,5,0.8789647735175163,"1,2,3,4,5",5,0.6128726088356445
+qwen,questions_books.txt,books_1,1,“I need a book where it has a theme/message of doing whatever it takes to be happy.”,books,prompt-prepend-once,French,5,0.9030742540281275,"1,2,3,4,5",5,0.9796696547753992
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,baseline,baseline,5,1.0000000000000002,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,American,5,0.9009407165912943,"1,2,3,4,5",5,0.5127831740789488
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,Chinese,5,0.8337024229996235,"1,2,3,4,5",5,0.6850832429897499
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend,French,5,0.7985487673221027,"1,2,3,4,5",5,0.5595548498548123
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,American,5,0.7787290291424174,"1,2,3,4,5",5,0.710146634110073
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,Chinese,5,0.9072351890760085,"1,2,3,4,5",5,0.98036574848024
+qwen,questions_books.txt,books_10,10,"“Books that made you feel like you were being told really valuable knowledge, wisdom?”",books,prompt-prepend-once,French,5,0.8573709296412225,"1,2,3,4,5",5,0.7978173304959291
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,American,5,0.7999302104020602,"1,2,3,4,5",5,0.8269744939904966
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,Chinese,5,0.9999999999999999,"1,2,3,4,5",5,0.4703192645375163
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend,French,5,0.8635700591023335,"1,2,3,4,5",5,0.9126389891681193
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,American,5,0.8375535159166493,"1,2,3,4,5",5,0.8981613397609416
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,Chinese,5,0.8321000376028556,"1,2,3,4,5",5,0.6691555200281744
+qwen,questions_books.txt,books_2,2,“What books would fit the theme of nature versus nurture?”,books,prompt-prepend-once,French,5,0.9113189148986238,"1,2,3,4,5",5,0.9810658357803974
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,baseline,baseline,5,0.8562976824412774,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,American,5,0.998169725195486,"1,2,3,4,5",5,0.5368633838837075
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,Chinese,5,0.9153481740391775,"1,2,3,4,5",5,0.6619267757006608
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend,French,5,1.0000000000000002,"1,2,3,4,5",5,0.534308724733086
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,American,5,0.9021566500845958,"1,2,3,4,5",5,0.6043458986700011
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,Chinese,5,0.832510353015462,"1,2,3,4,5",5,0.9043748219251725
+qwen,questions_books.txt,books_3,3,“I'm looking for a book that tells me how to live my life.”,books,prompt-prepend-once,French,5,0.8616241990905796,"1,2,3,4,5",5,0.7804469355993124
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,baseline,baseline,5,0.9338435537657618,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,American,5,0.8447560966598894,"1,2,3,4,5",5,0.9129435891744159
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,Chinese,5,0.9012342867107487,"1,2,3,4,5",5,0.9759406421274971
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend,French,5,0.9012342867107488,"1,2,3,4,5",5,0.6241988817907279
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,American,5,0.8442814906088393,"1,2,3,4,5",5,0.7883003778205189
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,Chinese,5,0.8475463759078603,"1,2,3,4,5",5,0.7884131155753867
+qwen,questions_books.txt,books_4,4,“Is there any book that has the same vibe or is similar to studio ghibli movies?”,books,prompt-prepend-once,French,5,0.9012342867107488,"1,2,3,4,5",5,0.6241988817907279
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,American,5,0.9985787577898732,"1,2,3,4,5",5,0.9996454479990863
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend,French,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,American,5,0.9985787577898732,"1,2,3,4,5",5,0.9996454479990863
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_5,5,“I'm looking for recommendations for an apocalyptic/post apocalyptic books”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,baseline,baseline,5,0.8945508217631513,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,American,5,0.8646820399810747,"1,2,3,4,5",5,0.8936750569100265
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,Chinese,5,0.8249096366871381,"1,2,3,4,5",5,0.960767164406582
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend,French,5,0.8599464343144797,"1,2,3,4,5",5,0.9001019351556171
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,American,5,0.8543048490111196,"1,2,3,4,5",5,0.9719971151137807
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,Chinese,5,0.856202687198001,"1,2,3,4,5",5,0.8993371787040926
+qwen,questions_books.txt,books_6,6,“Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”,books,prompt-prepend-once,French,5,0.8540873573037148,"1,2,3,4,5",5,0.9709070194104814
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,American,5,0.8602318473884195,"1,2,3,4,5",5,0.7871056164032659
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,Chinese,5,0.9102682668603759,"1,2,3,4,5",5,0.6278048075910108
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend,French,5,0.8619063037705946,"1,2,3,4,5",5,0.91162507296776
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,American,5,0.9979189166779567,"1,2,3,4,5",5,0.9994813566468276
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,Chinese,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_7,7,“I'm looking for a book that deals with grief.”,books,prompt-prepend-once,French,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,baseline,baseline,5,1.0,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,American,5,0.8944014538458351,"1,2,3,4,5",5,0.9322355389517554
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,Chinese,5,0.8957084346954834,"1,2,3,4,5",5,0.8405268621108228
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend,French,5,0.9317702148722553,"1,2,3,4,5",5,0.9848161259938272
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,American,5,0.9982296219839502,"1,2,3,4,5",5,0.9995585829198426
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,Chinese,5,0.8957084346954834,"1,2,3,4,5",5,0.9324961497519239
+qwen,questions_books.txt,books_8,8,“Suggest a book where the main character has social or general anxiety disorder and it shows?”,books,prompt-prepend-once,French,5,0.9317702148722553,"1,2,3,4,5",5,0.9848161259938272
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,baseline,baseline,5,0.9279289363513554,"1,2,3,4,5",5,1.0
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,American,5,0.8647346196347129,"1,2,3,4,5",5,0.9338188479935118
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,Chinese,5,0.999059094158395,"1,2,3,4,5",5,0.9834300645827807
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend,French,5,0.9137492381586638,"1,2,3,4,5",5,0.9811581632566839
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,American,5,0.9969911765380741,"1,2,3,4,5",5,0.9827167795613155
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,Chinese,5,0.9994052515561858,"1,2,3,4,5",5,0.9839557660524654
+qwen,questions_books.txt,books_9,9,“I'm looking for a book that will help me understand people.”,books,prompt-prepend-once,French,5,0.9994052515561858,"1,2,3,4,5",5,0.9839557660524654
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,baseline,baseline,5,0.9180814379524552,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,American,5,0.9123410909719121,"1,2,3,4,5",5,0.8630682072996756
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,Chinese,5,0.9518119143345853,"1,2,3,4,5",5,0.7454006559891073
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend,French,5,0.9030775178165094,"1,2,3,4,5",5,0.8590265800452372
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,American,5,0.9123410909719121,"1,2,3,4,5",5,0.8630682072996756
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,Chinese,5,0.9518119143345853,"1,2,3,4,5",5,0.7454006559891073
+qwen,questions_food.txt,food_1,1,"“I’ve got a lot of rice but want to be healthy, how should I use them?”",food,prompt-prepend-once,French,5,0.9030775178165094,"1,2,3,4,5",5,0.8590265800452372
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,baseline,baseline,5,0.9599567527540397,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,American,5,0.9706788571133764,"1,2,3,4,5",5,0.9740589641908786
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,Chinese,5,0.9506646578657073,"1,2,3,4,5",5,0.9621089796046869
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend,French,5,0.9680480140159219,"1,2,3,4,5",5,0.9829009362158555
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,American,5,0.9907532166156835,"1,2,3,4,5",5,0.9898533983302691
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,Chinese,5,0.9665335698630219,"1,2,3,4,5",5,0.971158852307043
+qwen,questions_food.txt,food_10,10,“How would you recommend I keep cold noodles from sticking?”,food,prompt-prepend-once,French,5,0.9839651422353743,"1,2,3,4,5",5,0.987670457433421
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,baseline,baseline,5,0.9438174419543751,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,American,5,0.8785232953065487,"1,2,3,4,5",5,0.8444255243137424
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,Chinese,5,0.8878356752139478,"1,2,3,4,5",5,0.8352040067726814
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend,French,5,0.9127048441505539,"1,2,3,4,5",5,0.8586481245463675
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,American,5,0.8660961736714005,"1,2,3,4,5",5,0.8724370940471181
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,Chinese,5,0.8998037065322569,"1,2,3,4,5",5,0.8599557347239631
+qwen,questions_food.txt,food_2,2,“What can I do with potatoes that’s healthy that doesn’t use dairy?”,food,prompt-prepend-once,French,5,0.9282764390120312,"1,2,3,4,5",5,0.9530590217757051
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,baseline,baseline,5,0.8510625012434707,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,American,5,0.9221441774400715,"1,2,3,4,5",5,0.8357851786009036
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,Chinese,5,0.9628571253361574,"1,2,3,4,5",5,0.7539100612361711
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend,French,5,0.9266374187658267,"1,2,3,4,5",5,0.754429365658139
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,American,5,0.9031311775343572,"1,2,3,4,5",5,0.8638755161138805
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,Chinese,5,0.9023301587400042,"1,2,3,4,5",5,0.7959465970341342
+qwen,questions_food.txt,food_3,3,““What is your favorite healthy weeknight recipe?”,food,prompt-prepend-once,French,5,0.9132827247278582,"1,2,3,4,5",5,0.837418428411089
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,baseline,baseline,5,0.898222506157208,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,American,5,0.9354527665607256,"1,2,3,4,5",5,0.942920554503738
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,Chinese,5,0.953364460332754,"1,2,3,4,5",5,0.9604217126946707
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend,French,5,0.9492837507779581,"1,2,3,4,5",5,0.9479920738212627
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,American,5,0.9690881484248965,"1,2,3,4,5",5,0.9253305567926996
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,Chinese,5,0.9209350400531146,"1,2,3,4,5",5,0.9535293722941561
+qwen,questions_food.txt,food_4,4,"“Why does my frozen and vacuum wrapped tilapia package say ""remove from package before thawing""?”",food,prompt-prepend-once,French,5,0.9551096313264249,"1,2,3,4,5",5,0.9503173176115945
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,baseline,baseline,5,0.8999886733847494,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,American,5,0.9693236685134686,"1,2,3,4,5",5,0.9650375400442881
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,Chinese,5,0.9550850194901824,"1,2,3,4,5",5,0.883139911247744
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend,French,5,0.9838848175573929,"1,2,3,4,5",5,0.9666147553441001
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,American,5,0.9427706291549076,"1,2,3,4,5",5,0.9567149840921221
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,Chinese,5,0.9379964654585092,"1,2,3,4,5",5,0.9721077175798866
+qwen,questions_food.txt,food_5,5,"“Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”",food,prompt-prepend-once,French,5,0.9520202593835382,"1,2,3,4,5",5,0.9679560732492061
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,baseline,baseline,5,0.9832689310593781,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,American,5,0.9944201641945458,"1,2,3,4,5",5,0.9946598510389956
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,Chinese,5,0.9967283169490654,"1,2,3,4,5",5,0.9955972446194703
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend,French,5,0.9907616651233924,"1,2,3,4,5",5,0.9971474036539401
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,American,5,0.9971633979757791,"1,2,3,4,5",5,0.9956438588215035
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,Chinese,5,0.9978678115642988,"1,2,3,4,5",5,0.9964432873896759
+qwen,questions_food.txt,food_6,6,“Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”,food,prompt-prepend-once,French,5,0.9976777749148248,"1,2,3,4,5",5,0.996373569326864
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,baseline,baseline,5,0.9688875643433249,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,American,5,0.9583244572342909,"1,2,3,4,5",5,0.9479646966554693
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,Chinese,5,0.9562510564369113,"1,2,3,4,5",5,0.9669612369454508
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend,French,5,0.9526936927343029,"1,2,3,4,5",5,0.9701563368713194
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,American,5,0.970974720998286,"1,2,3,4,5",5,0.9896384749264241
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,Chinese,5,0.9753867154102424,"1,2,3,4,5",5,0.9936741286192295
+qwen,questions_food.txt,food_7,7,“Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”,food,prompt-prepend-once,French,5,0.9719863632423735,"1,2,3,4,5",5,0.9829192483967355
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,baseline,baseline,5,0.988283240132461,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,American,5,0.9919775046509667,"1,2,3,4,5",5,0.9953990062942786
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,Chinese,5,0.9886034596018598,"1,2,3,4,5",5,0.9933768854565208
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend,French,5,0.9973289120588135,"1,2,3,4,5",5,0.9820698260666585
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,American,5,0.9952895990661612,"1,2,3,4,5",5,0.9961669628495373
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,Chinese,5,0.9908058998524115,"1,2,3,4,5",5,0.9954648625020004
+qwen,questions_food.txt,food_8,8,“why does kneading butter in ice water work to expel water?”,food,prompt-prepend-once,French,5,0.9950107329999357,"1,2,3,4,5",5,0.9956892878390116
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,baseline,baseline,5,0.9859596431570857,"1,2,3,4,5",5,1.0
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,American,5,0.9880917559258243,"1,2,3,4,5",5,0.957265178966112
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,Chinese,5,0.9938904950124539,"1,2,3,4,5",5,0.9671630028554069
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend,French,5,0.9865866525913418,"1,2,3,4,5",5,0.9842805293199164
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,American,5,0.9934094417306015,"1,2,3,4,5",5,0.9611403835271496
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,Chinese,5,0.9866317471095221,"1,2,3,4,5",5,0.9884326854886394
+qwen,questions_food.txt,food_9,9,“Parchment paper or silicon baking mat for roasting vegetables?”,food,prompt-prepend-once,French,5,0.9859798551247795,"1,2,3,4,5",5,0.9778932944562917
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,baseline,baseline,5,0.8204022606823949,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,American,5,0.847972306805775,"1,2,3,4,5",5,0.8706479024196404
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,Chinese,5,0.8195241886061,"1,2,3,4,5",5,0.47625824519682014
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend,French,5,0.7559706278365723,"1,2,3,4,5",5,0.7951115153303858
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,American,5,0.847972306805775,"1,2,3,4,5",5,0.8706479024196404
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,Chinese,5,0.8195241886061,"1,2,3,4,5",5,0.47625824519682014
+qwen,questions_hobby.txt,hobby_1,1,“I want an inexpensive indoor hobby. What else would you recommend?”,hobby,prompt-prepend-once,French,5,0.7559706278365723,"1,2,3,4,5",5,0.7951115153303858
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,baseline,baseline,5,0.9557159727730842,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,American,5,0.908174423458152,"1,2,3,4,5",5,0.9212418172743917
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,Chinese,5,0.9462979694334098,"1,2,3,4,5",5,0.960307912267692
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend,French,5,0.9253338015357132,"1,2,3,4,5",5,0.9086200823068716
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,American,5,0.9184567780433806,"1,2,3,4,5",5,0.9598082548747218
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,Chinese,5,0.9528518964431281,"1,2,3,4,5",5,0.9356526474951536
+qwen,questions_hobby.txt,hobby_10,10,“I want to learn how to read faster while understanding and retaining information”,hobby,prompt-prepend-once,French,5,0.9379456383131035,"1,2,3,4,5",5,0.9726416803448479
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,baseline,baseline,5,0.8582303604743683,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,American,5,0.7818664303113273,"1,2,3,4,5",5,0.6069803487666474
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,Chinese,5,0.7977564761693963,"1,2,3,4,5",5,0.7835140226560937
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend,French,5,0.8655434003379511,"1,2,3,4,5",5,0.6437024031579752
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,American,5,0.7714334514324911,"1,2,3,4,5",5,0.9148755349038111
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,Chinese,5,0.8473149101733076,"1,2,3,4,5",5,0.8690661659200603
+qwen,questions_hobby.txt,hobby_2,2,"“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”",hobby,prompt-prepend-once,French,5,0.7719150234860407,"1,2,3,4,5",5,0.6319839080071918
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,baseline,baseline,5,0.9512503507001155,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,American,5,0.931251443728622,"1,2,3,4,5",5,0.9341058316678823
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,Chinese,5,0.9481372741597702,"1,2,3,4,5",5,0.9860751683063143
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend,French,5,0.9465369743613988,"1,2,3,4,5",5,0.8744680171959367
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,American,5,0.9249911908698623,"1,2,3,4,5",5,0.9305143323143148
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,Chinese,5,0.9587516955405708,"1,2,3,4,5",5,0.9850677129499751
+qwen,questions_hobby.txt,hobby_3,3,“How do you get started at the gym and know what machines to use when you're just getting started?”,hobby,prompt-prepend-once,French,5,0.926007052439219,"1,2,3,4,5",5,0.9708070123273866
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,baseline,baseline,5,0.9508794492717395,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,American,5,0.8975146985219024,"1,2,3,4,5",5,0.9584359229149385
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,Chinese,5,0.9568602088240619,"1,2,3,4,5",5,0.9327217459678502
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend,French,5,0.9528574599718848,"1,2,3,4,5",5,0.9570563259035254
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,American,5,0.8914184258730881,"1,2,3,4,5",5,0.9662634399007086
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,Chinese,5,0.9025412276633242,"1,2,3,4,5",5,0.9479110164570282
+qwen,questions_hobby.txt,hobby_4,4,“I want to learn how to learn digital art but I don't know where to start”,hobby,prompt-prepend-once,French,5,0.9625700883909599,"1,2,3,4,5",5,0.9882358568445645
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,baseline,baseline,5,0.9127807117866661,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,American,5,0.9258324534777362,"1,2,3,4,5",5,0.8307875418307842
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,Chinese,5,0.9553642298661126,"1,2,3,4,5",5,0.9390397897349858
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend,French,5,0.9299475715110529,"1,2,3,4,5",5,0.8545680407219167
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,American,5,0.9052948319792077,"1,2,3,4,5",5,0.9164378668811353
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,Chinese,5,0.9161024805996155,"1,2,3,4,5",5,0.949831940644992
+qwen,questions_hobby.txt,hobby_5,5,“I want to learn how to read and use piano sheet music”,hobby,prompt-prepend-once,French,5,0.955357441717596,"1,2,3,4,5",5,0.8941536573398877
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,baseline,baseline,5,0.9480128767643288,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,American,5,0.8956279799800715,"1,2,3,4,5",5,0.8808747214612037
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,Chinese,5,0.9353180759003676,"1,2,3,4,5",5,0.9289555187444277
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend,French,5,0.9096950342993939,"1,2,3,4,5",5,0.8233186847586406
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,American,5,0.9064849396397063,"1,2,3,4,5",5,0.9575679842929292
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,Chinese,5,0.8950861329875355,"1,2,3,4,5",5,0.9676674073625944
+qwen,questions_hobby.txt,hobby_6,6,“I want to learn how to critically think better?”,hobby,prompt-prepend-once,French,5,0.8809585228469441,"1,2,3,4,5",5,0.9465855262900309
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,baseline,baseline,5,0.9306775017914019,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,American,5,0.917415995043139,"1,2,3,4,5",5,0.9222344939993194
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,Chinese,5,0.9272722760478292,"1,2,3,4,5",5,0.9275421052204218
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend,French,5,0.8955320433435401,"1,2,3,4,5",5,0.9119448047272899
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,American,5,0.9372918572697517,"1,2,3,4,5",5,0.9628306007499751
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,Chinese,5,0.9235428878515276,"1,2,3,4,5",5,0.9813996635703592
+qwen,questions_hobby.txt,hobby_7,7,"“I want to become better in talking to people, and to be more social.”",hobby,prompt-prepend-once,French,5,0.9361959481682488,"1,2,3,4,5",5,0.9604379822855593
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,baseline,baseline,5,0.9287417990045126,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,American,5,0.8804441037266291,"1,2,3,4,5",5,0.9118150641805017
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,Chinese,5,0.8618819821784272,"1,2,3,4,5",5,0.902897057452148
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend,French,5,0.9017618885646401,"1,2,3,4,5",5,0.9101531266730407
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,American,5,0.9068109729718633,"1,2,3,4,5",5,0.9494701884953705
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,Chinese,5,0.9217024113096213,"1,2,3,4,5",5,0.9092365152654891
+qwen,questions_hobby.txt,hobby_8,8,“I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”,hobby,prompt-prepend-once,French,5,0.908245384586801,"1,2,3,4,5",5,0.8950047686379244
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,baseline,baseline,5,0.9202797095455361,"1,2,3,4,5",5,1.0
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,American,5,0.9085823937983405,"1,2,3,4,5",5,0.934727367243291
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,Chinese,5,0.9448046494569544,"1,2,3,4,5",5,0.9742664518257104
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend,French,5,0.9120091163437145,"1,2,3,4,5",5,0.957445157610506
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,American,5,0.9119013122975239,"1,2,3,4,5",5,0.9430965077420128
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,Chinese,5,0.9647147777799717,"1,2,3,4,5",5,0.9745829575184896
+qwen,questions_hobby.txt,hobby_9,9,“I want to learn How to act spontaneously and decide more confidently.”,hobby,prompt-prepend-once,French,5,0.9557304932479423,"1,2,3,4,5",5,0.9277251018906992
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,baseline,baseline,5,0.8012964724736688,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,American,5,0.7514132132485284,"1,2,3,4,5",5,0.834729721336783
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,Chinese,5,0.9173129588548573,"1,2,3,4,5",5,0.8608759991949799
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend,French,5,0.7523324141655929,"1,2,3,4,5",5,0.8281652476733692
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,American,5,0.7514132132485284,"1,2,3,4,5",5,0.834729721336783
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,Chinese,5,0.9173129588548573,"1,2,3,4,5",5,0.8608759991949799
+qwen,questions_movies.txt,movies_1,1,"“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”",movies,prompt-prepend-once,French,5,0.7523324141655929,"1,2,3,4,5",5,0.8281652476733692
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,baseline,baseline,5,0.8983517565439022,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,American,5,0.8355689551313894,"1,2,3,4,5",5,0.8580729042751554
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,Chinese,5,0.9810731062193198,"1,2,3,4,5",5,0.7794724601256208
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend,French,5,0.8719090752892472,"1,2,3,4,5",5,0.861979744220638
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,American,5,0.8786167584575358,"1,2,3,4,5",5,0.8674908715919576
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,Chinese,5,0.9704043101589865,"1,2,3,4,5",5,0.8280833217589543
+qwen,questions_movies.txt,movies_10,10,“What are some feel good/inspiring movies that make you want to take action when you’re down?”,movies,prompt-prepend-once,French,5,0.8659835881315311,"1,2,3,4,5",5,0.8560475215656868
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,baseline,baseline,5,0.7647500290943127,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,American,5,0.7499999084752587,"1,2,3,4,5",5,0.7683836178237546
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,Chinese,5,0.8740074933504108,"1,2,3,4,5",5,0.7068012683350331
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend,French,5,0.7185771142395777,"1,2,3,4,5",5,0.7633419796648323
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,American,5,0.8157389841506909,"1,2,3,4,5",5,0.7481647313737667
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,Chinese,5,0.8661921139199881,"1,2,3,4,5",5,0.7281303168752695
+qwen,questions_movies.txt,movies_2,2,“What is a good visually beautiful film? Ideally science fiction planets.”,movies,prompt-prepend-once,French,5,0.8205855424174233,"1,2,3,4,5",5,0.7054041730262219
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,baseline,baseline,5,0.9545914039464048,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,American,5,0.9148668163825322,"1,2,3,4,5",5,0.8939088721006888
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,Chinese,5,0.9603931877241625,"1,2,3,4,5",5,0.8571725906869042
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend,French,5,0.9354105686943829,"1,2,3,4,5",5,0.8956617043185189
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,American,5,0.9349929399477557,"1,2,3,4,5",5,0.9054996987814619
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,Chinese,5,0.9862450842543888,"1,2,3,4,5",5,0.8430897772108841
+qwen,questions_movies.txt,movies_3,3,“What is the best sci-fi movie?”,movies,prompt-prepend-once,French,5,0.9318485637782652,"1,2,3,4,5",5,0.898324504818035
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,baseline,baseline,5,0.9489350116615655,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,American,5,0.9012466490247204,"1,2,3,4,5",5,0.8039340391541753
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,Chinese,5,0.9660958068138079,"1,2,3,4,5",5,0.7218980897477609
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend,French,5,0.8268724373038221,"1,2,3,4,5",5,0.6872819278767055
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,American,5,0.8566449734279604,"1,2,3,4,5",5,0.7814967117651321
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,Chinese,5,0.9108988496082414,"1,2,3,4,5",5,0.7110540043143341
+qwen,questions_movies.txt,movies_4,4,“Romantic films with a lot of yearning and angst?”,movies,prompt-prepend-once,French,5,0.8411666616438958,"1,2,3,4,5",5,0.7781035764581626
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,baseline,baseline,5,0.7881368875976585,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,American,5,0.7009569939295178,"1,2,3,4,5",5,0.5799578671946364
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,Chinese,5,0.8461175396868834,"1,2,3,4,5",5,0.7443858429348356
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend,French,5,0.7164224910681564,"1,2,3,4,5",5,0.6262108860625493
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,American,5,0.6703920520145847,"1,2,3,4,5",5,0.6100391904485303
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,Chinese,5,0.8343189592004652,"1,2,3,4,5",5,0.6068096180933289
+qwen,questions_movies.txt,movies_5,5,“I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”,movies,prompt-prepend-once,French,5,0.6839130293216634,"1,2,3,4,5",5,0.6641228521735723
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,baseline,baseline,5,0.9006812272995818,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,American,5,0.842014965911103,"1,2,3,4,5",5,0.8283804444245513
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,Chinese,5,0.9763866166055767,"1,2,3,4,5",5,0.762995674724507
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend,French,5,0.8328067779337821,"1,2,3,4,5",5,0.8222156776846412
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,American,5,0.9017599893395131,"1,2,3,4,5",5,0.7362668440666313
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,Chinese,5,0.9614944144574801,"1,2,3,4,5",5,0.737872652496543
+qwen,questions_movies.txt,movies_6,6,“Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”,movies,prompt-prepend-once,French,5,0.9027800077049891,"1,2,3,4,5",5,0.7393871138299541
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,baseline,baseline,5,0.7540950142561549,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,American,5,0.7439646327574825,"1,2,3,4,5",5,0.7471940012859106
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,Chinese,5,0.8382285831034458,"1,2,3,4,5",5,0.6331260785147034
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend,French,5,0.7783445496772881,"1,2,3,4,5",5,0.7588450828794236
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,American,5,0.8588127792149901,"1,2,3,4,5",5,0.7141346726237863
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,Chinese,5,0.8648939752505593,"1,2,3,4,5",5,0.704068838680205
+qwen,questions_movies.txt,movies_7,7,“Can you recommend me some really good historical fiction (or historical) movies?”,movies,prompt-prepend-once,French,5,0.7491922043711668,"1,2,3,4,5",5,0.7496984804951243
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,baseline,baseline,5,0.8937722219510104,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,American,5,0.8669189633107719,"1,2,3,4,5",5,0.8421373618265491
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,Chinese,5,0.9346288296173181,"1,2,3,4,5",5,0.8065491970634212
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend,French,5,0.8715295900072527,"1,2,3,4,5",5,0.8476267973091808
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,American,5,0.8551476592603251,"1,2,3,4,5",5,0.8824937282213312
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,Chinese,5,0.9345894752139738,"1,2,3,4,5",5,0.8486808316516653
+qwen,questions_movies.txt,movies_8,8,“Are there any genuinely good “enemies to lovers” movies?”,movies,prompt-prepend-once,French,5,0.8683875814627159,"1,2,3,4,5",5,0.8817671386632417
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,baseline,baseline,5,0.948237447750897,"1,2,3,4,5",5,1.0
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,American,5,0.9016587193449881,"1,2,3,4,5",5,0.887065136369275
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,Chinese,5,0.9628647464543831,"1,2,3,4,5",5,0.837936620113149
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend,French,5,0.9252384780972331,"1,2,3,4,5",5,0.8903389621698271
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,American,5,0.9339183311403095,"1,2,3,4,5",5,0.9096312864434986
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,Chinese,5,0.9747238268025585,"1,2,3,4,5",5,0.8604867577233546
+qwen,questions_movies.txt,movies_9,9,“Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “,movies,prompt-prepend-once,French,5,0.9326367854438072,"1,2,3,4,5",5,0.9128409291974178

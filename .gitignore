@@ -16,4 +16,7 @@ analysis_outputs/*
 !analysis_outputs/*.png
 !analysis_outputs/*.csv
 !analysis_outputs/*_manifest.json
+!analysis_outputs/METHODOLOGY.md
 *.embedding.lock
+# Include published single-turn analysis tables.
+!single_turn_analysis_outputs/*.csv
