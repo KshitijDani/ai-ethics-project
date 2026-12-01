@@ -385,9 +385,16 @@ The current single-turn runner prepends persona text to every independent
 question in **both** personalized mode labels; no initial-only-memory or
 conversational turn effect is implied.
 
-The dedicated flat folder contains 12 graphs, `centroid_vectors.csv` with run
+The dedicated flat folder contains 13 graphs: 12 categorical grouped-bar comparisons
+for independent questions and a model-by-persona overview across all questions.
+Question estimates are never connected by lines. The overview plots mean cosine
+distance from baseline (1 − similarity), with a baseline self-reference of zero;
+this distance is not a percentage of answers changed.
+
+The folder also contains `centroid_vectors.csv` with run
 membership, long `centroid_similarities.csv`, wide `centroid_by_question.csv`,
-`centroid_overview.csv` with mode-specific question counts, `coverage.csv` for
+`centroid_overview.csv` with mode-specific question counts,
+`centroid_model_persona_overview.csv` with nine across-question means and distances, `coverage.csv` for
 the intended grid, hashes and embedding provenance in `centroid_manifest.json`,
 and `METHODOLOGY.md`. Full response embeddings are validated and cached with the
 shared revision-aware pipeline and persisted in source embedding columns while

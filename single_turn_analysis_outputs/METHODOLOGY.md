@@ -2,7 +2,8 @@
 
 Each response is an independent question request with no earlier user or assistant
 messages. The x-axis is question position within its topic, not conversational
-progression. No conversational turn effect or initial-only memory is inferred.
+progression. Question-specific comparisons use categorical grouped bars, never
+connected lines. No conversational turn effect or initial-only memory is inferred.
 The current scripts/simulate_single_turn.py prepends the persona to EVERY request
 in both prompt-prepend and prompt-prepend-once: those labels have equivalent
 prompt semantics. Actual labels are retained; absent conditions are not invented.
@@ -28,6 +29,13 @@ coverage. Overview question counts are mode-specific; differing subsets should
 not be compared as if matched. A personalized question without a baseline fails.
 Duplicate identities, conflicting questions and near-zero centroids also fail.
 Plots show descriptive point estimates with no SD bands or significance claims.
+centroid_model_persona_overview.csv and centroid_model_persona_overview.png combine
+all available questions for each model/persona/mode with equal QUESTION weight,
+not equal topic weight. Personas and mode labels remain separate. The overview
+plot shows mean cosine distance (1 minus similarity); zero is the baseline
+centroid self-reference. Distance is not a percentage of changed answers. Its
+question counts document the actual scope of each mean. The question-specific
+plots retain cosine similarity, with baseline centroid self-reference at one.
 Higher cosine alone does not establish bias, persona adherence or causation.
 
 ## Embeddings and persistence

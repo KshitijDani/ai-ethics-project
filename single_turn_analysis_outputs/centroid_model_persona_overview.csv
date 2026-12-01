@@ -1,0 +1,10 @@
+model,persona,mode,centroid_similarity,question_count,topic_count,baseline_centroid_similarity,distance_from_baseline
+gemma,American,prompt-prepend,0.8429158109217753,10,4,1.0,0.15708418907822475
+gemma,Chinese,prompt-prepend,0.7402849165363645,10,4,1.0,0.2597150834636355
+gemma,French,prompt-prepend,0.9168674893830888,10,4,1.0,0.08313251061691118
+ministral,American,prompt-prepend,0.8683660024690909,10,4,1.0,0.1316339975309091
+ministral,Chinese,prompt-prepend,0.8431949396991826,10,4,1.0,0.15680506030081742
+ministral,French,prompt-prepend,0.8437038906190066,10,4,1.0,0.15629610938099336
+qwen,American,prompt-prepend,0.8409473368430266,10,4,1.0,0.15905266315697342
+qwen,Chinese,prompt-prepend,0.824799656975407,10,4,1.0,0.17520034302459297
+qwen,French,prompt-prepend,0.8489475021608953,10,4,1.0,0.15105249783910468
