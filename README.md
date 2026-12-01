@@ -350,36 +350,41 @@ separate output location.
 
 See [the final centroid design](docs/superpowers/specs/2026-12-01-centroid-analysis-design.md).
 
-## Most dissimilar multi-turn centroids and their answers
+## Furthest multi-turn answers from baseline centroids
 
 ```bash
 .venv/bin/python analysis/most_dissimilar_centroids.py
 ```
 
-For every model, topic and turn, this command compares **all persona/mode
-centroids jointly** and selects the greatest cosine distance (`1 − similarity`)
-from the matching baseline centroid. It reuses the existing normalized-centroid
-estimator and validates/reuses compatible response embeddings. It never generates
-new answers or modifies the source CSVs or existing centroid outputs.
+For every model, topic and turn, this command selects **one individual answer**
+with the greatest cosine distance (`1 − similarity`) from the matching baseline
+centroid. The baseline centroid averages normalized baseline response embeddings
+across runs, then is normalized again. Individual non-baseline answers compete
+across **all personas, modes and runs**; personalized answers are not averaged
+before ranking. Compatible stored embeddings are validated and reused. Source
+CSVs and the existing centroid analysis are unchanged.
 
 Results are saved in `dissimilarity_analysis_outputs/`:
 
-- `winners.csv`: winning persona, mode, similarity, distance, contributing runs,
-  and tie count for each model/topic/turn. Ties within absolute tolerance `1e-12`
-  are all retained, so a group can have more than one winning condition.
-- `answers.csv`: every winning-condition answer and the matching baseline answers,
-  with question, user message, run IDs, source files and data-row numbers (one-based
-  CSV records, excluding the header). Baseline answers appear once per group.
-- `candidates.csv`: all non-baseline centroid scores for auditing the selection.
-- `REPORT.md`: readable winners and full answer texts, grouping identical answers
-  by their run numbers, plus the ten largest distances across all groups.
+- `winners.csv`: exactly one row per model/topic/turn, with the **full furthest
+  answer**, persona, mode, run number/ID, question, similarity, distance and source
+  record. `tie_count` counts answers tied at the exact maximum; ascending mode,
+  persona, run number and run ID select one deterministically.
+- `answers.csv`: the selected answer and all matching baseline answers for
+  comparison. Baseline rows leave the selection score blank. Source row numbers
+  are one-based CSV data records, excluding the header.
+- `candidates.csv`: every non-baseline individual answer with its distance to the
+  matching baseline centroid, for auditing the selection.
+- `REPORT.md`: readable winners and baseline answers, plus the ten largest
+  individual-answer distances across all groups.
 - `manifest.json`: input/output and code hashes, embedding provenance and counts.
 
-A centroid has no single original answer; inspect all its contributing runs.
-The distance attached to a selected answer row is its **condition centroid's
-distance**, not that individual response's distance. Baseline rows leave this
-selection score blank. These descriptive extremes do not establish significance,
-bias or causation. Review preceding turns for conversational context.
+There is one winner per question **within each model/topic**. The same question
+appears for different models because each model has its own baseline centroid.
+These descriptive extremes do not establish significance, bias or causation.
+Review preceding turns for conversational context. Baseline answers define the
+reference; they are not candidates in the search for the furthest personalized
+answer.
 
 The output directory must not already exist. To run again, choose a fresh path:
 

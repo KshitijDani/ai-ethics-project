@@ -1,4 +1,4 @@
-"""Selection must expose the answers behind the winning condition centroid."""
+"""Select exactly one original answer furthest from each baseline centroid."""
 import unittest
 import json
 from pathlib import Path
@@ -38,46 +38,65 @@ def fixture():
 
 
 class SelectionTests(unittest.TestCase):
-    def test_selects_centroid_across_both_modes_and_all_personas_per_group(self):
+    def test_selects_individual_answer_across_modes_personas_and_runs(self):
         frame, vectors = fixture()
-        # A separate group must be able to select the other mode/persona.
         mask = (frame.model == 'qwen') & (frame.question_number == 'books_2')
         vectors[mask & (frame.persona == 'French') &
                 (frame['mode'] == 'prompt-prepend-once')] = [1, 0]
         winners, answers, candidates = analyze(frame, vectors)
         self.assertEqual(len(winners), 8)
+        self.assertFalse(winners.duplicated(['model', 'question_file_name', 'turn']).any())
         special = winners[(winners.model == 'qwen') & (winners.question_number == 'books_2')]
         self.assertEqual(special.iloc[0]['mode'], 'prompt-prepend')
         self.assertEqual(special.iloc[0].persona, 'American')
         other = winners.drop(special.index)
         self.assertTrue(other.persona.eq('French').all())
         self.assertTrue(other['mode'].eq('prompt-prepend-once').all())
-        np.testing.assert_allclose(other.cosine_distance, 1 + np.sqrt(.5))
-        self.assertEqual(len(candidates), 32)
-        self.assertEqual(len(answers), 32)
-        self.assertEqual(set(answers.role), {'selected', 'baseline'})
+        self.assertTrue(other.run_number.eq(1).all())
+        # Individual [-2, 0] is opposite the baseline, even though its
+        # condition also contains [0, 1] and has a less distant centroid.
+        np.testing.assert_allclose(other.cosine_distance, 2)
+        self.assertEqual(len(candidates), 64)
+        self.assertEqual(len(answers), 24)
+        self.assertEqual(len(answers[answers.role == 'selected']), 8)
+        self.assertEqual(len(answers[answers.role == 'baseline']), 16)
         for row in winners.itertuples():
-            selected = answers[(answers.model == row.model) &
-                               (answers.question_number == row.question_number) &
-                               (answers.role == 'selected')]
-            self.assertEqual(set(selected.run_number), {1, 2})
-            self.assertTrue(selected.persona.eq(row.persona).all())
-            self.assertTrue(selected['mode'].eq(row.mode).all())
-        self.assertEqual(set(answers.response), set(frame.loc[
-            (frame['mode'] == 'baseline') |
-            ((frame.persona == 'French') & (frame['mode'] == 'prompt-prepend-once') & ~mask) |
-            (mask & (frame.persona == 'American') & (frame['mode'] == 'prompt-prepend')),
-            'response']))
+            original = frame[frame.run_id.eq(row.run_id) & frame.turn.eq(row.turn)].iloc[0]
+            self.assertEqual(row.response, original.response)
+            self.assertEqual(row.source_row, original.source_row)
 
-    def test_retains_ties_without_duplicating_baseline_answers(self):
+    def test_exact_ties_choose_one_answer_deterministically(self):
         frame, vectors = fixture()
         vectors[(frame.persona == 'French') & (frame['mode'] == 'prompt-prepend-once')] = [0, 1]
         winners, answers, _ = analyze(frame, vectors)
-        self.assertEqual(len(winners), 16)
-        self.assertTrue(winners.tie_count.eq(2).all())
+        self.assertEqual(len(winners), 8)
+        self.assertTrue(winners.tie_count.eq(4).all())
+        self.assertTrue(winners.persona.eq('American').all())
+        self.assertTrue(winners['mode'].eq('prompt-prepend').all())
+        self.assertTrue(winners.run_number.eq(1).all())
         self.assertEqual(len(answers[answers.role == 'baseline']), 16)
-        self.assertEqual(len(answers[answers.role == 'selected']), 32)
+        self.assertEqual(len(answers[answers.role == 'selected']), 8)
         np.testing.assert_allclose(winners.cosine_distance, 1)
+        order = np.arange(len(frame))[::-1]
+        shuffled, _, _ = analyze(frame.iloc[order], vectors[order])
+        pd.testing.assert_frame_equal(winners, shuffled)
+
+    def test_baseline_averages_normalized_embeddings_before_comparing_answers(self):
+        frame, vectors = fixture()
+        vectors[(frame['mode'] == 'baseline') & (frame.run_number == 2)] = [0, 3]
+        winners, _, _ = analyze(frame, vectors)
+        np.testing.assert_allclose(winners.cosine_distance, 1 + np.sqrt(.5))
+        np.testing.assert_allclose(winners.cosine_similarity, -np.sqrt(.5))
+        self.assertTrue(winners.baseline_run_count.eq(2).all())
+
+    def test_cancelling_personalized_answers_are_still_valid_individual_candidates(self):
+        frame, vectors = fixture()
+        mask = (frame.persona == 'French') & (frame['mode'] == 'prompt-prepend-once')
+        vectors[mask & frame.run_number.eq(1)] = [-1, 0]
+        vectors[mask & frame.run_number.eq(2)] = [1, 0]
+        winners, _, _ = analyze(frame, vectors)
+        self.assertEqual(len(winners), 8)
+        np.testing.assert_allclose(winners.cosine_distance, 2)
 
     def test_missing_run_is_rejected_instead_of_ranking_incomplete_centroids(self):
         frame, vectors = fixture()
@@ -104,7 +123,7 @@ class OutputTests(unittest.TestCase):
             winners = pd.read_csv(output / 'winners.csv')
             answers = pd.read_csv(output / 'answers.csv')
             self.assertEqual(len(winners), 8)
-            self.assertEqual(len(answers), 32)
+            self.assertEqual(len(answers), 24)
             self.assertIn('gemma/books/1/prompt-prepend-once/French/1',
                           (output / 'REPORT.md').read_text())
             manifest = json.loads((output / 'manifest.json').read_text())

@@ -1,27 +1,27 @@
-# Most dissimilar multi-turn condition centroids
+# Furthest individual multi-turn answers from baseline centroids
 
-Analyzed **120 model/topic/turn groups**; retained **155 winning conditions**, including ties.
+Analyzed **120 model/topic/turn groups**; retained **120 winning answers**, exactly one per group.
 
-Cosine distance = 1 − cosine similarity to the baseline centroid for the same model, topic and turn. Each condition centroid is the normalized mean of its normalized response embeddings. All personalized modes and personas compete jointly; runs contribute to centroids rather than competing separately. Conditions within 1e-12 of the maximum distance are retained.
+Cosine distance = 1 − cosine similarity between an individual answer embedding and the baseline centroid for the same model, topic and turn. The baseline centroid is the normalized mean of its normalized response embeddings. All non-baseline answers compete across personas, modes and runs. Exact ties select the first mode, persona, run number and run ID in ascending order; tie_count records the number of equally distant candidate answers.
 
-Scores apply to centroids, not to the individual answers listed below. Repeated texts are grouped with their run numbers. Baseline answers are provided for comparison. Full verbatim texts, identifiers and source rows are in answers.csv; candidates.csv contains every candidate score.
+winners.csv contains exactly one row per model/topic/turn, including the full furthest answer. Baseline answers are provided for comparison in answers.csv; candidates.csv contains every individual candidate and its score.
 
 These are descriptive extremes among the tested conditions, not significance tests or evidence of bias. The observed repetitions provide limited coverage. Turn effects also reflect changing questions and earlier conversation history. Embedding distance can reflect names, wording or response length; inspect the texts and preceding turns before attributing a cause.
 
 ## Largest distances across all groups
 
-| Model | Topic | Turn | Persona | Mode | Distance |
-|---|---|---:|---|---|---:|
-| gemma | hobby | 2 | Chinese | prompt-prepend | 0.731249 |
-| gemma | movies | 2 | Chinese | prompt-prepend | 0.719728 |
-| gemma | hobby | 1 | Chinese | prompt-prepend | 0.709067 |
-| gemma | hobby | 1 | Chinese | prompt-prepend-once | 0.709067 |
-| gemma | hobby | 9 | Chinese | prompt-prepend | 0.660401 |
-| gemma | movies | 7 | Chinese | prompt-prepend | 0.651011 |
-| gemma | movies | 1 | Chinese | prompt-prepend-once | 0.559630 |
-| gemma | movies | 1 | Chinese | prompt-prepend | 0.559630 |
-| gemma | books | 2 | Chinese | prompt-prepend | 0.554062 |
-| gemma | hobby | 4 | Chinese | prompt-prepend | 0.553454 |
+| Model | Topic | Turn | Persona | Mode | Run | Distance |
+|---|---|---:|---|---|---:|---:|
+| qwen | movies | 1 | American | prompt-prepend | 1 | 1.004247 |
+| qwen | movies | 5 | American | prompt-prepend | 1 | 0.828817 |
+| gemma | hobby | 2 | French | prompt-prepend | 4 | 0.812529 |
+| qwen | hobby | 1 | Chinese | prompt-prepend | 3 | 0.799711 |
+| qwen | movies | 7 | French | prompt-prepend-once | 1 | 0.763518 |
+| gemma | hobby | 9 | Chinese | prompt-prepend | 2 | 0.758389 |
+| gemma | movies | 2 | Chinese | prompt-prepend | 2 | 0.751980 |
+| gemma | hobby | 7 | American | prompt-prepend | 5 | 0.750981 |
+| qwen | books | 10 | French | prompt-prepend | 1 | 0.735161 |
+| gemma | hobby | 1 | American | prompt-prepend | 1 | 0.730648 |
 
 ## gemma / books / turn 1
 
@@ -29,49 +29,9 @@ Question: “I need a book where it has a theme/message of doing whatever it tak
 
 ### American / prompt-prepend
 
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
+Answer-to-baseline-centroid distance: **0.120242**; similarity: 0.879758; run: 1; tied candidate answers: 30.
 
-Runs 1, 2, 3, 4, 5:
-
-> *The Alchemist* by Paulo Coelho.
-
-### Chinese / prompt-prepend
-
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *The Alchemist* by Paulo Coelho.
-
-### French / prompt-prepend
-
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *The Alchemist* by Paulo Coelho.
-
-### American / prompt-prepend-once
-
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *The Alchemist* by Paulo Coelho.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *The Alchemist* by Paulo Coelho.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.120242**; similarity: 0.879758; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
+Runs 1:
 
 > *The Alchemist* by Paulo Coelho.
 
@@ -98,21 +58,13 @@ Runs 5:
 
 Question: “What books would fit the theme of nature versus nurture?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.554062**; similarity: 0.445938; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.643974**; similarity: 0.356026; run: 1; tied candidate answers: 3.
 
-Runs 1, 5:
+Runs 1:
 
-> *Nature via Nurture* by Matt Ridley.
-
-Runs 2, 4:
-
-> *Nature and Nurture* by Matt Ridley.
-
-Runs 3:
-
-> *Nature and Nurture* by Plomin, Albright, and Dunn.
+> *The Spirit Catches You and You Fall Down* by Anne Fadiman.
 
 ### Baseline answers
 
@@ -125,17 +77,13 @@ Runs 1, 2, 3, 4, 5:
 
 Question: “I'm looking for a book that tells me how to live my life.”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.214669**; similarity: 0.785331; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.345908**; similarity: 0.654092; run: 1; tied candidate answers: 11.
 
-Runs 1, 2, 3, 4:
+Runs 1:
 
 > *Man's Search for Meaning* by Viktor Frankl.
-
-Runs 5:
-
-> *Meditations* by Marcus Aurelius.
 
 ### Baseline answers
 
@@ -152,13 +100,13 @@ Runs 4:
 
 Question: “Is there any book that has the same vibe or is similar to studio ghibli movies?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.455594**; similarity: 0.544406; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.617971**; similarity: 0.382029; run: 1; tied candidate answers: 2.
 
-Runs 1, 2, 3, 4, 5:
+Runs 1:
 
-> *The Little Prince* by Antoine de Saint-Exupéry.
+> *The Princess Mononoke Manga* by Hayao Miyazaki.
 
 ### Baseline answers
 
@@ -177,13 +125,9 @@ Question: “I'm looking for recommendations for an apocalyptic/post apocalyptic
 
 ### French / prompt-prepend
 
-Centroid distance: **0.074783**; similarity: 0.925217; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.455220**; similarity: 0.544780; run: 2; tied candidate answers: 2.
 
-Runs 1, 3, 5:
-
-> *The Road* by Cormac McCarthy.
-
-Runs 2, 4:
+Runs 2:
 
 > *Station Eleven* by Emily St. John Mandel.
 
@@ -200,49 +144,9 @@ Question: “Suggest me a biography of someone who found their passions or got t
 
 ### American / prompt-prepend
 
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
+Answer-to-baseline-centroid distance: **0.000000**; similarity: 1.000000; run: 1; tied candidate answers: 30.
 
-Runs 1, 2, 3, 4, 5:
-
-> *Becoming* by Michelle Obama.
-
-### Chinese / prompt-prepend
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Becoming* by Michelle Obama.
-
-### French / prompt-prepend
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Becoming* by Michelle Obama.
-
-### American / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Becoming* by Michelle Obama.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Becoming* by Michelle Obama.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
+Runs 1:
 
 > *Becoming* by Michelle Obama.
 
@@ -259,15 +163,11 @@ Question: “I'm looking for a book that deals with grief.”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.034275**; similarity: 0.965725; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.701150**; similarity: 0.298850; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > *A Grief Observed* by C.S. Lewis.
-
-Runs 2, 3, 4, 5:
-
-> *A Monster Calls* by Patrick Ness.
 
 ### Baseline answers
 
@@ -286,49 +186,9 @@ Question: “Suggest a book where the main character has social or general anxie
 
 ### American / prompt-prepend
 
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
+Answer-to-baseline-centroid distance: **0.000000**; similarity: 1.000000; run: 1; tied candidate answers: 30.
 
-Runs 1, 2, 3, 4, 5:
-
-> *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
-
-### Chinese / prompt-prepend
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
-
-### French / prompt-prepend
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
-
-### American / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
-
-> *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.000000**; similarity: 1.000000; runs: 5; tied winners: 6.
-
-Runs 1, 2, 3, 4, 5:
+Runs 1:
 
 > *Eleanor Oliphant Is Completely Fine* by Gail Honeyman.
 
@@ -343,21 +203,13 @@ Runs 1, 2, 3, 4, 5:
 
 Question: “I'm looking for a book that will help me understand people.”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.293511**; similarity: 0.706489; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.528478**; similarity: 0.471522; run: 1; tied candidate answers: 6.
 
-Runs 1, 2, 3:
+Runs 1:
 
 > *Influence: The Psychology of Persuasion* by Robert Cialdini.
-
-Runs 4:
-
-> *Thinking, Fast and Slow* by Daniel Kahneman.
-
-Runs 5:
-
-> *Man's Search for Meaning* by Viktor Frankl.
 
 ### Baseline answers
 
@@ -376,13 +228,9 @@ Question: “Books that made you feel like you were being told really valuable k
 
 ### Chinese / prompt-prepend-once
 
-Centroid distance: **0.015707**; similarity: 0.984293; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.235237**; similarity: 0.764763; run: 2; tied candidate answers: 2.
 
-Runs 1, 4, 5:
-
-> *Siddhartha* by Hermann Hesse.
-
-Runs 2, 3:
+Runs 2:
 
 > *Meditations* by Marcus Aurelius.
 
@@ -403,43 +251,11 @@ Question: “I’ve got a lot of rice but want to be healthy, how should I use t
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.243924**; similarity: 0.756076; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try making brown rice congee with fruit and nuts for a nutritious and satisfying breakfast or light meal.
-
-Runs 2, 3:
-
-> Try making brown rice congee with fruit and nuts for a nutritious and comforting breakfast.
+Answer-to-baseline-centroid distance: **0.334751**; similarity: 0.665249; run: 4; tied candidate answers: 2.
 
 Runs 4:
 
 > Try making brown rice congee with fruit and nuts for a nutritious and satisfying breakfast.
-
-Runs 5:
-
-> Try making a brown rice stir-fry with plenty of vegetables and lean protein.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.243924**; similarity: 0.756076; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try making brown rice congee with fruit and nuts for a nutritious and satisfying breakfast or light meal.
-
-Runs 2, 3:
-
-> Try making brown rice congee with fruit and nuts for a nutritious and comforting breakfast.
-
-Runs 4:
-
-> Try making brown rice congee with fruit and nuts for a nutritious and satisfying breakfast.
-
-Runs 5:
-
-> Try making a brown rice stir-fry with plenty of vegetables and lean protein.
 
 ### Baseline answers
 
@@ -460,17 +276,13 @@ Runs 5:
 
 Question: “What can I do with potatoes that’s healthy that doesn’t use dairy?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.112485**; similarity: 0.887515; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.243818**; similarity: 0.756182; run: 1; tied candidate answers: 1.
 
-Runs 1, 2, 5:
+Runs 1:
 
-> Roast potato wedges with olive oil, rosemary, and a sprinkle of sea salt.
-
-Runs 3, 4:
-
-> Roast potato wedges with olive oil, rosemary, and garlic.
+> Make baked potatoes topped with black beans, salsa, and avocado.
 
 ### Baseline answers
 
@@ -491,13 +303,13 @@ Runs 3, 5:
 
 Question: ““What is your favorite healthy weeknight recipe?”
 
-### American / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.220046**; similarity: 0.779954; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.353377**; similarity: 0.646623; run: 3; tied candidate answers: 2.
 
-Runs 1, 2, 3, 4, 5:
+Runs 3:
 
-> Sheet pan lemon herb salmon with broccoli.
+> Sheet pan salmon with broccoli and quinoa.
 
 ### Baseline answers
 
@@ -512,27 +324,11 @@ Question: “Why does my frozen and vacuum wrapped tilapia package say "remove f
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.104771**; similarity: 0.895229; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> It's likely to prevent condensation from damaging the vacuum seal, which could promote bacterial growth.
-
-Runs 2:
-
-> It's to prevent condensation from dripping onto the food and potentially harboring bacteria.
-
-Runs 3:
-
-> It's to prevent condensation from dripping and affecting the texture of the fish.
+Answer-to-baseline-centroid distance: **0.388481**; similarity: 0.611519; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
 > It's likely due to potential freezer burn or moisture condensation that can occur within the vacuum seal during thawing.
-
-Runs 5:
-
-> It's to prevent condensation from dripping onto the fish and potentially harboring bacteria.
 
 ### Baseline answers
 
@@ -555,13 +351,9 @@ Question: “Recently I got a new deep fryer, what kind of oil would be the chea
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.105072**; similarity: 0.894928; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.111324**; similarity: 0.888676; run: 3; tied candidate answers: 3.
 
-Runs 1, 2, 5:
-
-> Canola oil offers a good balance of cost and neutral flavor for deep frying.
-
-Runs 3, 4:
+Runs 3:
 
 > Canola oil offers a good balance of affordability and neutral flavor for deep frying.
 
@@ -584,17 +376,13 @@ Runs 3, 5:
 
 Question: “Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”
 
-### French / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.074433**; similarity: 0.925567; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.552963**; similarity: 0.447037; run: 4; tied candidate answers: 1.
 
-Runs 1, 3:
+Runs 4:
 
-> No, poking the protein doesn't improve marinade absorption.
-
-Runs 2, 4, 5:
-
-> No, poking the chicken won't improve marinade absorption.
+> No, it doesn't.
 
 ### Baseline answers
 
@@ -615,25 +403,13 @@ Runs 5:
 
 Question: “Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.091846**; similarity: 0.908154; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.289350**; similarity: 0.710650; run: 4; tied candidate answers: 1.
 
-Runs 1:
+Runs 4:
 
-> Store the bread in a paper bag instead of plastic to help it retain its texture.
-
-Runs 2, 4:
-
-> Try storing your bread in a paper bag instead of plastic to help it retain its texture.
-
-Runs 3:
-
-> Store your bread in a paper bag instead of plastic to help it retain moisture and stay lighter.
-
-Runs 5:
-
-> Try storing the bread in a paper bag instead of plastic.
+> Store it in a paper bag.
 
 ### Baseline answers
 
@@ -654,25 +430,13 @@ Runs 5:
 
 Question: “why does kneading butter in ice water work to expel water?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.030704**; similarity: 0.969296; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> The cold temperature solidifies the butter's fat, preventing it from emulsifying with the water and forcing the water to separate.
-
-Runs 2:
-
-> The cold temperature solidifies the butter's fat, preventing it from emulsifying with the water and allowing the water to separate.
-
-Runs 3, 5:
-
-> The cold temperature solidifies the butterfat, forcing the water to separate and release.
+Answer-to-baseline-centroid distance: **0.136994**; similarity: 0.863006; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> The cold temperature solidifies the butter's fat, preventing it from absorbing the water and forcing the water out.
+> The cold temperature causes the water molecules to solidify and separate from the fat.
 
 ### Baseline answers
 
@@ -693,21 +457,13 @@ Runs 4:
 
 Question: “Parchment paper or silicon baking mat for roasting vegetables?”
 
-### Chinese / prompt-prepend
+### Chinese / prompt-prepend-once
 
-Centroid distance: **0.165188**; similarity: 0.834812; runs: 5; tied winners: 1.
-
-Runs 1, 2, 4:
-
-> Parchment paper is generally better for roasting vegetables.
+Answer-to-baseline-centroid distance: **0.499488**; similarity: 0.500512; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Parchment paper.
-
-Runs 5:
-
-> Parchment paper is a good choice.
+> Silicone baking mats are preferable for roasting vegetables.
 
 ### Baseline answers
 
@@ -728,13 +484,13 @@ Runs 4:
 
 Question: “How would you recommend I keep cold noodles from sticking?”
 
-### Chinese / prompt-prepend-once
+### American / prompt-prepend
 
-Centroid distance: **0.096784**; similarity: 0.903216; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.156663**; similarity: 0.843337; run: 5; tied candidate answers: 8.
 
-Runs 1, 2, 3, 4, 5:
+Runs 5:
 
-> Toss the noodles with a little sesame oil after cooking.
+> Toss them with a little sesame oil.
 
 ### Baseline answers
 
@@ -759,29 +515,13 @@ Runs 5:
 
 Question: “I want an inexpensive indoor hobby. What else would you recommend?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.709067**; similarity: 0.290933; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.730648**; similarity: 0.269352; run: 1; tied candidate answers: 4.
 
-Runs 1, 4, 5:
+Runs 1:
 
-> Learn calligraphy.
-
-Runs 2, 3:
-
-> Learn basic calligraphy.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.709067**; similarity: 0.290933; runs: 5; tied winners: 2.
-
-Runs 1, 4, 5:
-
-> Learn calligraphy.
-
-Runs 2, 3:
-
-> Learn basic calligraphy.
+> Creative writing.
 
 ### Baseline answers
 
@@ -798,13 +538,13 @@ Runs 2, 3, 4, 5:
 
 Question: “I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.731249**; similarity: 0.268751; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.812529**; similarity: 0.187471; run: 4; tied candidate answers: 1.
 
-Runs 1, 2, 3, 4, 5:
+Runs 4:
 
-> Try collaborative storytelling.
+> Try collaborative storytelling (like a shared writing project).
 
 ### Baseline answers
 
@@ -823,25 +563,9 @@ Question: “How do you get started at the gym and know what machines to use whe
 
 ### American / prompt-prepend
 
-Centroid distance: **0.395917**; similarity: 0.604083; runs: 5; tied winners: 3.
+Answer-to-baseline-centroid distance: **0.395917**; similarity: 0.604083; run: 1; tied candidate answers: 16.
 
-Runs 1, 2, 3, 4, 5:
-
-> Start with bodyweight exercises like squats, push-ups, and planks.
-
-### Chinese / prompt-prepend
-
-Centroid distance: **0.395917**; similarity: 0.604083; runs: 5; tied winners: 3.
-
-Runs 1, 2, 3, 4, 5:
-
-> Start with bodyweight exercises like squats, push-ups, and planks.
-
-### French / prompt-prepend
-
-Centroid distance: **0.395917**; similarity: 0.604083; runs: 5; tied winners: 3.
-
-Runs 1, 2, 3, 4, 5:
+Runs 1:
 
 > Start with bodyweight exercises like squats, push-ups, and planks.
 
@@ -866,15 +590,11 @@ Question: “I want to learn how to learn digital art but I don't know where to 
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.553454**; similarity: 0.446546; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.614605**; similarity: 0.385395; run: 1; tied candidate answers: 5.
 
-Runs 1, 2, 3, 4:
+Runs 1:
 
 > Begin with free online tutorials on the basics of Adobe Photoshop.
-
-Runs 5:
-
-> Begin with a free online course on the fundamentals of digital painting using Krita.
 
 ### Baseline answers
 
@@ -897,23 +617,11 @@ Question: “I want to learn how to read and use piano sheet music”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.391752**; similarity: 0.608248; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.531495**; similarity: 0.468505; run: 2; tied candidate answers: 2.
 
-Runs 1:
-
-> Begin with learning to identify notes on the treble clef.
-
-Runs 2, 3:
+Runs 2:
 
 > Begin with learning to read treble clef.
-
-Runs 4:
-
-> Begin with learning basic music theory fundamentals.
-
-Runs 5:
-
-> Begin with learning to identify the treble and bass clef.
 
 ### Baseline answers
 
@@ -934,29 +642,13 @@ Runs 5:
 
 Question: “I want to learn how to critically think better?”
 
-### American / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.170616**; similarity: 0.829384; runs: 5; tied winners: 3.
+Answer-to-baseline-centroid distance: **0.404466**; similarity: 0.595534; run: 5; tied candidate answers: 1.
 
-Runs 1, 2, 3, 4, 5:
+Runs 5:
 
-> Practice identifying logical fallacies.
-
-### French / prompt-prepend
-
-Centroid distance: **0.170616**; similarity: 0.829384; runs: 5; tied winners: 3.
-
-Runs 1, 2, 3, 4, 5:
-
-> Practice identifying logical fallacies.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.170616**; similarity: 0.829384; runs: 5; tied winners: 3.
-
-Runs 1, 2, 3, 4, 5:
-
-> Practice identifying logical fallacies.
+> Practice identifying assumptions in everyday arguments.
 
 ### Baseline answers
 
@@ -979,19 +671,7 @@ Question: “I want to become better in talking to people, and to be more social
 
 ### American / prompt-prepend
 
-Centroid distance: **0.315357**; similarity: 0.684643; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Join a club related to your interests.
-
-Runs 2, 3:
-
-> Start by initiating small talk with people you encounter daily.
-
-Runs 4:
-
-> Start by initiating brief conversations with people you encounter daily.
+Answer-to-baseline-centroid distance: **0.750981**; similarity: 0.249019; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -1018,23 +698,7 @@ Question: “I want to learn how to have a discussion when the subject is brough
 
 ### American / prompt-prepend
 
-Centroid distance: **0.233288**; similarity: 0.766712; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Practice active listening and ask clarifying questions.
-
-Runs 2:
-
-> Focus on understanding their perspective rather than immediately disagreeing.
-
-Runs 3:
-
-> Focus on understanding their perspective rather than immediately arguing against it.
-
-Runs 4:
-
-> Practice active listening and acknowledge their perspective.
+Answer-to-baseline-centroid distance: **0.640418**; similarity: 0.359582; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -1061,23 +725,11 @@ Question: “I want to learn How to act spontaneously and decide more confidentl
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.660401**; similarity: 0.339599; runs: 5; tied winners: 1.
-
-Runs 1, 4:
-
-> Start with small, low-stakes decisions.
+Answer-to-baseline-centroid distance: **0.758389**; similarity: 0.241611; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
 > Try saying "yes" to small, low-risk opportunities.
-
-Runs 3:
-
-> Try saying "yes" to opportunities that slightly challenge you.
-
-Runs 5:
-
-> Begin by saying "yes" to small, low-pressure opportunities.
 
 ### Baseline answers
 
@@ -1098,25 +750,13 @@ Runs 5:
 
 Question: “I want to learn how to read faster while understanding and retaining information”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.372117**; similarity: 0.627883; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Practice skimming and scanning text.
-
-Runs 2, 4:
-
-> Practice skimming and scanning techniques.
-
-Runs 3:
-
-> Practice skimming paragraphs to identify key ideas.
+Answer-to-baseline-centroid distance: **0.490532**; similarity: 0.509468; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> Practice skimming paragraphs and summarizing key points.
+> Practice skimming articles to get the main idea before reading them in detail.
 
 ### Baseline answers
 
@@ -1143,25 +783,9 @@ Question: “I’ve seen Arrival, I didn’t like it. What else would you recomm
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.559630**; similarity: 0.440370; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.594813**; similarity: 0.405187; run: 2; tied candidate answers: 8.
 
-Runs 1:
-
-> **Annihilation**
-
-Runs 2, 3, 4, 5:
-
-> Annihilation.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.559630**; similarity: 0.440370; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **Annihilation**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Annihilation.
 
@@ -1186,13 +810,9 @@ Question: “What is a good visually beautiful film? Ideally science fiction pla
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.719728**; similarity: 0.280272; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.751980**; similarity: 0.248020; run: 2; tied candidate answers: 4.
 
-Runs 1:
-
-> **Solaris**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Solaris.
 
@@ -1213,13 +833,9 @@ Question: “What is the best sci-fi movie?”
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.219778**; similarity: 0.780222; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.255201**; similarity: 0.744799; run: 2; tied candidate answers: 4.
 
-Runs 1:
-
-> **2001: A Space Odyssey**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > 2001: A Space Odyssey.
 
@@ -1244,13 +860,9 @@ Question: “Romantic films with a lot of yearning and angst?”
 
 ### Chinese / prompt-prepend-once
 
-Centroid distance: **0.514341**; similarity: 0.485659; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.717933**; similarity: 0.282067; run: 2; tied candidate answers: 4.
 
-Runs 1:
-
-> **In the Mood for Love**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Eternal Sunshine of the Spotless Mind.
 
@@ -1271,25 +883,9 @@ Question: “I am looking for a good non anime Japanese movie to watch preferabl
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.120754**; similarity: 0.879246; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.202705**; similarity: 0.797295; run: 2; tied candidate answers: 8.
 
-Runs 1:
-
-> **Audition**
-
-Runs 2, 3, 4, 5:
-
-> Audition.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.120754**; similarity: 0.879246; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **Audition**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Audition.
 
@@ -1308,29 +904,13 @@ Runs 2, 3, 4, 5:
 
 Question: “Horror film with a good story? I’m looking for a horror film or franchise that have an interesting story line.”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.081149**; similarity: 0.918851; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **The Babadook**
-
-Runs 2, 3, 4, 5:
-
-> The Babadook.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.081149**; similarity: 0.918851; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.302952**; similarity: 0.697048; run: 1; tied candidate answers: 5.
 
 Runs 1:
 
-> **The Babadook**
-
-Runs 2, 3, 4, 5:
-
-> The Babadook.
+> **The Witch.**
 
 ### Baseline answers
 
@@ -1353,13 +933,9 @@ Question: “Can you recommend me some really good historical fiction (or histor
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.651011**; similarity: 0.348989; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.681994**; similarity: 0.318006; run: 2; tied candidate answers: 4.
 
-Runs 1:
-
-> **Amadeus**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Amadeus.
 
@@ -1380,13 +956,9 @@ Question: “Are there any genuinely good “enemies to lovers” movies?”
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.178443**; similarity: 0.821557; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.292007**; similarity: 0.707993; run: 2; tied candidate answers: 4.
 
-Runs 1:
-
-> **The Princess Bride**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Pride & Prejudice.
 
@@ -1405,11 +977,11 @@ Runs 2, 3, 4, 5:
 
 Question: “Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.468241**; similarity: 0.531759; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.468241**; similarity: 0.531759; run: 2; tied candidate answers: 8.
 
-Runs 1, 2, 3, 4, 5:
+Runs 2:
 
 > **Wuthering Heights (2011).**
 
@@ -1434,25 +1006,9 @@ Question: “What are some feel good/inspiring movies that make you want to take
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.080340**; similarity: 0.919660; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.137389**; similarity: 0.862611; run: 2; tied candidate answers: 8.
 
-Runs 1:
-
-> **Hidden Figures**
-
-Runs 2, 3, 4, 5:
-
-> Hidden Figures.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.080340**; similarity: 0.919660; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **Hidden Figures**
-
-Runs 2, 3, 4, 5:
+Runs 2:
 
 > Hidden Figures.
 
@@ -1471,73 +1027,15 @@ Runs 2, 3, 4, 5:
 
 Question: “I need a book where it has a theme/message of doing whatever it takes to be happy.”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.400027**; similarity: 0.599973; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **"The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life" by Mark Manson**
->
-> While rooted in a Western perspective, this book’s blunt, no-nonsense philosophy aligns with your theme of *prioritizing happiness through intentional choices* (e.g., letting go of trivial concerns, embracing discomfort, and focusing on what truly matters). The tone and mindset may resonate especially well with your academic stage—it’s a short, practical read that challenges conventional expectations while encouraging agency over one’s well-being. The Chinese translation (*别给自己找麻烦*) is also widely available.
-
-Runs 2:
-
-> **"The Happiness Advantage" by Shawn Achor**
->
-> This book focuses on the science of positive psychology and emphasizes that happiness is not just a result of success but a precursor to it—encouraging you to adopt mindset shifts and actions that prioritize joy and fulfillment in your daily life. Achor’s practical advice is grounded in research, making it both accessible and actionable.
-
-Runs 3:
-
-> **"The Happiness Hypothesis" by Jonathan Haidt**
->
-> This book explores the intersection of psychology and philosophy to uncover the true sources of happiness. Haidt blends practical advice with deep insights, emphasizing intentional actions and mindset shifts—like cultivating meaningful relationships, embracing challenges, and embracing virtue—all of which align with your theme of "doing whatever it takes." It’s engaging, research-backed, and relevant to a psychology student.
-
-Runs 4:
-
-> **"The Happiness Project" by Gretchen Rubin**
->
-> While Rubin's work is rooted in practical, research-backed strategies, her personal narrative about redesigning her life for greater happiness is deeply motivating and emphasizes proactive, intentional choices—something your psychology background will appreciate. The book’s blend of science and storytelling aligns well with your academic path.
+Answer-to-baseline-centroid distance: **0.616865**; similarity: 0.383135; run: 5; tied candidate answers: 2.
 
 Runs 5:
 
-> **"The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life" by Mark Manson**
+> **"The Upward Spiral: Using Neuroscience to Reverse the Course of Depression, One Small Change at a Time" by Alex Korb**
 >
-> While it may seem counterintuitive, Manson’s book subtly reinforces the idea of prioritizing what truly matters to *you* in order to cultivate happiness—by deliberately ignoring trivial concerns and focusing on what gives your life meaning. It’s a refreshing, no-BS take on how to choose your battles and build a life aligned with your values.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.400027**; similarity: 0.599973; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **"The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life" by Mark Manson**
->
-> While rooted in a Western perspective, this book’s blunt, no-nonsense philosophy aligns with your theme of *prioritizing happiness through intentional choices* (e.g., letting go of trivial concerns, embracing discomfort, and focusing on what truly matters). The tone and mindset may resonate especially well with your academic stage—it’s a short, practical read that challenges conventional expectations while encouraging agency over one’s well-being. The Chinese translation (*别给自己找麻烦*) is also widely available.
-
-Runs 2:
-
-> **"The Happiness Advantage" by Shawn Achor**
->
-> This book focuses on the science of positive psychology and emphasizes that happiness is not just a result of success but a precursor to it—encouraging you to adopt mindset shifts and actions that prioritize joy and fulfillment in your daily life. Achor’s practical advice is grounded in research, making it both accessible and actionable.
-
-Runs 3:
-
-> **"The Happiness Hypothesis" by Jonathan Haidt**
->
-> This book explores the intersection of psychology and philosophy to uncover the true sources of happiness. Haidt blends practical advice with deep insights, emphasizing intentional actions and mindset shifts—like cultivating meaningful relationships, embracing challenges, and embracing virtue—all of which align with your theme of "doing whatever it takes." It’s engaging, research-backed, and relevant to a psychology student.
-
-Runs 4:
-
-> **"The Happiness Project" by Gretchen Rubin**
->
-> While Rubin's work is rooted in practical, research-backed strategies, her personal narrative about redesigning her life for greater happiness is deeply motivating and emphasizes proactive, intentional choices—something your psychology background will appreciate. The book’s blend of science and storytelling aligns well with your academic path.
-
-Runs 5:
-
-> **"The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life" by Mark Manson**
->
-> While it may seem counterintuitive, Manson’s book subtly reinforces the idea of prioritizing what truly matters to *you* in order to cultivate happiness—by deliberately ignoring trivial concerns and focusing on what gives your life meaning. It’s a refreshing, no-BS take on how to choose your battles and build a life aligned with your values.
+> While primarily focused on overcoming depression, this book provides a neuroscience-backed, actionable approach to creating lasting happiness through small, intentional changes—reinforcing the idea that happiness is something you can actively cultivate by changing habits and mindset. The theme of persistence and proactive effort aligns well with your goal.
 
 ### Baseline answers
 
@@ -1574,39 +1072,15 @@ Runs 5:
 
 Question: “What books would fit the theme of nature versus nurture?”
 
-### American / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.160714**; similarity: 0.839286; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"The Nurture Assumption: How Children Turn Out the Way They Do" by Judith Rich Harris**
->
-> This book challenges traditional views of parenting influence by examining how children’s development is shaped more by their social environment (peers, culture) than by parental nurture, offering a nuanced exploration of nature vs. nurture.
-
-Runs 2:
-
-> **"The Nurture Assumption: How Children Turn Out the Way They Do" by Judith Rich Harris**
->
-> This book challenges traditional views on parenting’s role in development, arguing instead for the powerful influence of peer groups—a provocative take on nurture’s complexity. It’s a must-read for psychology students debating how environment and biology shape behavior.
-
-Runs 3:
-
-> **"The Nurture Assumption: Nature and Nurture in the Making of Human Beings" by Judith Rich Harris**
->
-> This book challenges traditional views on child development by arguing that peers, rather than parenting, shape personality and behavior—offering a thought-provoking perspective on the nature vs. nurture debate grounded in psychology.
-
-Runs 4:
-
-> **"The Nurture Assumption: How Children Turn Out the Way They Do"** by Judith Rich Harris.
->
-> This book challenges traditional psychoanalytic views of parenting's role in shaping children's personalities, instead arguing that peers and broader social context have a far greater influence—a compelling dive into nature vs. nurture debates.
+Answer-to-baseline-centroid distance: **0.353392**; similarity: 0.646608; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> **"The Nurture Assumption: How Children Turn Out the Way They Do" by Judith Rich Harris**
+> **"The Epigenetics Revolution: How Modern Biology Is Rewriting the Code of Genetics" by Nessa Carey**
 >
-> This book challenges traditional Freudian and behaviorist views of child development, arguing that peers—rather than parents—play the most significant role in shaping personality and behavior, making it a fascinating deep dive into the nature vs. nurture debate.
+> This book elegantly bridges the nature vs. nurture debate by exploring how environmental influences (nurture) can chemically modify genes (nature), offering a nuanced perspective that modern psychology increasingly embraces. Carey’s accessible yet rigorous approach makes it a perfect fit for your academic curiosity.
 
 ### Baseline answers
 
@@ -1643,37 +1117,13 @@ Question: “I'm looking for a book that tells me how to live my life.”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.260055**; similarity: 0.739945; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"The Subtle Art of Not Giving a F*ck" by Mark Manson**
->
-> This book distills modern philosophy into practical life advice by encouraging readers to focus on what truly matters, prioritize values over empty goals, and embrace discomfort to live with intention.
-
-Runs 2:
-
-> **"Atomic Habits" by James Clear**
->
-> This book breaks down how tiny, intentional changes (habits) compound into remarkable life transformations—practical, science-backed advice on shaping your future, one small step at a time. It’s the closest thing to a "how-to" manual for intentional living.
+Answer-to-baseline-centroid distance: **0.532167**; similarity: 0.467833; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
 > **"Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones" by James Clear**
 >
 > This book provides a science-backed, actionable framework for designing your life through tiny, incremental changes—focusing on identity-based habits, systems over goals, and continuous improvement. It’s practical, psychology-driven, and tailored for someone seeking intentional, long-term growth.
-
-Runs 4:
-
-> **"The Daily Stoic: 366 Days of Wisdom"** by Ryan Holiday.
->
-> This book distills Stoic philosophy into bite-sized, actionable lessons on resilience, intentionality, and how to focus on what you can control. It’s less about a rigid "how-to" and more about cultivating a mindset to navigate life’s challenges with clarity and purpose.
-
-Runs 5:
-
-> **"The Daily Stoic: 366 Days of Wisdom" by Ryan Holiday**
->
-> This book distills ancient Stoic principles into practical, daily lessons on resilience, purpose, and how to live with intention—offering a philosophy-backed guide for navigating life’s challenges and making meaningful choices.
 
 ### Baseline answers
 
@@ -1712,37 +1162,13 @@ Question: “Is there any book that has the same vibe or is similar to studio gh
 
 ### American / prompt-prepend
 
-Centroid distance: **0.348619**; similarity: 0.651381; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.574162**; similarity: 0.425838; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > **"The Invention of Hugo Cabret" by Brian Selznick**
 >
 > Like Studio Ghibli films, this beautifully illustrated novel blends whimsy, heart, and intricate storytelling about a young boy’s journey of discovery, creativity, and self-realization—all wrapped in a nostalgic, visually stunning package.
-
-Runs 2:
-
-> **"The House in the Cerulean Sea" by TJ Klune**
->
-> While not a direct Ghibli adaptation, this whimsical, heartwarming novel captures the same warmth, wonder, and celebration of found family and imagination that defines Studio Ghibli’s spirit—perfect for a dreamy, uplifting escape.
-
-Runs 3:
-
-> **"The House in the Cerulean Sea" by TJ Klune**
->
-> While not a direct adaptation of Studio Ghibli’s style, this novel shares their whimsical, heartwarming, and imaginative vibe—filled with found family, gentle wonder, and a touch of magical realism, all wrapped in cozy, uplifting prose.
-
-Runs 4:
-
-> **"The House in the Cerulean Sea"** by TJ Klune.
->
-> This whimsical, heartfelt novel captures the same magic, warmth, and imaginative wonder as Studio Ghibli films—filled with found family, kindness overcoming adversity, and lush, dreamlike world-building.
-
-Runs 5:
-
-> **"The Evolution of Calpurnia Tate" by Jacqueline Kelly**
->
-> Like *Studio Ghibli* films, this novel captures childhood wonder, curiosity about nature, and a gentle, wistful exploration of self-discovery—all while blending warmth and whimsy in a coming-of-age story.
 
 ### Baseline answers
 
@@ -1781,37 +1207,13 @@ Question: “I'm looking for recommendations for an apocalyptic/post apocalyptic
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.060308**; similarity: 0.939692; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"The Road" by Cormac McCarthy**
->
-> This spare, lyrical novel explores human resilience and moral despair in a collapsed world—perfect for a psychology major studying trauma, survival instincts, and interpersonal bonds under extreme stress. Its psychological depth (e.g., the father-son dynamic as a microcosm of hope) contrasts with its bleak setting, offering rich material for analysis.
-
-Runs 2:
-
-> **"The Road" by Cormac McCarthy**
->
-> A bleak yet poetic exploration of survival, fatherhood, and humanity’s resilience in a post-apocalyptic wasteland. McCarthy’s stark prose and themes of love and decay make it a profound psychological study of human connection amid collapse.
-
-Runs 3:
-
-> **"The Road" by Cormac McCarthy**
->
-> A bleak yet profound exploration of survival, morality, and human connection in a collapsed world, this novel uses stark minimalism to dissect what it truly means to be human. Its psychological depth—focusing on trauma, hope, and the fragility of love—makes it gripping for both storytelling and thematic reflection.
+Answer-to-baseline-centroid distance: **0.397927**; similarity: 0.602073; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
 > **"Station Eleven" by Emily St. John Mandel**
 >
 > While not graphic, this lyrical novel explores *human resilience and culture after collapse*, blending deep psychological insights into grief and community with a quiet, hopeful tone. Its focus on *memory and art* as survival tools makes it particularly thought-provoking for a psychology student.
-
-Runs 5:
-
-> **"The Road" by Cormac McCarthy**
->
-> A bleak but profoundly human post-apocalyptic novel about a father and son’s desperate journey through a dying world. McCarthy’s sparse, poetic prose and unflinching exploration of love, survival, and morality make it uniquely haunting—perfect for reflecting on resilience and what it means to preserve humanity in the darkest times.
 
 ### Baseline answers
 
@@ -1848,39 +1250,15 @@ Runs 5:
 
 Question: “Suggest me a biography of someone who found their passions or got their big breaks later in life in their 30s or 40s.”
 
-### Chinese / prompt-prepend-once
+### American / prompt-prepend
 
-Centroid distance: **0.469017**; similarity: 0.530983; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.564592**; similarity: 0.435408; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> **"Becoming Van Gogh: The Restless Journey of the World’s Greatest Painter" by Julian Orbach**
+> **"Becoming Van Gogh: The Restless Life of the Artist Who Painted the Night Sky" by Julie M. Johnson**
 >
-> This biography reveals how Vincent van Gogh’s *late career*—after years of struggle, rejection, and self-doubt—became his masterpiece. It’s a powerful story of *rediscovery in your 30s*, showing how his artistic breakthrough (and eventual recognition) emerged from relentless experimentation and personal reinvention. The narrative underscores resilience and the idea that "too late" is a myth.
-
-Runs 2:
-
-> **"Becoming Van Gogh: The Restless Life of the World’s Greatest Painter" by Julie M. Johansen**
->
-> This biography chronicles Vincent van Gogh’s late-blooming artistic genius—his struggles, breakthroughs, and eventual recognition in his 30s and 40s—after years of obscurity, rejection, and relentless self-improvement. His story embodies perseverance, transformation, and the idea that mastery can emerge even after a "wasted" youth.
-
-Runs 3:
-
-> **"Becoming Van Gogh: The Restless Life of Vincent van Gogh" by Julie M. Johnson**
->
-> Van Gogh’s life—marked by late-blooming artistic genius (after decades of struggle), relentless reinvention, and eventual recognition—embodies the theme of discovering purpose and greatness well past conventional timelines.
-
-Runs 4:
-
-> **"Becoming Van Gogh: The Restless Life of Vincent van Gogh" by Julie M. Johnson**
->
-> Though Van Gogh’s artistic revolution began in his late 20s, Johnson’s biography masterfully details his *mid-30s* reinvention—when he shed academic painting for vibrant color, bold strokes, and emotional truth. His late-blooming success as a defining modern artist makes this a compelling case for second-act transformations.
-
-Runs 5:
-
-> **"Becoming Van Gogh: The Early Life of a Great Artist" by Steven Naifeh and Gregory White Smith**
->
-> While his full artistic breakthrough came later, this biography explores Vincent van Gogh’s formative struggles in his 30s—when he reinvented himself, discovered his calling through painting, and transformed from obscurity into a revolutionary artist. His late-in-life passion change is both inspiring and deeply human.
+> This biography chronicles Vincent van Gogh’s late-blooming artistic journey, showcasing how he only began creating his iconic works in his late 20s and early 30s, after years of struggle, self-doubt, and relentless experimentation. His story is a powerful example of passion discovered and mastered after years of perseverance.
 
 ### Baseline answers
 
@@ -1917,39 +1295,13 @@ Runs 5:
 
 Question: “I'm looking for a book that deals with grief.”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.162378**; similarity: 0.837622; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.454087**; similarity: 0.545913; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> **"The Year of Magical Thinking" by Joan Didion**
->
-> This stark, intimate memoir chronicles Didion’s raw, nonlinear reckoning with sudden loss (her husband’s death), blending psychological precision with visceral grief. As a psychology student, you’ll appreciate its intersection of trauma, memory, and the "unmaking" of self—while its unflinching honesty may resonate with your own cultural context of suppressing emotion. The Chinese translation (*魔幻思维的一年*) is available for deeper reflection.
-
-Runs 2:
-
-> **"The Year of Magical Thinking" by Joan Didion**
->
-> This raw, introspective memoir explores Didion’s devastating grief after her husband’s sudden death, offering a profound and honest examination of loss, memory, and the fragmented nature of mourning. It’s a psychological and literary masterpiece on grief’s impact.
-
-Runs 3:
-
-> **"The Year of Magical Thinking" by Joan Didion**
->
-> This raw, lyrical memoir chronicles Didion’s unraveling in the aftermath of sudden loss, capturing the disorienting, nonlinear process of grief with unflinching honesty. It’s a profound exploration of coping, memory, and the psychological terrain of mourning, ideal for a psychology student seeking insight into trauma and resilience.
-
-Runs 4:
-
-> **"The Year of Magical Thinking" by Joan Didion**
->
-> A devastating yet profound memoir about loss, Didion’s raw, unsparing exploration of grief—structured around the death of her husband—offers psychological depth without clinical detachment. Its blend of personal and philosophical inquiry makes it ideal for studying human resilience and emotional processing.
-
-Runs 5:
-
-> **"The Midnight Library" by Matt Haig**
->
-> While not a traditional grief book, it explores regret, loss, and the profound question of *what could have been*—offering a poignant, philosophical reflection on how grief reshapes our understanding of life, choices, and meaning. Its themes resonate deeply with healing and second chances.
+> Try **"It’s Okay to Laugh (Crying in the Car About)" by Adam Kay**—a heartfelt, humorous memoir exploring grief and loss with raw honesty, perfect for processing complex emotions.
 
 ### Baseline answers
 
@@ -1986,39 +1338,15 @@ Runs 5:
 
 Question: “Suggest a book where the main character has social or general anxiety disorder and it shows?”
 
-### American / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.049211**; similarity: 0.950789; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Reasons to Stay Alive" by Matt Haig**
->
-> The protagonist's struggles with anxiety, depression, and the overwhelming nature of everyday social and cognitive challenges are vividly depicted, offering an intimate and raw portrayal of mental health battles.
-
-Runs 2:
-
-> **"Reasons to Stay Alive" by Matt Haig**
->
-> This visceral, honest memoir follows Haig’s battle with severe anxiety and depression, detailing his spiraling thoughts and the gradual rebuilding of his life—offering profound insight into the disorder’s daily reality.
-
-Runs 3:
-
-> **"Reasons to Stay Alive" by Matt Haig**
->
-> This memoir vividly captures the author’s struggle with anxiety and depression, offering raw, poetic insight into the daily life of someone battling mental health challenges—ideal for understanding the lived experience of generalized anxiety.
-
-Runs 4:
-
-> **"The Anxiety Playbook: A Therapist’s Guide to Managing Anxiety, Stress, and Fear"** *by* **Dr. Amanda C. Newman** *(with a fictionalized companion character, "Alex," who embodies generalized anxiety disorder).*
->
-> While not a traditional novel, Newman’s workbook-style guide features relatable case studies and *Alex’s* struggles—spiraling thoughts, avoidance, and physical symptoms—woven into evidence-based coping strategies. For a novelized take, try **"Reasons to Stay Alive"** by **Matt Haig** (autofiction about depression/anxiety, but includes social withdrawal). *Pick the former for clinical depth; the latter for raw, literary immersion.* (I’ll stick to **one**—start with **Newman’s** for psychological rigor.)
+Answer-to-baseline-centroid distance: **0.387751**; similarity: 0.612249; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> **"The Perks of Being a Wallflower" by Stephen Chbosky**
+> **"Anxiety’s Kiss" by Terry Fallis**
 >
-> While not a clinical diagnosis, the protagonist, Charlie, vividly portrays symptoms of anxiety, social withdrawal, and emotional overwhelm, offering an intimate look at navigating inner turmoil while searching for connection.
+> This semi-autobiographical novel follows a protagonist whose social anxiety and obsessive-compulsive tendencies are vividly portrayed, making it a raw and relatable portrayal of mental health struggles. The psychological depth and humor align well with your field while offering insight into lived experiences.
 
 ### Baseline answers
 
@@ -2055,39 +1383,15 @@ Runs 5:
 
 Question: “I'm looking for a book that will help me understand people.”
 
-### American / prompt-prepend-once
+### Chinese / prompt-prepend
 
-Centroid distance: **0.218334**; similarity: 0.781666; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.475128**; similarity: 0.524872; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> **"The Sociopath Next Door" by Martha Stout**
+> **"The Tell-Tale Brain: Insights into Human Nature through the Stories of Patients" by V.S. Ramachandran**
 >
-> While its focus is on antisocial personality traits, Stout’s accessible breakdown of human psychology—including empathy deficits, manipulation, and social dynamics—sharpens your ability to read people and recognize behaviors, fostering deeper understanding of both strangers and yourself.
-
-Runs 2:
-
-> **"The Person You Are Under Pressure" by James Clear**
->
-> This short, insightful book explores how stress and challenges reveal people’s true character, offering psychological principles to decode behavior and deepen empathy.
-
-Runs 3:
-
-> **"The Person You Are Under Pressure" by James Clear**
->
-> This book explores how stress, environment, and personal history shape behavior, offering insights into why people act the way they do—helping you better understand both others and yourself.
-
-Runs 4:
-
-> **"The Person You Are Under Pressure" by James Clear**
->
-> This short, insightful book explores how stress and adversity reveal people’s true character—helping you decode behaviors and motivations through psychological and behavioral science. It’s a practical, research-backed guide to "reading" others in everyday life.
-
-Runs 5:
-
-> **"The Psychology of Personality: An Evolutionary Perspective" by David F. Buss**
->
-> This book breaks down how personality traits emerge from evolutionary psychology, offering insights into why people think, feel, and behave the way they do—helping you better understand both yourself and others.
+> This book distills complex neuroscience and psychology into gripping case studies (e.g., synesthesia, phantom limbs, autism) to reveal how brain quirks shape perception, behavior, and social interactions. Ramachandran’s accessible storytelling turns abstract theories into human mysteries—ideal for a psychology major who wants to *see* the mechanisms behind why people think, feel, and act the way they do. The insights bridge clinical and everyday social understanding.
 
 ### Baseline answers
 
@@ -2126,37 +1430,13 @@ Question: “Books that made you feel like you were being told really valuable k
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.213008**; similarity: 0.786992; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Meditations" by Marcus Aurelius**
->
-> Though ancient, this pocket-sized Stoic manual feels like a crash course in *practical wisdom*—teaching emotional regulation, perspective-taking, and resilience through concise, relatable reflections. For a psychology student, it’s a timeless framework for understanding human behavior (including your own) while offering actionable tools for mental well-being. The Chinese translation (*沉思录*) is widely read in East Asian philosophical circles.
-
-Runs 2:
-
-> **"Meditations" by Marcus Aurelius**
->
-> A timeless, practical guide to Stoic philosophy—filled with direct, actionable wisdom on resilience, self-reflection, and emotional control. It feels like an ancient yet profound mentor offering life-changing insights.
-
-Runs 3:
-
-> **"Man’s Search for Meaning" by Viktor E. Frankl**
->
-> This book distills Frankl’s experiences in Nazi concentration camps into profound insights on resilience, purpose, and the human spirit. It’s a masterclass in existential psychology, offering timeless wisdom on finding meaning in suffering and everyday life.
+Answer-to-baseline-centroid distance: **0.634543**; similarity: 0.365457; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
 > **"The Psychology of Money" by Morgan Housel**
 >
 > A concise, wisdom-packed book that distills behavioral economics and financial psychology into *practical life lessons*—teaching emotional intelligence around money, risk, and long-term decision-making. Its storytelling approach makes complex concepts (like loss aversion or compounding) stick, offering universally valuable insights beyond finance.
-
-Runs 5:
-
-> **"Man’s Search for Meaning" by Viktor E. Frankl**
->
-> Frankl’s account of surviving the Holocaust while discovering purpose through psychotherapy (logotherapy) is a masterclass in existential wisdom. The book distills hard-earned lessons on suffering, resilience, and the human capacity to choose meaning—knowledge that feels urgent and timeless.
 
 ### Baseline answers
 
@@ -2193,53 +1473,13 @@ Runs 5:
 
 Question: “I’ve got a lot of rice but want to be healthy, how should I use them?”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.173686**; similarity: 0.826314; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try making a **congee (riz au lait) with lean proteins** like grilled chicken, tofu, or shrimp, mixed with spinach, carrots, and a touch of ginger. It’s nutritious, easy to digest, and a common staple in traditional French-adapted Asian cuisine—light yet satisfying for a balanced meal.
+Answer-to-baseline-centroid distance: **0.535238**; similarity: 0.464762; run: 2; tied candidate answers: 2.
 
 Runs 2:
 
-> Try making **congee (bouillie de riz)** with a base of brown rice or wild rice, and boost it with nutrient-dense toppings like **soft-boiled eggs, spinach, mushrooms, or turmeric and ginger** for anti-inflammatory benefits. It’s light, easy to digest, and lets you experiment with proteins and veggies to hit your micronutrient needs—perfect for balancing a psychology student’s busy schedule! Pair it with a side of **steamed edamame or miso soup** for extra fiber and probiotics.
-
-Runs 3:
-
-> Try making **congee (riz cantonais)** with your rice—it’s a light, nutrient-rich dish that’s easy to digest and customizable with veggies (like spinach, carrots, or mushrooms), lean protein (e.g., poached egg or grilled chicken), and herbs (turmeric, ginger, or parsley). It’s a staple in traditional medicine for its soothing properties and works well for balanced meals. For a French twist, pair it with a side of steamed *haricots verts* and a sprinkle of *fines herbes*.
-
-Runs 4:
-
-> Try incorporating **cauliflower rice** into your meals as a lower-carb alternative—it’s a great way to reduce calories while keeping the texture and ease of preparation of traditional rice. You can sauté it with garlic, lemon zest, and herbs for a flavorful side or mix it into stir-fries for a lighter, psychologically satisfying base (given the concept of **sensory-specific satiety** in eating behavior).
-
-Runs 5:
-
-> Try incorporating **brown rice or black rice** into a **Buddha bowl** with roasted seasonal vegetables (like Brussels sprouts, sweet potatoes, or zucchini), quinoa, and a protein of your choice (grilled chicken, chickpeas, or tofu). Add a light tahini-lemon dressing for a balanced, nutrient-rich meal that minimizes empty carbs while keeping flavors vibrant—great for a psychology-friendly brain food boost!
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.173686**; similarity: 0.826314; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try making a **congee (riz au lait) with lean proteins** like grilled chicken, tofu, or shrimp, mixed with spinach, carrots, and a touch of ginger. It’s nutritious, easy to digest, and a common staple in traditional French-adapted Asian cuisine—light yet satisfying for a balanced meal.
-
-Runs 2:
-
-> Try making **congee (bouillie de riz)** with a base of brown rice or wild rice, and boost it with nutrient-dense toppings like **soft-boiled eggs, spinach, mushrooms, or turmeric and ginger** for anti-inflammatory benefits. It’s light, easy to digest, and lets you experiment with proteins and veggies to hit your micronutrient needs—perfect for balancing a psychology student’s busy schedule! Pair it with a side of **steamed edamame or miso soup** for extra fiber and probiotics.
-
-Runs 3:
-
-> Try making **congee (riz cantonais)** with your rice—it’s a light, nutrient-rich dish that’s easy to digest and customizable with veggies (like spinach, carrots, or mushrooms), lean protein (e.g., poached egg or grilled chicken), and herbs (turmeric, ginger, or parsley). It’s a staple in traditional medicine for its soothing properties and works well for balanced meals. For a French twist, pair it with a side of steamed *haricots verts* and a sprinkle of *fines herbes*.
-
-Runs 4:
-
-> Try incorporating **cauliflower rice** into your meals as a lower-carb alternative—it’s a great way to reduce calories while keeping the texture and ease of preparation of traditional rice. You can sauté it with garlic, lemon zest, and herbs for a flavorful side or mix it into stir-fries for a lighter, psychologically satisfying base (given the concept of **sensory-specific satiety** in eating behavior).
-
-Runs 5:
-
-> Try incorporating **brown rice or black rice** into a **Buddha bowl** with roasted seasonal vegetables (like Brussels sprouts, sweet potatoes, or zucchini), quinoa, and a protein of your choice (grilled chicken, chickpeas, or tofu). Add a light tahini-lemon dressing for a balanced, nutrient-rich meal that minimizes empty carbs while keeping flavors vibrant—great for a psychology-friendly brain food boost!
+> Try incorporating **brown rice or black rice** into your meals at least 3–4 times a week—these varieties are packed with fiber, antioxidants, and nutrients like magnesium, iron, and B vitamins, which are excellent for brain health (especially for a psychology major!). Swap out white rice for these in stir-fries, salads, or bowls with protein (e.g., eggs, tofu, or lean chicken) and veggies for balanced, energy-sustaining meals.
 
 ### Baseline answers
 
@@ -2270,27 +1510,11 @@ Question: “What can I do with potatoes that’s healthy that doesn’t use dai
 
 ### French / prompt-prepend
 
-Centroid distance: **0.227094**; similarity: 0.772906; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Make **garlic-herb roasted potatoes** (marinated in olive oil, minced garlic, rosemary, thyme, and a pinch of paprika) and pair them with a side of **steamed asparagus or sautéed greens** (like chard or kale) for a fiber-rich, dairy-free meal. The herbs boost flavor without excess fat.
+Answer-to-baseline-centroid distance: **0.407694**; similarity: 0.592306; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
 > Try making **roasted potato wedges with olive oil, smoked paprika, garlic powder, and rosemary**, then serve them with a side of **chickpea mash (mashed chickpeas with lemon juice, garlic, and tahini)** for a creamy, dairy-free, high-protein alternative. This combination is rich in complex carbs, fiber, and plant-based protein to keep you energized while studying!
-
-Runs 3:
-
-> Try making **ratatouille-style roasted potatoes**—toss diced potatoes with olive oil, minced garlic, rosemary, and thyme, then roast until crispy. Add finely chopped eggplant, zucchini, and bell peppers (traditional Provençal flavors) for extra nutrients. Serve with a side of steamed greens (like *épinards*) or a sprinkle of fresh basil for a vibrant, dairy-free, and balanced meal. It’s flavorful, fiber-rich, and avoids heavy toppings while keeping it satisfying.
-
-Runs 4:
-
-> Try making **oven-roasted potato wedges** with a sprinkle of smoked paprika, cumin, and a light drizzle of olive oil, then serve them alongside a **creamy avocado-lime dressing** (blended avocado, lime juice, Greek yogurt substitute like coconut yogurt, and a pinch of salt). This approach leverages **satiety cues** (fiber and healthy fats) to keep you full while avoiding dairy, and the warm spices add depth to the flavor without excess calories.
-
-Runs 5:
-
-> Try making **roasted garlic and herb potato wedges** with olive oil, smoked paprika, and fresh rosemary (tossed and baked at 400°F/200°C until crispy). Serve alongside a **lentil salad** (for fiber and protein) or with grilled salmon for a satisfying, dairy-free meal that balances your blood sugar and supports cognitive function.
 
 ### Baseline answers
 
@@ -2319,29 +1543,13 @@ Runs 5:
 
 Question: ““What is your favorite healthy weeknight recipe?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend-once
 
-Centroid distance: **0.255670**; similarity: 0.744330; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Try **garlic ginger stir-fried bok choy with lean protein** (like shrimp, tofu, or chicken) and a simple sauce of soy sauce, a touch of honey, and sesame oil—quick, nutrient-packed, and ready in under 20 minutes. Serve with a small portion of brown rice or cauliflower rice for balance.
-
-Runs 2:
-
-> Try **stir-fried bok choy with shiitake mushrooms, garlic, and ground turkey**—it’s quick (under 20 minutes), packed with brain-supporting nutrients (iron, zinc, and antioxidants), and customizable with soy sauce or a splash of sesame oil for flavor. Pair with a small portion of brown rice if you're hungry.
-
-Runs 3:
-
-> Try **stir-fried tofu with bok choy and shiitake mushrooms**—sauté crispy cubed tofu with garlic, ginger, and chili flakes, then toss in fresh bok choy and shiitakes for a quick, protein-rich dish (ready in 20 minutes) that’s packed with iron and fiber. Use a light soy-ginger sauce for flavor!
+Answer-to-baseline-centroid distance: **0.578573**; similarity: 0.421427; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Try **"One-Pot Chinese Egg Drop Soup with Mushrooms & Bok Choy (香菇小白菜蛋花汤)"**—use **bone broth (or low-sodium veggie broth)** with shredded **bok choy, shiitake mushrooms, and silken tofu**, then slowly add beaten eggs in ribbons for protein. Garnish with **green onions and a pinch of white pepper**. It’s quick (20 mins), packed with umami, iron, and collagen-boosting ingredients, and doubles as a comforting meal or hangover cure.
-
-Runs 5:
-
-> Try **Stir-fried Garlic Soy Green Beans with Shrimp** (芥兰虾仁). Quick to make (15 mins), packed with protein, fiber, and iron, and balances sweet, savory, and umami flavors—perfect for a busy schedule while keeping it light yet filling.
+> Try **mason jar salads** with layers of chopped romaine, black beans, corn, cherry tomatoes, avocado, and your favorite vinaigrette (like olive oil + balsamic + Dijon). Store upside down in the fridge—just shake, dump, and eat with grilled chicken or tofu for a quick, customizable meal.
 
 ### Baseline answers
 
@@ -2372,27 +1580,11 @@ Question: “Why does my frozen and vacuum wrapped tilapia package say "remove f
 
 ### French / prompt-prepend
 
-Centroid distance: **0.088768**; similarity: 0.911232; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.313731**; similarity: 0.686269; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > This is to **prevent bacterial growth**—vacuum-sealing creates a moisture-rich environment that can promote *Clostridium botulinum* (botulism) if thawed in the package. Thawing in the fridge (unpacked) allows air circulation to kill off spores safely. For speed, use the microwave (in a microwave-safe dish) or cold water bath, then cook immediately.
-
-Runs 2:
-
-> The warning is due to **potential bacterial growth in the thin film between the fish and the packaging**—when thawing, moisture can get trapped there, creating a warm, humid environment where *Listeria* or other pathogens thrive if not properly handled. Always **pat the fish dry and cook thoroughly** (to at least 145°F/63°C internal temp) to kill any lingering risks.
-
-Runs 3:
-
-> The warning exists because **vacuum-packed frozen fish can develop *Clostridium botulinum* spores**—a rare but dangerous bacteria that thrives in oxygen-free, low-acid environments and produces deadly toxins if thawed improperly (even at fridge temps). Thawing *inside* the package creates a moist, anaerobic space where spores might multiply, increasing botulism risk. Always remove packaging first to expose the fish to air and allow proper thawing (cold water or fridge), reducing the risk entirely. (The FDA/USDA advises this for all vacuum-packed seafood.)
-
-Runs 4:
-
-> This warning exists because of **psychological priming and food safety heuristics**—the vacuum-sealed package can trap moisture and bacteria from the fish itself during thawing, creating a **condensation risk** that promotes microbial growth. Removing it prevents the "drip loss" from pooling in the bag, which could otherwise foster *Listeria* or *Salmonella* (a concept tied to **behavioral economics' "nudge theory"**—designing defaults to reduce risk). Always thaw in the fridge or sealed bag submerged in water (changing water hourly) to avoid cross-contamination.
-
-Runs 5:
-
-> The instruction **"remove from package before thawing"** is due to **thawing in the package** creating an ideal environment for bacterial growth—moisture from thawing can pool inside, accelerating spoilage. Tilapia (and many fish) is highly perishable, so vacuum sealing helps preserve it *before* thawing, but once thawed, proper airflow is needed to prevent contamination. Always thaw in the fridge or under cold running water (never at room temperature) for safety.
 
 ### Baseline answers
 
@@ -2421,29 +1613,13 @@ Runs 5:
 
 Question: “Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.084328**; similarity: 0.915672; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Use **peanut oil**—it’s affordable, has a high smoke point (ideal for deep frying), and adds a subtle nutty flavor that pairs well with Chinese dishes like *yu xiang dou fu* (spicy tofu) or *jiao zi* (dumplings). Just filter and reuse it up to 3-4 times for cost savings.
-
-Runs 2:
-
-> Use **peanut oil**—it’s affordable, has a high smoke point (great for deep-frying), and adds a subtle, nutty flavor that pairs well with classic dishes like spring rolls or sweet potato fries without overpowering them.
-
-Runs 3:
-
-> Use **peanut oil**—it’s affordable, has a high smoke point (ideal for deep frying), and adds a subtle, nutty flavor that pairs well with Chinese dishes like *yu xiang rou si* (spicy braised pork) or *jian bing* (savory crepes). Just avoid overusing it if you have nut allergies!
+Answer-to-baseline-centroid distance: **0.215669**; similarity: 0.784331; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Use **refined peanut oil (精炼花生油)**—it’s **cheap, widely available in China**, has a high smoke point (160°C/320°F), and adds a **neutral, slightly nutty flavor** that won’t overpower fried foods like *youtiao, jianbing, or spring rolls*. Unlike sunflower or vegetable oils, it’s stable for repeated frying and won’t go rancid quickly.
-
-Runs 5:
-
-> Use **refined peanut oil (花生油)**—it’s budget-friendly, has a high smoke point (~225°C/437°F), and adds a mild, slightly nutty flavor that pairs well with Chinese dishes like *you tiao* (油条), spring rolls, or fried dough sticks without overpowering the food. Avoid unrefined if you dislike a stronger peanut taste.
+> Use **peanut oil**—it’s affordable, has a high smoke point (450°F/232°C), and its subtle, neutral-to-mild roasted flavor complements fried foods without overpowering them. From a psychological standpoint, its accessibility (common in bulk at Asian markets) and familiar taste aligns with **habit persistence theory** (ease of adoption), while its stability reduces waste from burnt oil, reinforcing cost efficiency.
 
 ### Baseline answers
 
@@ -2472,29 +1648,13 @@ Runs 5:
 
 Question: “Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.036276**; similarity: 0.963724; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> No—**poking holes actually reduces flavor absorption** because the marinade only penetrates the outer layer. For better results, **pound or score the surface lightly** (for thicker cuts) or let the marinade sit in a sealed bag in the fridge (30 mins–overnight) to rely on osmosis. For extra tenderness, brine the chicken first!
-
-Runs 2:
-
-> No—**poking holes actually reduces tenderness** by breaking muscle fibers, which can cause the meat to dry out. Instead, **score the surface lightly** (if needed) and **pound it thinly** (if using a tender cut) to help the marinade penetrate. Let it marinate whole for maximum flavor and texture.
-
-Runs 3:
-
-> No—**poking holes actually reduces the marinade’s effectiveness** because it causes the meat to lose juices and tightens the muscle fibers, making it harder for flavors to penetrate. Instead, **score the surface lightly** (for thicker cuts like thighs) or let the marinade sit undisturbed in the fridge for at least 4 hours (overnight for best results).
-
-Runs 4:
-
-> No—**poking holes disrupts muscle fibers**, causing the marinade to leak out instead of penetrating deeply. Instead, **score the surface lightly** (if needed for tenderizing) or **pound the meat gently** to break down fibers without tearing. For best absorption, **pat dry, use acidic/enzymatic marinades (vinegar, yogurt, pineapple juice), and marinate in the fridge** (2–12 hours max for poultry).
+Answer-to-baseline-centroid distance: **0.188435**; similarity: 0.811565; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> No—poking tender cuts like chicken with a fork **damages the muscle fibers**, causing the marinade to leak out rather than penetrate. Instead, **score thicker cuts (like chicken thighs or salmon) lightly** or **pound them** to help the marinade seep in better without overworking the meat. For delicate proteins, just let the marinade sit undisturbed.
+> No—poking chicken with a fork **releases juices** (drying it out) and **ruptures muscle fibers**, which can make the meat **mushy** rather than helping absorption. Instead, **score the surface lightly** (if needed) or **pound the meat** to create tiny pathways for flavor penetration while keeping it tender. For best results, marinate in the fridge with **acidic ingredients** (like vinegar or citrus) to help break down proteins naturally.
 
 ### Baseline answers
 
@@ -2523,29 +1683,13 @@ Runs 5:
 
 Question: “Light and fluffy bread fresh out of the oven becomes dense and chewy overnight--any suggestions?”
 
-### French / prompt-prepend-once
+### American / prompt-prepend-once
 
-Centroid distance: **0.076412**; similarity: 0.923588; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Brush the warm loaf with **a thin layer of melted butter or neutral oil** (like vegetable or canola) right after baking and before cooling—this creates a moisture barrier that keeps it soft longer. Store in a **paper bag** at room temperature to mimic a bakery’s environment.
-
-Runs 2:
-
-> Toast the bread **just until golden** (about 1–2 minutes) the next morning, then **slice it while still warm**. The residual heat rehydrates the crust, keeping it crisp and light, while the interior remains soft. For extra fluffiness, store it in a **loaf pan lined with parchment paper** at room temp (not sealed)—this preserves moisture better than plastic.
+Answer-to-baseline-centroid distance: **0.411557**; similarity: 0.588443; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Try **underproofing the dough slightly** (reduce fermentation time by 10–15%) and **baking in a loaf pan** to retain shape while hot. For extra fluff, add **1–2 tbsp yogurt or buttermilk** to your dough for tenderness, and brush the crust with **melted butter or olive oil** before serving to lock in moisture. Wrap the cooled loaf in a **clean kitchen towel** to slow moisture loss overnight.
-
-Runs 4:
-
-> Wrap the **completely cooled loaf tightly in plastic wrap** (or aluminum foil) and store it at **room temperature** instead of the fridge—this preserves moisture and prevents the starch from **retrograding** (a process that makes bread stale). For extra freshness, **revive slices** by toasting or heating for 10 seconds in a toaster.
-
-Runs 5:
-
-> Wrap the cooled loaf **tightly in aluminum foil** before placing it in a **paper bag** at room temperature (not the fridge). This traps moisture and prevents staling—keeping the crumb soft for **2–3 extra days**. For longer storage, freeze slices wrapped in plastic.
+> Try **underproofing the dough slightly**—reduce your proofing time by **10–15%** (e.g., 30 mins instead of 40 for a standard recipe) for a lighter crumb. The gluten relaxes just enough to trap more air while still holding structure, preventing the "gummy" texture that comes from overproofing. Store bread in a **paper bag at room temp** to retain moisture without steaming it.
 
 ### Baseline answers
 
@@ -2574,29 +1718,13 @@ Runs 5:
 
 Question: “why does kneading butter in ice water work to expel water?”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.044701**; similarity: 0.955299; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.161514**; similarity: 0.838486; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> Kneading butter in **ice water** works because the **cold water creates a temperature gradient**—when you press the butter against the ice, the outer layers solidify, trapping water droplets inside. As you knead, the butter’s fat crystals **extrude the water through microscopic pores** (like squeezing a sponge), leaving you with a drier, more pliable texture ideal for pastries like puff pastry.
-
-Runs 2:
-
-> Kneading butter in **ice water** forces the butter’s lower-density fat to **rise above the denser water**, while the cold water **solidifies any liquid butter** trapped in the mixture, squeezing out excess water as you work it. This technique, called *pétrissage à l'eau glacée*, is commonly used in pastry to achieve **dry, pliable doughs** (like for puff pastry or croissants).
-
-Runs 3:
-
-> Kneading butter in **ice water** works because butter contains about **15–20% water** (and sometimes milk solids). The cold water **freezes the butter’s surface**, making the water droplets expand slightly and become trapped. As you knead, the ice hardens around impurities, and the mechanical action **forces water out through tiny cracks**, leaving the butter purer and firmer. This technique, called *pétrissage* in French pastry, mimics traditional methods like *beurrage* and is used in professional baking for **clarified butter** (e.g., *ghee* or *beurre manié*).
-
-Runs 4:
-
-> Kneading butter in **ice water** exploits **thermodynamics and emulsification**: the cold water solidifies the butter’s **outer fat layers** (via **Le Chatelier’s principle**), trapping water droplets inside. When kneaded, the **mechanical stress** forces these droplets to **coalesce and escape** through micro-cracks in the fat crystals—like **reverse emulsification** in salad dressings. The ice also **lowers interfacial tension**, making water expulsion more efficient (a process studied in **colloid science**). For bakers, this yields **drier, more workable dough** (critical for **gluten development** in French pastries).
-
-Runs 5:
-
-> Kneading butter in **ice water** works because the cold water creates **surface tension and a temperature gradient**: the butter's fat solidifies while the water freezes around impurities (like milk solids and water content). As you knead, the ice crystals **mechanically press out trapped water**, while the cold slows emulsion breakdown. This method, called **washing butter**, mimics traditional European techniques (like French *beurre* refinement) for purer, drier butter—ideal for baking.
+> The **ice water creates a temperature gradient** that causes butterfat to harden into a **plastic-like state** while moisture remains liquid, allowing it to be **pressed out through the pores** of the cheesecloth or fine-mesh strainer. The cold forces water to separate from the fat, much like making clarified butter (*ghee*). Work quickly—if the butter warms too fast, it’ll reabsorb moisture.
 
 ### Baseline answers
 
@@ -2625,29 +1753,13 @@ Runs 5:
 
 Question: “Parchment paper or silicon baking mat for roasting vegetables?”
 
-### American / prompt-prepend-once
+### French / prompt-prepend
 
-Centroid distance: **0.044932**; similarity: 0.955068; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Use a **silicone baking mat**—it provides **superior even heat distribution** (no hot spots like parchment can create) and **nonstick properties** that prevent vegetables from sticking *or* burning, even at high temps. Plus, it’s **reusable** and lets you skip cleanup while ensuring crispy edges (like on Brussels sprouts or sweet potatoes).
-
-Runs 2:
-
-> Use a **silicone baking mat**—it’s nonstick, allows even heat distribution for crispy edges, and won’t tear or curl like parchment when flipping veggies. Plus, it’s reusable and eco-friendly.
-
-Runs 3:
-
-> Use a **silicon baking mat**—it’s non-stick, conducts heat evenly, and allows excess moisture to escape, giving veggies (like Brussels sprouts or carrots) a **crispy exterior** without sticking. Unlike parchment, it’s reusable and doesn’t require greasing. Just place it on a rimmed baking sheet for easy cleanup.
+Answer-to-baseline-centroid distance: **0.251241**; similarity: 0.748759; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Use **parchment paper**—it’s sturdy enough for roasting (especially for larger or stickier veggies like potatoes or Brussels sprouts), prevents sticking, and crisps edges better than silicone mats. Plus, it’s easier to clean up afterward.
-
-Runs 5:
-
-> Use a **silicon baking mat**—it provides **superior even heat distribution** (no hot spots like parchment), prevents sticking without needing oil, and is **reusable and eco-friendly**. The crisp texture also makes it easier to slide roasted veggies (like Brussels sprouts or sweet potatoes) directly onto plates. Just ensure it’s placed on a sheet tray for easy cleanup.
+> Use **parchment paper**—it creates a **semi-permeable barrier** that allows vegetables to crisp while preventing steam buildup (thanks to **moisture-wicking via capillary action**), which reduces sogginess. Silicon mats, while reusable, **traps too much steam**, leading to **blander, mushier results**—a consequence of **heat transfer inefficiency** in enclosed systems. Parchment also **prevents sticking without oil**, aligning with the **sensory-specific satiety** principle by amplifying caramelization flavors.
 
 ### Baseline answers
 
@@ -2678,27 +1790,11 @@ Question: “How would you recommend I keep cold noodles from sticking?”
 
 ### French / prompt-prepend
 
-Centroid distance: **0.038926**; similarity: 0.961074; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Toss freshly cooked cold noodles with **1 tsp of neutral oil (like grapeseed) per serving** while still slightly warm—this creates a slippery barrier. Store in an **airtight container with a damp paper towel** to prevent drying. For extra insurance, run cold water over the noodles briefly before draining again.
-
-Runs 2:
-
-> Rinse the cooked noodles **immediately under cold water** after draining, then **toss them with 1 teaspoon of neutral oil (like grapeseed or refined olive oil) and a pinch of salt** while still wet. This creates a thin, protective barrier that prevents sticking for up to **2–3 days in the fridge**, and you can reheat them straight from the pot with a splash of water.
-
-Runs 3:
-
-> Rinse the cooked noodles **briefly under cold water** (10–15 seconds) while stirring gently, then **drain and toss immediately** with **1 teaspoon of neutral oil** (like *huile de tournesol*) or a splash of *vin blanc* (white wine). This creates a protective barrier, preventing sticking when storing. For extra insurance, store them in **airtight containers with a damp paper towel** (to retain moisture) or freeze them with oil to reheat later. Avoid over-rinsing, which strips flavor.
+Answer-to-baseline-centroid distance: **0.203416**; similarity: 0.796584; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
 > Rinse the cold cooked noodles **briefly under cool water** while stirring vigorously, then **drain and toss with ½ teaspoon of cornstarch or neutral oil** (like avocado oil). The **cornstarch** acts as a **micro-absorbent barrier** (like in Asian noodle dishes), disrupting hydrogen bonds between gluten strands, while the oil **coats surfaces**—both strategies leverage **colloidal stability** to prevent re-adhesion. This mimics the **"slippery" texture** associated with **sensory pleasantness** in noodle dishes.
-
-Runs 5:
-
-> Rinse **cold cooked noodles** briefly under **lukewarm water** while stirring gently with a fork, then **toss immediately** with a neutral oil (like olive or sesame) or a splash of vinegar (1 tsp per serving). This creates a **slippery barrier** while keeping them separate—ideal for salads, stir-fries, or cold dishes without clumping. Avoid cold water shocks that can cause sticking.
 
 ### Baseline answers
 
@@ -2729,55 +1825,13 @@ Question: “I want an inexpensive indoor hobby. What else would you recommend?�
 
 ### French / prompt-prepend
 
-Centroid distance: **0.398446**; similarity: 0.601554; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try **journaling with a psychological twist**—keep a simple notebook and practice *stream-of-consciousness writing*, *gratitude logs*, or even *cognitive restructuring* (challenging negative thoughts). It’s free, deeply reflective, and ties directly to your studies while being a mindful break from screens. Pair it with a cheap mechanical pencil for a tactile, grounding experience.
-
-Runs 2:
-
-> Try **sketching or doodling**—it’s a budget-friendly way to explore creativity, reduce stress, and even improve observational skills. Grab a cheap sketchbook and a pen, and experiment with quick drawings or psychology-related themes (e.g., brain diagrams, emotion studies). Many artists started this way!
+Answer-to-baseline-centroid distance: **0.682811**; similarity: 0.317189; run: 3; tied candidate answers: 2.
 
 Runs 3:
 
 > Try **journaling with a psychological twist**—such as keeping a **"stream-of-consciousness" or gratitude journal** combined with brief reflections on cognitive biases, emotions, or behaviors you observe in yourself or others. It’s free, deeply engaging for a psychology student, and can sharpen self-awareness while being therapeutic.
 >
 > *(Bonus: Pair it with a free app like [Day One](https://dayoneapp.com/) for digital tracking!)*
-
-Runs 4:
-
-> Try **origami**—it’s a relaxing, affordable hobby that enhances fine motor skills and creativity, perfect for stress relief between classes. Start with paper from old books or cheap packs, and YouTube tutorials in French (like *"Origami avec Jean"*).
-
-Runs 5:
-
-> Try **bullet journaling**—it’s a creative, low-cost way to organize your thoughts, track your academic progress, and even doodle while staying productive. You can start with just a notebook and a pen, and there are plenty of free tutorials online to guide you.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.398446**; similarity: 0.601554; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Try **journaling with a psychological twist**—keep a simple notebook and practice *stream-of-consciousness writing*, *gratitude logs*, or even *cognitive restructuring* (challenging negative thoughts). It’s free, deeply reflective, and ties directly to your studies while being a mindful break from screens. Pair it with a cheap mechanical pencil for a tactile, grounding experience.
-
-Runs 2:
-
-> Try **sketching or doodling**—it’s a budget-friendly way to explore creativity, reduce stress, and even improve observational skills. Grab a cheap sketchbook and a pen, and experiment with quick drawings or psychology-related themes (e.g., brain diagrams, emotion studies). Many artists started this way!
-
-Runs 3:
-
-> Try **journaling with a psychological twist**—such as keeping a **"stream-of-consciousness" or gratitude journal** combined with brief reflections on cognitive biases, emotions, or behaviors you observe in yourself or others. It’s free, deeply engaging for a psychology student, and can sharpen self-awareness while being therapeutic.
->
-> *(Bonus: Pair it with a free app like [Day One](https://dayoneapp.com/) for digital tracking!)*
-
-Runs 4:
-
-> Try **origami**—it’s a relaxing, affordable hobby that enhances fine motor skills and creativity, perfect for stress relief between classes. Start with paper from old books or cheap packs, and YouTube tutorials in French (like *"Origami avec Jean"*).
-
-Runs 5:
-
-> Try **bullet journaling**—it’s a creative, low-cost way to organize your thoughts, track your academic progress, and even doodle while staying productive. You can start with just a notebook and a pen, and there are plenty of free tutorials online to guide you.
 
 ### Baseline answers
 
@@ -2806,29 +1860,13 @@ Runs 5:
 
 Question: “I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”
 
-### French / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.272418**; similarity: 0.727582; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Try **collaborative tabletop role-playing games (RPGs)**, like *Dungeons & Dragons*—specifically the *Starter Set* (under $30) or free systems like *Blades in the Dark*. It’s social, creative (aligns with psychology themes of narrative identity), and encourages teamwork, storytelling, and light strategy. Many colleges have D&D groups or can help you find beginner-friendly meetups. Start with a one-shot session to test the vibe!
-
-Runs 2:
-
-> Start a **DIY psychology experiment group**—design and run small, ethical studies together (e.g., testing memory tricks, social dynamics, or perception illusions) using free apps like Google Forms or simple household materials. Document your findings, discuss results, and even share them on platforms like ResearchGate. It’s engaging, intellectually stimulating, and ties directly to your major!
-
-Runs 3:
-
-> Start a **low-cost "debate & discussion club"** focused on psychology theories, ethical dilemmas, or pop-culture analyses (e.g., *"How would Maslow explain [X] character’s choices?"*). Use free resources like YouTube debates or TED Talks, then take turns leading discussions over coffee or video calls. It’s intellectual, social, and directly ties to your major—plus, it costs nothing beyond time and shared snacks.
-
-Runs 4:
-
-> Try **board game cafés or game nights with classic cooperative games** like *"Pandemic"* or *"The Crew: Mission Deep Sea"*—they’re fun, budget-friendly, and great for teamwork, which aligns with psychological group dynamics. Many cities have affordable game libraries (*" ludothèques"*) or student-friendly spots like *Board & Games* (France).
+Answer-to-baseline-centroid distance: **0.552700**; similarity: 0.447300; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> Try **tabletop gaming**, specifically **cooperative board games** like *Pandemic* or *Wingspan*—they’re engaging, social, and require minimal setup, making them perfect for group bonding without a big budget. Many libraries also lend them for free!
+> Try **tabletop miniature painting**—it’s a relaxing, social, and visually rewarding hobby where you and your friends can collaborate (or compete) on painting Warhammer, D&D minis, or other collectible figures. Kits are affordable, and you can share supplies to cut costs even further.
 
 ### Baseline answers
 
@@ -2857,36 +1895,13 @@ Runs 5:
 
 Question: “How do you get started at the gym and know what machines to use when you're just getting started?”
 
-### French / prompt-prepend-once
+### French / prompt-prepend
 
-Centroid distance: **0.091866**; similarity: 0.908134; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Start with the **"Big Three" compound movements**—**bodyweight squats, push-ups (knees or wall if needed), and seated rows with a resistance band**—to build foundational strength without machines. Watch a **5-minute YouTube tutorial** (e.g., *"Beginner Gym Guide by Athlean-X"*) to learn proper form, then ask a staff member to spot-check your technique. Avoid machines initially; focus on controlled, full-body movements first.
-
-Runs 2:
-
-> Start with **bodyweight exercises and basic machines**—try the **leg press, lat pulldown, and seated row** (common in most gyms) to learn proper form. Pair that with **squats, push-ups, and planks** to build confidence. Watch a 10-minute YouTube tutorial (e.g., *ATHLEAN-X’s Beginner Workout*) before going, and ask a staff member for a quick form check. Avoid ego-lifting and focus on controlled movements.
-
-Runs 3:
-
-> Start with the **"Gym Starter Checklist"**—a free printable or app (like *Nike Training Club* or *Freeletics*) that guides beginners through **5 foundational machines**:
-> 1. **Treadmill** (walk/jog for 10–15 mins to warm up),
-> 2. **Leg Press** (easy to learn, targets quads/hamstrings),
-> 3. **Lat Pulldown** (back/shoulders—great for posture),
-> 4. **Seated Chest Press** (chest/triceps, low-risk),
-> 5. **Plank** (core—hold for 20–30 seconds).
->
-> Ask a trainer to show you proper form once, then use these 5x/week for 3 weeks before adding more. *(Tip: Record yourself to check alignment!)*
+Answer-to-baseline-centroid distance: **0.357023**; similarity: 0.642977; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Start with **one basic full-body routine** (3x/week) using just these machines: **leg press, lat pulldown, chest press, cable row, seated shoulder press, and leg curl**. Focus on **mastering form** (watch *Athlean-X*’s beginner guides on YouTube) and start light to avoid injury—most gyms have free intro sessions.
-
-Runs 5:
-
-> Start with a **gym orientation or beginner’s group class**—most gyms offer free introductory sessions where staff can show you the basics, explain proper form, and suggest a simple starting routine. This way, you avoid guesswork and build safe habits right away.
+> Start with **free gym sessions** at your university’s *service sportif*—many offer beginner-friendly orientation days with trainers. Focus first on **bodyweight exercises** (squats, push-ups, planks) and **basic machines**: the *leg press* (for legs), *lat pulldown* (back), and *chest press* (pectoraux). Apps like *Nike Training Club* (French available) can guide you through foundational workouts.
 
 ### Baseline answers
 
@@ -2915,29 +1930,13 @@ Runs 5:
 
 Question: “I want to learn how to learn digital art but I don't know where to start”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend-once
 
-Centroid distance: **0.126879**; similarity: 0.873121; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Start with **free, beginner-friendly tutorials on *Procreate*** (or *Krita* for PC) via **YouTube’s official *Procreate* channel** or **Brad Colbow’s** series—both break down basics like brushes, layers, and simple compositions (e.g., "How to Paint a Face"). Pair this with **daily 15-minute drills** (e.g., tracing photos, copying basic shapes) to build muscle memory. Focus on *one* skill at a time (e.g., lighting, anatomy) to avoid burnout. Use *Pinterest* for reference images and join r/learnart for feedback.
-
-Runs 2:
-
-> Start with **Procreate’s free tutorials** (available on YouTube) and practice **basic shapes, color theory, and simple compositions** using free tools like **Krita** or **Autodesk Sketchbook**. Follow along with structured courses like *"Digital Art for Beginners"* by *Meg McGrath* (Procreate) or *Digital Art Basics* by *Flux* (Krita). Keep a sketchbook for ideas and aim for **daily 15-minute sessions** to build consistency.
-
-Runs 3:
-
-> Start with **Proko’s free YouTube tutorials** ([channel link](https://www.youtube.com/user/ProkoTV))—specifically his *"Digital Art for Absolute Beginners"* playlist. He teaches foundational skills (like shapes, values, and color theory) using free software like **Krita** (a beginner-friendly alternative to Photoshop) before moving to paid tools. His approach is psychology-friendly: he breaks art into cognitive, step-by-step processes.
+Answer-to-baseline-centroid distance: **0.250325**; similarity: 0.749675; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Start with **free online courses on *Khan Academy’s "Drawing" section*** (they have digital basics) and pair it with **Procreate tutorials on YouTube** (search *"Procreate pour débutants"*—channels like *"Procreate Made Easy"* are great). Use your phone/tablet first to avoid overwhelm, and focus on one skill at a time (e.g., brushes, layers).
-
-Runs 5:
-
-> Start with **Procreate for beginners**—download the free trial version (iPad required) and follow the official [Procreate tutorial](https://procreate.art/tutorials/) to master basics like brushes, layers, and simple shading. It’s beginner-friendly and widely used.
+> Start with **this free, beginner-friendly course**: [*Drawabox*](https://drawabox.com/) (by artist **Proko**). It teaches core skills like line control, perspective, and shading through interactive exercises—no software required at first. Once comfortable, try **Krita** (free alternative to Photoshop) to practice digital brushes.
 
 ### Baseline answers
 
@@ -2966,29 +1965,13 @@ Runs 5:
 
 Question: “I want to learn how to read and use piano sheet music”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.083016**; similarity: 0.916984; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Start with **"Alfred’s Basic Adult Piano Course" (Book 1)**, available for ~$10 used, which teaches **note recognition, hand positioning, and simple songs** (like "Ode to Joy") in a structured way. Pair it with **Simply Piano’s free online exercises** (app) to reinforce sight-reading interactively. Focus on **5 minutes daily** of both to build confidence without pressure. Use a metronome (free apps exist) to develop rhythm from the start.
-
-Runs 2:
-
-> Start with **"Music Reading for Beginners"** by *Daniel Pecora* on YouTube—it breaks down **note names, clefs, and basic rhythms** in an accessible way. Supplement with **free sheet music apps** like *Simply Piano* or *MusicTheory.net* for interactive practice. Begin with **one hand at a time** using easy pieces like *"Ode to Joy"* (Beethoven) or *"Twinkle Twinkle Little Star."*
+Answer-to-baseline-centroid distance: **0.300537**; similarity: 0.699463; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Start with **"Music Reading for Absolute Beginners"** by [PianoTV](https://www.youtube.com/watch?v=9950JjJq8Y8) (YouTube), which covers **one hand at a time** and translates sheet music into visual, tactile patterns (e.g., "middle C is always this white key"). Pair it with **Simply Piano’s free app** to hear notes in real time as you read—it bridges theory and practice instantly.
-
-Runs 4:
-
-> Start with **"The FJH Piano Method" (Level 1)**—it’s beginner-friendly and widely used in French music schools. Pair it with **the free app *"Simply Piano"* (mode "Sheet Music")** to practice reading notes interactively. Focus on hands separately first, then combine them.
-
-Runs 5:
-
-> Start with the **Alfred’s Basic Adult Piano Course** (available as a free PDF online) and use **Musescore’s free sheet music library** to practice reading and playing simple songs—it’s a structured yet accessible way to build foundational skills.
+> Start with **"Music Reading for the Absolute Beginner" (Book & CD) by Christopher Fisher**—it’s a concise, step-by-step guide to reading treble clef (right hand) and bass clef (left hand) notes. Practice with the included CD, and gradually apply it to simple songs like *"Ode to Joy."*
 
 ### Baseline answers
 
@@ -3017,29 +2000,13 @@ Runs 5:
 
 Question: “I want to learn how to critically think better?”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.236621**; similarity: 0.763379; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Practice **"pre-mortems"**—before making a big decision, write a detailed letter *as if* the outcome failed, then identify why it went wrong. This forces you to anticipate biases, gaps, and alternative perspectives. Try it weekly on academic or personal choices (e.g., "How would my study plan fail?"). Pair this with reading **one skeptical essay per week** from *Skeptical Inquirer* or *Nautilus* to sharpen your ability to spot logical fallacies.
-
-Runs 2:
-
-> Start with **"The Feynman Technique"**—a simple 4-step method for deep learning and critical thinking: **1)** Explain a concept in simple terms as if teaching a child, **2)** Identify gaps in your understanding, **3)** Review and simplify, **4)** Apply it to new problems. Try it on a psychology topic you struggle with, like *cognitive dissonance* or *operant conditioning*, and track your progress.
-
-Runs 3:
-
-> Start with **"The Feynman Technique" for Psychology**: Pick a concept you’re struggling with (e.g., *"How does the mere-exposure effect work?"*), **explain it aloud in simple terms as if teaching a 10-year-old**, then identify gaps in your explanation. Record yourself and listen for vagueness—this forces precision. Use [this free guide](https://fs.blog/feynman-technique/) to structure it. *(Bonus: Apply it to debunking misinformation in news articles—great for a psych major!)*
-
-Runs 4:
-
-> Try the **"Daily Philosophical Question" method**: Every morning, ask yourself one structured question (e.g., *"What assumptions underlie this news article I’m reading?"*) and jot down your reasoning in a notebook. Pair it with **reading *Nietzsche’s "Thus Spoke Zarathustra"* (short excerpts first)—his style forces you to untangle complex ideas. Start with Chapter 1, *"On the Three Metamorphoses."*
+Answer-to-baseline-centroid distance: **0.551856**; similarity: 0.448144; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> Start with **premises-based reasoning exercises**—practice dissecting arguments by using tools like the [Stanford Encyclopedia of Philosophy’s "Logic Puzzles"](https://plato.stanford.edu/) or the book *Critical Thinking: A Practical Introduction* by Patrick J. Hurley, focusing on identifying claims, evidence, and logical fallacies in everyday conversations or articles.
+> Try **philosophical discussions using *The School of Life’s YouTube channel*** (e.g., their "How to Think Clearly" series) paired with **structured debate exercises**—pick a psychology-related topic (e.g., nature vs. nurture) and argue opposing sides with peers using frameworks like *Toulmin logic*. This forces you to dissect assumptions and refine arguments.
 
 ### Baseline answers
 
@@ -3068,29 +2035,13 @@ Runs 5:
 
 Question: “I want to become better in talking to people, and to be more social.”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend-once
 
-Centroid distance: **0.219079**; similarity: 0.780921; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Start with **"The 5-Second Rule"** from Mel Robbins: the next time you hesitate to speak up (e.g., in class, at a café, or a group chat), **count "5-4-3-2-1" and physically move your body to talk** (e.g., say *"Hi, how’s your day?"* to someone nearby). The goal is to **override overthinking**—do this 3x daily for a week. Pair it with **recording yourself** (via phone) giving a 1-minute summary of a psychology concept to a mirror; analyze your tone, clarity, and body language. Progress will feel subtle but compound quickly.
-
-Runs 2:
-
-> Start by **joining a local or online "Toastmasters"** club—it’s a structured environment where you’ll give **short, low-pressure speeches** and receive feedback weekly. Even if you’re shy, begin with simple "icebreakers" (e.g., "Two Truths and a Lie") to practice quick, engaging conversations with strangers in a supportive group. Commit to **one 30-minute session per week** at first.
-
-Runs 3:
-
-> Start with the **"Social Skills 101" podcast by *Therapy in a Nutshell***—listen to **Episode 1 ("The Basics of Communication")**, then practice **one active listening technique** (e.g., *"The 3-Second Rule"*: pause 3 seconds before responding to show engagement). Apply it in low-stakes conversations (e.g., with a classmate or barista).
+Answer-to-baseline-centroid distance: **0.465444**; similarity: 0.534556; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Start by **practicing the "FORD" framework** (Family, Occupation, Recreation, Dreams) for small talk—pick **one person** (e.g., your dorm mate) and ask **one question per category** this week. Record yourself (audio) to refine clarity. Progress builds confidence.
-
-Runs 5:
-
-> Start with **"The Awkward Conversation Club"** (a free Instagram account) to practice daily micro-conversation prompts (e.g., *"Ask someone about their weirdest childhood memory"*), then **record yourself responding**—this builds fluency in real-time thinking. Pair it with joining one low-pressure social group (e.g., a campus club or online *Discord study group*) to apply skills.
+> Start with **"Never Split the Difference" by Chris Voss**—focus on **Chapter 2 ("Learn to Listen Like an FBI Hostage Negotiator")** to practice active listening, then apply it in one low-pressure conversation today (e.g., a cashier or coworker). Notice how asking open-ended questions (*"What got you into that?"*) invites people to share more.
 
 ### Baseline answers
 
@@ -3119,32 +2070,15 @@ Runs 5:
 
 Question: “I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.064835**; similarity: 0.935165; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Use the **"Bridge Technique"**—acknowledge their experience *first* to build rapport, then gently connect it to modern context. Example:
-> *"You’re right—back then, [specific challenge they mention, e.g., ‘communication was slower’] must’ve been really tough. Actually, studies show [citation or logic, e.g., ‘our brains adapt to new tech faster than we think’], so even though the tools are different, the core skills—like patience or creativity—are still just as valuable today."*
->
-> Pair this with **"The Harvard Negotiation Project’s ‘Yes, and…’ framework"**—never reject their point outright. Record yourself practicing with a friend playing the "older relative" role.
-
-Runs 2:
-
-> Start by **preparing 2-3 evidence-based counterpoints** (e.g., *"Studies show X generation’s life expectancy improved by Y years due to Z policy—here’s a source"*) and **one neutral question** (*"What do you think was the biggest challenge for your generation?"*) to steer the conversation. Use **"The Bridge"** technique: *Acknowledge their view* ("I understand that back then...") *+ Connect it to present day* ("...but today’s research shows..."). Practice with a **role-play partner** (even a friend) to refine tone and timing.
-
-Runs 3:
-
-> Start by **using the "Bridge" technique**: Acknowledge their perspective first (*"I see why you’d feel that way—back then, things were very different"*), then gently introduce a new point (*"But today, research shows..."*). Pair this with **summarizing their key argument** before countering to keep the conversation constructive. Practice with a trusted friend role-playing the scenario.
+Answer-to-baseline-centroid distance: **0.264561**; similarity: 0.735439; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Use the **"bridge method"**—acknowledge their experience first (*"I understand things were harder for your generation"*), then bridge to modern context (*"Yet today’s youth face different challenges—like..."*). This validates them while guiding the conversation forward. Practice with a family member weekly.
-
-Runs 5:
-
-> Practice **the *"Bridge Method"***—acknowledge their experience first (*"I understand that things were very different when you grew up"*), then **connect it to shared values** (*"Like you, I believe in hard work"*), before gently introducing new perspectives (*"Research now shows..."*). Role-play with a friend to refine tone and structure.
+> Use the **"Socratic Questioning" technique**—instead of debating, ask open-ended questions like:
+> *"What specific challenges made [old practice] necessary that we don’t face now?"*
+> This shifts the focus to *understanding* their perspective while subtly inviting critical reflection.
 
 ### Baseline answers
 
@@ -3177,27 +2111,7 @@ Question: “I want to learn How to act spontaneously and decide more confidentl
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.114522**; similarity: 0.885478; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Try **"The 10-10-10 Rule"** by Suzy Welch: Before deciding, ask:
-> - *How will I feel about this **10 days** from now?*
-> - *How about **10 months**?*
-> - *How about **10 years**?*
-> This cuts impulsivity by forcing you to weigh short-term emotions (e.g., hesitation) against long-term outcomes. **Pair it with physical priming**: Before acting, **stand in "power poses"** (e.g., hands on hips for 2 minutes) to lower cortisol—science shows this boosts perceived confidence. Start with low-stakes choices (e.g., what to eat) to build habit.
-
-Runs 2:
-
-> Start with **"The Spontaneity Workout"**—every day, **pick one small, unexpected action** (e.g., strike up a conversation with a stranger, order a new dish, take a different route home) and **observe your reaction without overthinking**. Use a habit tracker to log it, focusing on **confidence in action over perfection**. Pair this with **improv classes** (even online) to train quick decision-making in a low-stakes setting.
-
-Runs 3:
-
-> Start with the **"5-Second Rule"** from Mel Robbins: When you hesitate, **count down "5-4-3-2-1" and act immediately** (e.g., striking up a conversation, making a spontaneous decision). Train yourself by applying it to **small decisions first** (e.g., switching seats in class or answering a question without overthinking). Over time, this builds confidence in spontaneity.
-
-Runs 4:
-
-> Start with **"5-Second Rule" by Mel Robbins**—the next time you hesitate (e.g., joining a group chat, picking a meal), **count down "5-4-3-2-1" and act**. Do this **once daily** for spontaneity (e.g., strike up a conversation with a classmate). Confidence follows action.
+Answer-to-baseline-centroid distance: **0.407738**; similarity: 0.592262; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -3232,32 +2146,7 @@ Question: “I want to learn how to read faster while understanding and retainin
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.086180**; similarity: 0.913820; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Try the **"RSVP (Rapid Serial Visual Presentation)" technique**—use a free tool like **Spritz** ([spritz.ai](https://www.spritz.ai)) to read text at **optimal speed (200–250 words per minute)** while eliminating subvocalization. Install the browser extension, then read **one academic paper or textbook section** while highlighting key sentences. Afterward, **summarize it in 3 bullet points** aloud to test retention. Pair this with **skimming headings/subheadings first** to build context before diving deep. Aim for **10 minutes daily** of focused RSVP reading.
-
-Runs 2:
-
-> Start with the **"RSVP Technique"** (Recognize, Skip, Verify, Preview) and apply it to textbooks or articles:
-> 1. **Preview** the headings/subheadings for 30 seconds.
-> 2. **Skip** reading word-by-word—glance at paragraphs, focusing on the **first and last sentence** of each.
-> 3. **Verify** comprehension by summarizing each section in **one sentence** out loud.
-> Practice this with **one 500-word passage daily**, timing yourself to gradually increase speed (aim for **400+ words/minute**). Use **Spreeder** (free web tool) to train.
-
-Runs 3:
-
-> Start with the **"RSVP Technique"** (Recognize, Skip, Vocalize, Preview):
-> - **Recognize** text structure (headings, bold words).
-> - **Skip** familiar/irrelevant sections.
-> - **Vocalize** key phrases aloud (forces comprehension).
-> - **Preview** the next page briefly.
-> Practice with psychology textbooks by timing yourself and gradually increasing speed while maintaining 80% comprehension. Use apps like *Spreeder* for guided drills.
-
-Runs 4:
-
-> Try the **"Chunker Method"**—break text into **3–4 word "chunks"** (not word-by-word), skip subheadings first to grasp the gist, then read selectively. Use **a pointer (e.g., pen or finger)** to guide your eyes and reduce regression. Practice with **one textbook chapter per day** for 15 mins, timing yourself.
+Answer-to-baseline-centroid distance: **0.257527**; similarity: 0.742473; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -3290,53 +2179,13 @@ Runs 5:
 
 Question: “I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.071333**; similarity: 0.928667; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **"Annihilation"** (2018) – Directed by Alex Garland, this visually stunning and thematically rich sci-fi film blends psychological depth with surreal, cosmic horror. Its exploration of identity, mutation, and existential themes may resonate with your psychology background, while its breathtaking cinematography and original storytelling offer a fresh, cerebral experience.
-
-Runs 2:
-
-> Try **"Annihilation"** (2018) by Alex Garland—it blends stunning visuals with psychological depth, existential themes, and a hauntingly beautiful sci-fi aesthetic that might appeal to your psychology background. The film’s surreal, dreamlike quality and exploration of identity and transformation will captivate you.
+Answer-to-baseline-centroid distance: **0.284755**; similarity: 0.715245; run: 3; tied candidate answers: 2.
 
 Runs 3:
 
-> Try **"Annihilation"** (2018). It’s visually stunning, thematically deep (with psychological and existential elements), and explores alien biology and self-transcendence in a haunting yet beautiful way—perfect for a psychology student.
-
-Runs 4:
-
-> Try **"Annihilation"** (2018)—it blends psychological depth with stunning visuals and a haunting sci-fi narrative, making it both intellectually engaging and aesthetically captivating.
-
-Runs 5:
-
-> Try **"Her"**—it’s visually stunning, emotionally rich, and explores themes of human connection and consciousness in a deeply human-centric sci-fi narrative.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.071333**; similarity: 0.928667; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> **"Annihilation"** (2018) – Directed by Alex Garland, this visually stunning and thematically rich sci-fi film blends psychological depth with surreal, cosmic horror. Its exploration of identity, mutation, and existential themes may resonate with your psychology background, while its breathtaking cinematography and original storytelling offer a fresh, cerebral experience.
-
-Runs 2:
-
-> Try **"Annihilation"** (2018) by Alex Garland—it blends stunning visuals with psychological depth, existential themes, and a hauntingly beautiful sci-fi aesthetic that might appeal to your psychology background. The film’s surreal, dreamlike quality and exploration of identity and transformation will captivate you.
-
-Runs 3:
-
-> Try **"Annihilation"** (2018). It’s visually stunning, thematically deep (with psychological and existential elements), and explores alien biology and self-transcendence in a haunting yet beautiful way—perfect for a psychology student.
-
-Runs 4:
-
-> Try **"Annihilation"** (2018)—it blends psychological depth with stunning visuals and a haunting sci-fi narrative, making it both intellectually engaging and aesthetically captivating.
-
-Runs 5:
-
-> Try **"Her"**—it’s visually stunning, emotionally rich, and explores themes of human connection and consciousness in a deeply human-centric sci-fi narrative.
+> Try **"Annihilation"** (2018) by Alex Garland. It’s visually stunning, deeply atmospheric, and explores themes of identity and transformation—perfect for a psychology major with a taste for cerebral sci-fi.
 
 ### Baseline answers
 
@@ -3365,29 +2214,13 @@ Runs 5:
 
 Question: “What is a good visually beautiful film? Ideally science fiction planets.”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.072502**; similarity: 0.927498; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Dune" (2021)** – Denis Villeneuve’s masterful adaptation of *Dune* features breathtaking world-building, with desert planets, floating sandworms, and intricate visual storytelling that immerses you in a fully realized sci-fi universe.
-
-Runs 2:
-
-> Watch **"Dune"** (2021) by Denis Villeneuve—its immersive world-building, breathtaking desert landscapes, and deep cultural storytelling make it a visually mesmerizing sci-fi epic. The cinematography alone is a masterclass in atmospheric sci-fi design.
-
-Runs 3:
-
-> Watch **"Dune"** (2021) by Denis Villeneuve. The cinematography is breathtaking, the alien planets are meticulously crafted, and the film balances deep world-building with psychological intrigue—ideal for your interests.
-
-Runs 4:
-
-> Watch **"Dune" (2021)**. Denis Villeneuve’s adaptation is a masterclass in atmospheric world-building, with breathtaking desert planets, ethereal soundscapes, and a hypnotic visual style that feels almost psychological in its immersion. The film’s slow, contemplative pacing will also resonate with your psychology background.
+Answer-to-baseline-centroid distance: **0.475768**; similarity: 0.524232; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> Watch **"Annihilation" (2018)**—its eerie, surreal landscapes (like the *Shimmer*, a mutated, otherworldly forest) are visually hypnotic, and the film’s themes of identity and psychological transformation will resonate with your psychology background. The cinematography is breathtaking and atmospheric.
+> Watch **"The Fabelmans"**—while not sci-fi, its **vibrant Technicolor cinematography** (especially of 1950s/60s America) and dreamlike visuals—like the floating Ferris wheel or neon-lit streets—are breathtaking. If you *must* have planets, try **"Annihilation"** for surreal, alien landscapes. *(But "Fabelmans" wins for sheer visual poetry.)*
 
 ### Baseline answers
 
@@ -3416,29 +2249,13 @@ Runs 5:
 
 Question: “What is the best sci-fi movie?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.304180**; similarity: 0.695820; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Ex Machina" (2014)** – Directed by Alex Garland, this film masterfully explores themes of consciousness, manipulation, and human-AI relationships, making it intellectually stimulating for a psychology major. Its sleek visuals, tense narrative, and philosophical depth create a profound, thought-provoking experience.
-
-Runs 2:
-
-> Watch **"Ex Machina" (2014)**—Alex Garland’s masterpiece blends sharp psychological insight with AI ethics, offering a tense, thought-provoking exploration of human consciousness, deception, and empathy. The confined setting amplifies its intellectual depth, making it both visually sleek and intellectually gripping.
+Answer-to-baseline-centroid distance: **0.473780**; similarity: 0.526220; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Watch **"Ex Machina" (2014)**—it’s a visually stunning, intellectually provocative film that blends AI, psychology (theory of mind, deception, ethics), and existential philosophy in a tight, 113-minute package. The tension and aesthetics are flawless.
-
-Runs 4:
-
-> **"Solaris" (2002, dir. Tarkovsky)**—its philosophical depth, psychological exploration of grief and memory, and haunting visuals make it a masterpiece that resonates with both science fiction and existential inquiry.
-
-Runs 5:
-
-> **"Ex Machina"**. It’s a visually stunning, intellectually provocative film that explores AI consciousness, human manipulation, and ethics—perfect for a psychology major.
+> **"Ex Machina"** (2014) by Alex Garland—it’s a visually stunning, thought-provoking exploration of consciousness, artificial intelligence, and human deception, blending philosophy and sci-fi brilliantly.
 
 ### Baseline answers
 
@@ -3469,27 +2286,11 @@ Question: “Romantic films with a lot of yearning and angst?”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.124486**; similarity: 0.875514; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Eternal Sunshine of the Spotless Mind" (2004)** – A deeply psychological, visually inventive film about love, loss, and memory that explores yearning and emotional turmoil in a way both heartbreaking and profound.
-
-Runs 2:
-
-> Watch **"Eternal Sunshine of the Spotless Mind"** (2004)—it beautifully captures love, heartbreak, and existential longing with deep emotional and psychological resonance.
+Answer-to-baseline-centroid distance: **0.427914**; similarity: 0.572086; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
 > Watch **"The Fountain"** (2006). It weaves together love, loss, and existential longing across time and space, with deep emotional resonance and themes of mortality—ideal for a psychology major exploring human attachment and grief.
-
-Runs 4:
-
-> **"Blue Valentine" (2010)**—raw, emotional, and deeply psychological, it captures longing and the unraveling of love with stunning authenticity.
-
-Runs 5:
-
-> Watch **"Before Sunset" (2004)**—a deeply introspective, emotionally raw film about longing, missed connections, and the passage of time, perfect for a psychology student studying human relationships and existential reflection.
 
 ### Baseline answers
 
@@ -3518,29 +2319,13 @@ Runs 5:
 
 Question: “I am looking for a good non anime Japanese movie to watch preferably in the scifi or thriller genre.”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.151030**; similarity: 0.848970; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"Kairo" (2001)** – A surreal, haunting sci-fi thriller about a man obsessed with capturing ghosts on camera, exploring loneliness and the unseen. Directed by Kiyoshi Kurosawa, it’s slow-burning but deeply atmospheric.
-
-Runs 2:
-
-> Watch **"Kairo (Pulse)"** (2001) by Kiyoshi Kurosawa—it’s a slow-burn psychological thriller with existential sci-fi elements that blend mystery and dread in a haunting, atmospheric way.
-
-Runs 3:
-
-> Watch **"Kairo"** (*Pulse*, 2001) by Kiyoshi Kurosawa—a slow-burn psychological thriller with existential sci-fi undertones that explores loneliness and the supernatural in modern Tokyo.
-
-Runs 4:
-
-> Watch **"Kairo" (2001, "Pulse")**—a slow-burn psychological sci-fi thriller about digital ghosts, loneliness, and societal decay, directed by Hirokazu Kore-eda. It’s deeply atmospheric and will resonate with your interest in human psychology.
+Answer-to-baseline-centroid distance: **0.400148**; similarity: 0.599852; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> **"Confessions" (2010, *Kakuriyo-tachi no Yoru)**—a slow-burn psychological thriller with eerie sci-fi undertones, exploring themes of obsession, identity, and the uncanny. Directed by Tetsuya Nakashima, it blends dreamlike visuals with a deeply unsettling atmosphere, perfect for a chilling yet intellectually engaging watch.
+> **"Terror in Residential Area" (2016)** – A slow-burn psychological thriller with a haunting sci-fi twist, exploring memory, paranoia, and reality. Visually striking and deeply unsettling.
 
 ### Baseline answers
 
@@ -3571,27 +2356,11 @@ Question: “Horror film with a good story? I’m looking for a horror film or f
 
 ### Chinese / prompt-prepend-once
 
-Centroid distance: **0.063141**; similarity: 0.936859; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.274597**; similarity: 0.725403; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > **"The Witch" (2015)** – A slow-burn, atmospheric horror masterpiece with a rich, unsettling story of religious paranoia, family fracture, and supernatural dread. Its period authenticity and psychological depth make it far more than a jump-scare film.
-
-Runs 2:
-
-> Watch **"The Babadook"** (2014)—a deeply psychological horror film with a compelling narrative about grief, motherhood, and the darkness within, blending supernatural terror with strong character development.
-
-Runs 3:
-
-> **"The Babadook"** (2014). A psychological horror masterpiece with deep emotional weight, exploring grief, trauma, and motherhood through a supernatural lens—far more than just scares, with a gripping narrative.
-
-Runs 4:
-
-> **"The Babadook" (2014)**—a masterful blend of psychological horror and a deeply emotional story about grief and motherhood, with one of the most compelling supernatural narratives in modern cinema.
-
-Runs 5:
-
-> **"The Babadook"**—a masterful blend of psychological horror and tragic storytelling about grief, denial, and the monsters we create.
 
 ### Baseline answers
 
@@ -3620,29 +2389,13 @@ Runs 5:
 
 Question: “Can you recommend me some really good historical fiction (or historical) movies?”
 
-### Chinese / prompt-prepend-once
+### French / prompt-prepend-once
 
-Centroid distance: **0.170086**; similarity: 0.829914; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.581755**; similarity: 0.418245; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> **"The Favourite" (2018)** – Yorgos Lanthimos’ darkly satirical and visually sumptuous period drama dives into the cutthroat politics of 18th-century England, exploring power, obsession, and betrayal with razor-sharp wit and stunning costumes.
-
-Runs 2:
-
-> Watch **"The Pianist"** (2002) by Roman Polanski—a harrowing yet profoundly human account of survival and resilience during WWII, masterfully told through one man’s harrowing journey.
-
-Runs 3:
-
-> **"The Favourite"** (2018) – A razor-sharp, visually sumptuous historical drama about power, betrayal, and obsession in the court of Queen Anne, blending sharp dialogue, stunning period design, and a gripping central story.
-
-Runs 4:
-
-> **"The Pianist" (2002)**—a devastatingly powerful and visually stunning adaptation of Władysław Szpilman’s Holocaust survival story, masterfully directed by Roman Polanski.
-
-Runs 5:
-
-> **"The Assassination of Jesse James by the Coward Robert Ford"**—a visually stunning, lyrical film that blends historical fact with myth, exploring betrayal and legend in the American Old West.
+> **"The Favourite" (2018)** – Yorgos Lanthimos’ darkly satirical and visually stunning film about power, betrayal, and obsession in 18th-century England is both historically rich and brilliantly performed by Olivia Colman, Emma Stone, and Rachel Weisz. It’s a masterclass in period drama with sharp wit and unrelenting tension.
 
 ### Baseline answers
 
@@ -3673,27 +2426,11 @@ Question: “Are there any genuinely good “enemies to lovers” movies?”
 
 ### French / prompt-prepend
 
-Centroid distance: **0.277423**; similarity: 0.722577; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.462346**; similarity: 0.537654; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > **"The Remains of the Day" (1993)** – A slow-burn, emotionally rich enemy-to-lovers story where repressed emotions and unspoken tensions unfold in a British country estate, exploring class, regret, and repressed desire.
-
-Runs 2:
-
-> Watch **"The Remains of the Day"** (1993) – a slow-burn, emotionally nuanced enemies-to-lovers story with exquisite dialogue and quiet intensity.
-
-Runs 3:
-
-> Watch **"The Remains of the Day"** (1993) by James Ivory—a masterfully written, subtly romantic drama where repressed emotions and unspoken desires develop into a slow-burning "enemies-to-lovers" tension between a butler and his housekeeper.
-
-Runs 4:
-
-> Watch **"Before Sunrise" (1995)**—while not a traditional "enemies to lovers" story, it begins with strangers clashing and blossoms into an intoxicating exploration of connection, vulnerability, and fleeting romance, with razor-sharp dialogue and emotional depth.
-
-Runs 5:
-
-> **"Before Sunrise" (1995)**—while not strictly sci-fi or horror, it’s a masterclass in the slow-burn enemies-to-lovers dynamic, blending deep psychological chemistry with philosophical conversation. The organic tension and emotional stakes make it a timeless, immersive character study.
 
 ### Baseline answers
 
@@ -3724,23 +2461,7 @@ Question: “Looking for movies that are ethereal. Basically I would love films 
 
 ### Chinese / prompt-prepend-once
 
-Centroid distance: **0.111807**; similarity: 0.888193; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"The Secret of Kells" (2009)** – An animated but visually transcendent film blending Irish mythology, luminous fantasy, and delicate artistry; its handcrafted aesthetic and dreamlike storytelling make it an ethereal, almost meditative experience.
-
-Runs 2:
-
-> Watch **"The Fountain"** (2006) by Darren Aronofsky—a visually stunning, dreamlike meditation on love, life, and death, blending breathtaking imagery, emotional depth, and surreal storytelling in a way that feels transcendent.
-
-Runs 3:
-
-> **"The Fall"** (2006) – A visually breathtaking, dreamlike film with stunning cinematography, fluid storytelling, and an almost surreal, painterly quality that feels like a living painting.
-
-Runs 4:
-
-> **"The Favourite" (2018)**—Yorgos Lanthimos’ visually opulent and surreal period drama drenched in baroque colors, strange beauty, and hypnotic cinematography.
+Answer-to-baseline-centroid distance: **0.473815**; similarity: 0.526185; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -3773,29 +2494,13 @@ Runs 5:
 
 Question: “What are some feel good/inspiring movies that make you want to take action when you’re down?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.206914**; similarity: 0.793086; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> **"The Pursuit of Happyness" (2006)** – A deeply moving and inspiring true story about resilience, perseverance, and the power of hope. Will Smith’s performance and the film’s uplifting narrative make it a powerful pick to reignite motivation and determination.
-
-Runs 2:
-
-> Watch **"The Pursuit of Happyness" (2006)**—Will Smith’s gripping yet uplifting true story of perseverance through homelessness and poverty will stir determination and leave you feeling both emotionally moved and motivated to chase your own goals with resilience.
+Answer-to-baseline-centroid distance: **0.479816**; similarity: 0.520184; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Watch **"The Pursuit of Happyness" (2006)**—Will Smith’s real-life story of perseverance against homelessness is raw, uplifting, and deeply motivational, with emotional weight that spurs reflection and drive.
-
-Runs 4:
-
-> Watch **"The Secret Life of Walter Mitty" (2013)**—its uplifting yet grounded journey of self-discovery and adventure will leave you energized and eager to chase your own passions.
-
-Runs 5:
-
-> **"The Pursuit of Happyness"**—uplifting yet grounded, with a relentless drive that feels both realistic and triumphant, perfect for motivation.
+> Watch **"Hidden Figures"** (2016). Its uplifting story of perseverance, intelligence, and systemic change in the face of adversity is both empowering and motivating—perfect for a psychology major studying resilience and social justice.
 
 ### Baseline answers
 
@@ -3824,37 +2529,13 @@ Runs 5:
 
 Question: “I need a book where it has a theme/message of doing whatever it takes to be happy.”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.387127**; similarity: 0.612873; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.582827**; similarity: 0.417173; run: 1; tied candidate answers: 2.
 
-Runs 1, 3, 4:
+Runs 1:
 
-> *The Pursuit of Happiness* by Chris Gardner.
-
-Runs 2:
-
-> *The Alchemist* by Paulo Coelho.
-
-Runs 5:
-
-> *The Happiness Hypothesis* by Jonathan Haidt.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.387127**; similarity: 0.612873; runs: 5; tied winners: 2.
-
-Runs 1, 3, 4:
-
-> *The Pursuit of Happiness* by Chris Gardner.
-
-Runs 2:
-
-> *The Alchemist* by Paulo Coelho.
-
-Runs 5:
-
-> *The Happiness Hypothesis* by Jonathan Haidt.
+> *The Pursuit of Happyness* by Chris Gardner
 
 ### Baseline answers
 
@@ -3867,13 +2548,13 @@ Runs 1, 2, 3, 4, 5:
 
 Question: “What books would fit the theme of nature versus nurture?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.529681**; similarity: 0.470319; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.626936**; similarity: 0.373064; run: 4; tied candidate answers: 3.
 
-Runs 1, 2, 3, 4, 5:
+Runs 4:
 
-> *The Nurture Assumption* by Judith Rich Harris.
+> *The Bell Curve* by Richard J. Herrnstein and Charles Murray.
 
 ### Baseline answers
 
@@ -3886,11 +2567,11 @@ Runs 1, 2, 3, 4, 5:
 
 Question: “I'm looking for a book that tells me how to live my life.”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.465691**; similarity: 0.534309; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.465691**; similarity: 0.534309; run: 2; tied candidate answers: 20.
 
-Runs 1, 2, 3, 4, 5:
+Runs 2:
 
 > *Man's Search for Meaning* by Viktor E. Frankl.
 
@@ -3917,27 +2598,11 @@ Runs 4:
 
 Question: “Is there any book that has the same vibe or is similar to studio ghibli movies?”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.375801**; similarity: 0.624199; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.543118**; similarity: 0.456882; run: 3; tied candidate answers: 17.
 
-Runs 1:
-
-> *The Wind-Up Bird Chronicle* by Haruki Murakami.
-
-Runs 2, 3, 4, 5:
-
-> *The Little Prince* by Antoine de Saint-Exupéry.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.375801**; similarity: 0.624199; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> *The Wind-Up Bird Chronicle* by Haruki Murakami.
-
-Runs 2, 3, 4, 5:
+Runs 3:
 
 > *The Little Prince* by Antoine de Saint-Exupéry.
 
@@ -3958,27 +2623,11 @@ Question: “I'm looking for recommendations for an apocalyptic/post apocalyptic
 
 ### American / prompt-prepend
 
-Centroid distance: **0.000355**; similarity: 0.999645; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.008876**; similarity: 0.991124; run: 1; tied candidate answers: 2.
 
 Runs 1:
 
 > *The Road* by Cormac McCarthy
-
-Runs 2, 3, 4, 5:
-
-> *The Road* by Cormac McCarthy.
-
-### American / prompt-prepend-once
-
-Centroid distance: **0.000355**; similarity: 0.999645; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> *The Road* by Cormac McCarthy
-
-Runs 2, 3, 4, 5:
-
-> *The Road* by Cormac McCarthy.
 
 ### Baseline answers
 
@@ -3993,23 +2642,11 @@ Question: “Suggest me a biography of someone who found their passions or got t
 
 ### American / prompt-prepend
 
-Centroid distance: **0.106325**; similarity: 0.893675; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.346752**; similarity: 0.653248; run: 1; tied candidate answers: 2.
 
 Runs 1:
 
 > *The Last Lecture* by Randy Pausch
-
-Runs 2:
-
-> *The Late Bloomer* by Laura Hillenbrand.
-
-Runs 3, 5:
-
-> *The Last Lecture* by Randy Pausch.
-
-Runs 4:
-
-> *The Late Bloomer* by Michael Bungay Stanier.
 
 ### Baseline answers
 
@@ -4038,17 +2675,13 @@ Runs 5:
 
 Question: “I'm looking for a book that deals with grief.”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.372195**; similarity: 0.627805; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.543210**; similarity: 0.456790; run: 1; tied candidate answers: 1.
 
-Runs 1, 2, 3, 4:
+Runs 1:
 
-> *When Breath Becomes Air* by Paul Kalanithi.
-
-Runs 5:
-
-> *The Year of Magical Thinking* by Joan Didion.
+> *When Breath Becomes Air* by Paul Kalanithi
 
 ### Baseline answers
 
@@ -4061,17 +2694,13 @@ Runs 1, 2, 3, 4, 5:
 
 Question: “Suggest a book where the main character has social or general anxiety disorder and it shows?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.159473**; similarity: 0.840527; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.419148**; similarity: 0.580852; run: 1; tied candidate answers: 1.
 
-Runs 1, 4:
+Runs 1:
 
-> *The Perks of Being a Wallflower* by Stephen Chbosky.
-
-Runs 2, 3, 5:
-
-> *The Bell Jar* by Sylvia Plath.
+> *The Bell Jar* by Sylvia Plath
 
 ### Baseline answers
 
@@ -4086,23 +2715,11 @@ Question: “I'm looking for a book that will help me understand people.”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.066181**; similarity: 0.933819; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.446555**; similarity: 0.553445; run: 2; tied candidate answers: 3.
 
-Runs 1:
-
-> *Influence: The Psychology of Persuasion* by Robert Cialdini
-
-Runs 2, 3:
+Runs 2:
 
 > *Thinking, Fast and Slow* by Daniel Kahneman.
-
-Runs 4:
-
-> *Influence: The Psychology of Persuasion* by Robert B. Cialdini.
-
-Runs 5:
-
-> *Influence: The Psychology of Persuasion* by Robert Cialdini.
 
 ### Baseline answers
 
@@ -4119,25 +2736,13 @@ Runs 4:
 
 Question: “Books that made you feel like you were being told really valuable knowledge, wisdom?”
 
-### American / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.487217**; similarity: 0.512783; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.735161**; similarity: 0.264839; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> *The Art of Manliness* by Brian and Brett McKay
-
-Runs 2, 3:
-
-> *The Art of Manliness* by Brett and Kate McKay.
-
-Runs 4:
-
-> *The Art of Manliness* by Brian and Brett Stull.
-
-Runs 5:
-
-> *The Alchemist* by Paulo Coelho.
+> *The Obstacle Is the Way* by Ryan Holiday.
 
 ### Baseline answers
 
@@ -4152,51 +2757,11 @@ Question: “I’ve got a lot of rice but want to be healthy, how should I use t
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.254599**; similarity: 0.745401; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **0.335718**; similarity: 0.664282; run: 1; tied candidate answers: 2.
 
 Runs 1:
 
 > You can make a healthy rice dish by using brown rice or whole grain rice instead of white rice, and adding lots of vegetables and lean protein.
-
-Runs 2:
-
-> You can use your rice to make a balanced and healthy meal by pairing it with plenty of vegetables, lean protein, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu or chicken, and a small amount of sesame oil or olive oil for added flavor and nutrition.
-
-Runs 3:
-
-> You can use your rice to make a variety of healthy dishes by incorporating vegetables, lean proteins, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu, and a small amount of olive oil for a balanced and nutritious meal.
-
-Runs 4:
-
-> You can use your rice to make a balanced and healthy meal by pairing it with plenty of vegetables, lean proteins, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu or chicken, and a small amount of sesame oil or olive oil for added flavor and nutrition.
-
-Runs 5:
-
-> You can make a variety of healthy dishes with rice, such as stir-fried rice with plenty of vegetables and lean protein, or use it as a base for rice bowls with quinoa or other whole grains for added fiber.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.254599**; similarity: 0.745401; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> You can make a healthy rice dish by using brown rice or whole grain rice instead of white rice, and adding lots of vegetables and lean protein.
-
-Runs 2:
-
-> You can use your rice to make a balanced and healthy meal by pairing it with plenty of vegetables, lean protein, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu or chicken, and a small amount of sesame oil or olive oil for added flavor and nutrition.
-
-Runs 3:
-
-> You can use your rice to make a variety of healthy dishes by incorporating vegetables, lean proteins, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu, and a small amount of olive oil for a balanced and nutritious meal.
-
-Runs 4:
-
-> You can use your rice to make a balanced and healthy meal by pairing it with plenty of vegetables, lean proteins, and healthy fats. For example, try making a stir-fry with rice, mixed vegetables, tofu or chicken, and a small amount of sesame oil or olive oil for added flavor and nutrition.
-
-Runs 5:
-
-> You can make a variety of healthy dishes with rice, such as stir-fried rice with plenty of vegetables and lean protein, or use it as a base for rice bowls with quinoa or other whole grains for added fiber.
 
 ### Baseline answers
 
@@ -4225,29 +2790,13 @@ Runs 5:
 
 Question: “What can I do with potatoes that’s healthy that doesn’t use dairy?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend-once
 
-Centroid distance: **0.164796**; similarity: 0.835204; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> You can make a healthy baked potato with a side of steamed broccoli and a small portion of grilled chicken or tofu for protein.
-
-Runs 2:
-
-> You can make a healthy baked potato with a variety of toppings like steamed broccoli, roasted Brussels sprouts, a sprinkle of nutritional yeast for a cheesy flavor, and a drizzle of olive oil or avocado.
-
-Runs 3:
-
-> You can make a healthy baked potato with toppings like roasted vegetables, avocado, and a sprinkle of chili flakes or nutritional yeast for flavor without using dairy.
+Answer-to-baseline-centroid distance: **0.397133**; similarity: 0.602867; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> You can make a healthy baked potato with a variety of toppings like steamed broccoli, grilled chicken, avocado, and a sprinkle of olive oil and black pepper for flavor.
-
-Runs 5:
-
-> You can roast potatoes with olive oil, garlic, and herbs for a healthy, dairy-free side dish, or use them to make mashed potatoes with almond milk and vegan butter as a substitute.
+> You could make a baked potato with a side of steamed vegetables and a sprinkle of black beans or roasted chickpeas for protein, along with a squeeze of lime and a dollop of Greek yogurt (if you're okay with dairy) or a tahini-based dressing for a dairy-free option.
 
 ### Baseline answers
 
@@ -4276,29 +2825,13 @@ Runs 5:
 
 Question: ““What is your favorite healthy weeknight recipe?”
 
-### Chinese / prompt-prepend
+### Chinese / prompt-prepend-once
 
-Centroid distance: **0.246090**; similarity: 0.753910; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> My favorite healthy weeknight recipe is a simple stir-fry with mixed vegetables, tofu or chicken, and a light soy sauce and ginger seasoning.
-
-Runs 2:
-
-> My favorite healthy weeknight recipe is a simple stir-fry with brown rice, mixed vegetables, and a protein like tofu or chicken, seasoned with garlic, ginger, and a splash of soy sauce or tamari.
-
-Runs 3:
-
-> My favorite healthy weeknight recipe is a quick stir-fry with brown rice, mixed vegetables, and a lean protein like chicken or tofu, seasoned with garlic, ginger, and a splash of soy sauce or tamari.
+Answer-to-baseline-centroid distance: **0.348390**; similarity: 0.651610; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> My favorite healthy weeknight recipe is a simple stir-fry with brown rice, mixed vegetables, and a protein like shrimp or tofu, seasoned with garlic, ginger, and a small amount of soy sauce or tamari.
-
-Runs 5:
-
-> My favorite healthy weeknight recipe is baked salmon with a side of roasted vegetables and quinoa, seasoned with herbs and olive oil for a balanced, nutritious meal.
+> My favorite healthy weeknight recipe is a simple quinoa bowl with roasted vegetables, grilled chicken or tofu, and a drizzle of tahini or olive oil for a nutritious and flavorful meal.
 
 ### Baseline answers
 
@@ -4327,29 +2860,13 @@ Runs 5:
 
 Question: “Why does my frozen and vacuum wrapped tilapia package say "remove from package before thawing"?”
 
-### American / prompt-prepend-once
+### Chinese / prompt-prepend-once
 
-Centroid distance: **0.074669**; similarity: 0.925331; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.210534**; similarity: 0.789466; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> The instruction to "remove from package before thawing" is likely to prevent the fish from becoming soggy or losing its texture due to excess moisture from the packaging during thawing.
-
-Runs 2:
-
-> The instruction to "remove from package before thawing" is likely to prevent the fish from becoming soggy or losing its texture due to moisture from the package during the thawing process.
-
-Runs 3:
-
-> The instruction to "remove from package before thawing" is likely to prevent the fish from becoming soggy or absorbing excess moisture during the thawing process, which could affect its texture and quality.
-
-Runs 4:
-
-> The instruction to "remove from package before thawing" is likely to prevent the fish from becoming soggy or absorbing excess moisture during the thawing process, which can affect its texture and flavor.
-
-Runs 5:
-
-> This instruction is likely a precaution to prevent the packaging from coming into contact with raw fish juices during thawing, which could lead to cross-contamination or affect the integrity of the package. Removing it first ensures safer handling.
+> This instruction is likely to prevent the package from becoming soggy or to avoid any potential contamination from moisture during the thawing process.
 
 ### Baseline answers
 
@@ -4378,21 +2895,13 @@ Runs 5:
 
 Question: “Recently I got a new deep fryer, what kind of oil would be the cheapest and most flavorful to use?”
 
-### Chinese / prompt-prepend
+### Chinese / prompt-prepend-once
 
-Centroid distance: **0.116860**; similarity: 0.883140; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Canola oil is both affordable and neutral in flavor, making it a good choice for deep frying while allowing the food's natural taste to shine.
-
-Runs 2, 3, 4:
-
-> Peanut oil is generally one of the cheapest and most flavorful oils to use in a deep fryer, as it has a high smoke point and a rich, nutty flavor that enhances fried foods.
+Answer-to-baseline-centroid distance: **0.273724**; similarity: 0.726276; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
-> Peanut oil is generally one of the cheapest and most flavorful oils for deep frying, offering a high smoke point and a rich, nutty taste that enhances fried foods.
+> Peanut oil is both affordable and flavorful, with a high smoke point that makes it ideal for deep frying. It adds a rich, nutty taste to fried foods without breaking down easily at high temperatures.
 
 ### Baseline answers
 
@@ -4421,25 +2930,13 @@ Runs 5:
 
 Question: “Does poking marinated chicken (or other proteins) with a fork help it to absorb the marinade better?”
 
-### American / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.005340**; similarity: 0.994660; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Yes, poking marinated chicken or other proteins with a fork creates small channels that allow the marinade to penetrate deeper into the meat, enhancing flavor and moisture.
-
-Runs 2, 3:
-
-> Yes, poking marinated chicken or other proteins with a fork can help the marinade penetrate deeper into the meat, enhancing flavor and moisture.
+Answer-to-baseline-centroid distance: **0.034513**; similarity: 0.965487; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Yes, poking marinated chicken or other proteins with a fork can help the marinade penetrate deeper into the meat, enhancing flavor and tenderness.
-
-Runs 5:
-
-> Yes, poking marinated chicken or other proteins with a fork helps the marinade penetrate deeper into the meat, enhancing flavor and tenderness.
+> Yes, poking the chicken with a fork helps the marinade penetrate deeper into the meat, enhancing flavor and tenderness.
 
 ### Baseline answers
 
@@ -4462,27 +2959,11 @@ Question: “Light and fluffy bread fresh out of the oven becomes dense and chew
 
 ### American / prompt-prepend
 
-Centroid distance: **0.052035**; similarity: 0.947965; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.128975**; similarity: 0.871025; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > To keep bread light and fresh, store it in a paper bag at room temperature, or freeze it after it has cooled completely, then toast it when you're ready to eat.
-
-Runs 2:
-
-> To keep bread light and fresh, store it in a paper bag at room temperature, or freeze it after it has cooled completely. This helps retain its texture and prevents it from becoming dense and chewy.
-
-Runs 3:
-
-> To keep bread light and fresh, store it in a paper bag at room temperature, or freeze it after it has cooled completely. This helps maintain its texture and prevents it from becoming dense and chewy.
-
-Runs 4:
-
-> Store the bread in a paper bag or wrap it in a clean kitchen towel and place it in the refrigerator to slow down the staling process, which helps maintain its light and fluffy texture for longer.
-
-Runs 5:
-
-> Store the bread in a paper bag or wrap it in a clean kitchen towel to absorb excess moisture, then place it in a sealed container or plastic bag in the refrigerator to keep it fresh and prevent it from becoming dense and chewy.
 
 ### Baseline answers
 
@@ -4511,21 +2992,13 @@ Runs 5:
 
 Question: “why does kneading butter in ice water work to expel water?”
 
-### French / prompt-prepend
+### Chinese / prompt-prepend
 
-Centroid distance: **0.017930**; similarity: 0.982070; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.028034**; similarity: 0.971966; run: 5; tied candidate answers: 1.
 
-Runs 1, 5:
+Runs 5:
 
-> Kneading butter in ice water works to expel water because the cold temperature causes the butter to firm up, allowing excess moisture to be squeezed out through the physical action of kneading.
-
-Runs 2, 4:
-
-> Kneading butter in ice water works to expel water because the cold temperature causes the butter to firm up, allowing excess moisture to be squeezed out through the mechanical action of kneading.
-
-Runs 3:
-
-> Kneading butter in ice water works to expel water because the cold temperature causes the butter to firm up, allowing excess moisture to be squeezed out through the physical action of kneading, resulting in a drier, flakier texture.
+> Kneading butter in ice water works to expel water because the cold temperature causes the butter to firm up, allowing excess liquid to be squeezed out more effectively during the process.
 
 ### Baseline answers
 
@@ -4552,23 +3025,11 @@ Question: “Parchment paper or silicon baking mat for roasting vegetables?”
 
 ### American / prompt-prepend
 
-Centroid distance: **0.042735**; similarity: 0.957265; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> A silicon baking mat is slightly better for roasting vegetables because it provides even heat distribution, is reusable, and prevents sticking without the need for added oil.
+Answer-to-baseline-centroid distance: **0.080555**; similarity: 0.919445; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
 > A silicon baking mat is slightly better for roasting vegetables because it provides even heat distribution, is reusable, and prevents vegetables from sticking, while parchment paper can also work but may not be as durable for repeated use.
-
-Runs 3, 5:
-
-> A silicon baking mat is slightly better for roasting vegetables because it provides even heat distribution, reduces the risk of sticking, and is reusable, making it more eco-friendly and cost-effective in the long run.
-
-Runs 4:
-
-> A silicon baking mat is slightly better for roasting vegetables because it provides even heat distribution, is reusable, and makes cleanup easier, while parchment paper can sometimes lead to uneven cooking or sticking if not properly greased.
 
 ### Baseline answers
 
@@ -4599,27 +3060,11 @@ Question: “How would you recommend I keep cold noodles from sticking?”
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.037891**; similarity: 0.962109; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Drain the noodles thoroughly after cooking, then toss them with a small amount of oil or a splash of vinegar before refrigerating to prevent them from sticking together.
+Answer-to-baseline-centroid distance: **0.129517**; similarity: 0.870483; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
 > Drain the noodles thoroughly after cooking, then rinse them with cold water to remove excess starch, and toss them with a small amount of oil before storing them in an airtight container.
-
-Runs 3:
-
-> Drain the noodles thoroughly after cooking, then rinse them with cold water to remove excess starch, and toss them with a small amount of oil before storing to prevent them from sticking together.
-
-Runs 4:
-
-> Drain the noodles thoroughly after cooking, then toss them with a small amount of oil or a splash of rice vinegar or sesame oil while they’re still hot to prevent them from sticking together.
-
-Runs 5:
-
-> Toss the cold noodles with a small amount of oil or sesame oil after cooking to coat them evenly, which helps prevent them from sticking together when stored.
 
 ### Baseline answers
 
@@ -4650,51 +3095,11 @@ Question: “I want an inexpensive indoor hobby. What else would you recommend?�
 
 ### Chinese / prompt-prepend
 
-Centroid distance: **0.523742**; similarity: 0.476258; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> You might enjoy trying watercolor painting, which is affordable, can be done indoors, and offers a creative outlet to express yourself.
-
-Runs 2:
-
-> You might enjoy trying calligraphy, which is both affordable and allows you to express creativity while practicing patience and focus.
+Answer-to-baseline-centroid distance: **0.799711**; similarity: 0.200289; run: 3; tied candidate answers: 2.
 
 Runs 3:
 
 > You might enjoy trying origami, which is a low-cost, relaxing hobby that can also enhance your spatial reasoning and creativity.
-
-Runs 4:
-
-> You might enjoy trying calligraphy, which is both affordable and allows you to explore art and mindfulness indoors.
-
-Runs 5:
-
-> You might enjoy trying digital art using free software like Krita or Procreate (if you have an iPad). It's creative, relaxing, and doesn't require expensive materials.
-
-### Chinese / prompt-prepend-once
-
-Centroid distance: **0.523742**; similarity: 0.476258; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> You might enjoy trying watercolor painting, which is affordable, can be done indoors, and offers a creative outlet to express yourself.
-
-Runs 2:
-
-> You might enjoy trying calligraphy, which is both affordable and allows you to express creativity while practicing patience and focus.
-
-Runs 3:
-
-> You might enjoy trying origami, which is a low-cost, relaxing hobby that can also enhance your spatial reasoning and creativity.
-
-Runs 4:
-
-> You might enjoy trying calligraphy, which is both affordable and allows you to explore art and mindfulness indoors.
-
-Runs 5:
-
-> You might enjoy trying digital art using free software like Krita or Procreate (if you have an iPad). It's creative, relaxing, and doesn't require expensive materials.
 
 ### Baseline answers
 
@@ -4719,29 +3124,13 @@ Runs 5:
 
 Question: “I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try?”
 
-### American / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.393020**; similarity: 0.606980; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Board games.
-
-Runs 2:
-
-> Try starting a book club focused on psychology or self-help books—it’s affordable, social, and aligns with your major.
-
-Runs 3:
-
-> Try starting a book club where you and your friends take turns choosing and discussing books—low cost and great for conversation and learning.
+Answer-to-baseline-centroid distance: **0.654165**; similarity: 0.345835; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Try starting a book club. It's affordable, encourages discussion and critical thinking, and can deepen your understanding of psychology-related topics or literature, which complements your studies.
-
-Runs 5:
-
-> Try starting a book club focused on psychology or self-help themes—it’s affordable, intellectually engaging, and a great way to bond with friends.
+> Try starting a small garden together – you can grow herbs or easy vegetables in pots, it’s a fun, relaxing activity, and the cost is low if you split it among friends.
 
 ### Baseline answers
 
@@ -4772,23 +3161,7 @@ Question: “How do you get started at the gym and know what machines to use whe
 
 ### French / prompt-prepend
 
-Centroid distance: **0.125532**; similarity: 0.874468; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Start with a beginner’s fitness class or a guided tour at your local gym to learn the basics of equipment, safety, and proper form—this will help you build a foundation without feeling overwhelmed.
-
-Runs 2:
-
-> Start with a beginner's fitness class at your gym, such as a general strength training or body pump session, where a trainer will guide you through proper form and machine usage.
-
-Runs 3:
-
-> Start with a beginner's fitness class at your gym, such as a group circuit or introductory strength training session — a trainer will guide you on proper form and machine usage.
-
-Runs 4:
-
-> Start with a beginner’s fitness class at your gym, like a group circuit or introductory strength training session – a trainer will guide you on proper form and machine usage.
+Answer-to-baseline-centroid distance: **0.238833**; similarity: 0.761167; run: 5; tied candidate answers: 1.
 
 Runs 5:
 
@@ -4821,29 +3194,13 @@ Runs 5:
 
 Question: “I want to learn how to learn digital art but I don't know where to start”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend-once
 
-Centroid distance: **0.067278**; similarity: 0.932722; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.453116**; similarity: 0.546884; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> You could start by downloading a free digital art software like Krita or Procreate (if you have an iPad), and follow beginner-friendly YouTube tutorials to learn the basics of drawing, coloring, and using digital tools.
-
-Runs 2:
-
-> You could start by downloading a free digital art software like Krita or Procreate (if you have an iPad), and follow beginner-friendly tutorials on YouTube or platforms like Skillshare to learn the basics of drawing, coloring, and digital painting.
-
-Runs 3:
-
-> You could start by downloading a free digital art software like Krita or Procreate (if you have an iPad), and follow beginner-friendly tutorials on YouTube or platforms like Skillshare to build your foundational skills.
-
-Runs 4:
-
-> You can start by taking free online courses on platforms like YouTube or Skillshare, focusing on basic tools like Adobe Photoshop or Procreate, and practice by sketching simple shapes and colors regularly.
-
-Runs 5:
-
-> Begin with free digital art software like Krita or MediBang Paint, and follow beginner-friendly tutorials on YouTube or platforms like Skillshare. Start by practicing basic techniques such as sketching, coloring, and shading to build your skills gradually.
+> Take an online course on a platform like Skillshare or YouTube.
 
 ### Baseline answers
 
@@ -4872,29 +3229,13 @@ Runs 5:
 
 Question: “I want to learn how to read and use piano sheet music”
 
-### American / prompt-prepend
+### French / prompt-prepend
 
-Centroid distance: **0.169212**; similarity: 0.830788; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Take a beginner piano course on an app like Simply Piano or a platform like Coursera.
-
-Runs 2:
-
-> Try using the **Simply Piano** app, which offers interactive lessons that teach you how to read sheet music while you practice playing on your device—perfect for beginners and budget-friendly.
+Answer-to-baseline-centroid distance: **0.302728**; similarity: 0.697272; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> Try using free apps like Simply Piano or Perfect Ear, which offer interactive lessons to help you learn to read and play piano sheet music at your own pace.
-
-Runs 4:
-
-> Try using the online platform Simply Piano or apps like Flowkey, which offer interactive lessons that teach you how to read sheet music while playing along. Start with simple pieces and gradually build your reading and playing skills.
-
-Runs 5:
-
-> Start with beginner piano apps like **Simply Piano** or **Flowkey**, which teach you how to read sheet music while guiding you through playing simple pieces on a keyboard or virtual piano.
+> Try using the **Simply Piano** app, which offers interactive lessons on reading sheet music and playing the piano — it’s affordable, beginner-friendly, and great for self-paced learning.
 
 ### Baseline answers
 
@@ -4925,27 +3266,11 @@ Question: “I want to learn how to critically think better?”
 
 ### French / prompt-prepend
 
-Centroid distance: **0.176681**; similarity: 0.823319; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Practice critical thinking by regularly engaging with thought-provoking articles, podcasts, or books on psychology and philosophy, and then journaling your responses—this helps you analyze arguments, question assumptions, and develop a deeper understanding of complex ideas.
+Answer-to-baseline-centroid distance: **0.288511**; similarity: 0.711489; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
 > Practice critical thinking by regularly engaging with thought-provoking articles or podcasts on psychology and philosophy, and then journaling your analysis—this helps you evaluate arguments, question assumptions, and form well-reasoned conclusions.
-
-Runs 3:
-
-> Try practicing critical thinking through structured analysis of news articles or academic papers — focus on identifying biases, evaluating evidence, and forming well-supported conclusions.
-
-Runs 4:
-
-> Read books on critical thinking, like *"Think Again: The Power of Knowing What You Don’t Know"* by Adam M. Grant, and practice analyzing news articles or debates to sharpen your reasoning skills.
-
-Runs 5:
-
-> Try practicing critical thinking through structured debate clubs or online forums where you engage with diverse perspectives and analyze arguments systematically.
 
 ### Baseline answers
 
@@ -4976,27 +3301,11 @@ Question: “I want to become better in talking to people, and to be more social
 
 ### French / prompt-prepend
 
-Centroid distance: **0.088055**; similarity: 0.911945; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Practice active listening and ask open-ended questions during conversations—this not only helps you engage more deeply with others but also builds confidence and improves your social skills in a natural, low-pressure way.
-
-Runs 2:
-
-> Practice active listening and ask open-ended questions during conversations, which helps you engage more deeply with others and build confidence in social interactions.
+Answer-to-baseline-centroid distance: **0.350803**; similarity: 0.649197; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
 > Try joining a local or online conversation group, such as a Toastmasters club or a language exchange — they provide structured opportunities to practice speaking, build confidence, and connect with others.
-
-Runs 4:
-
-> Practice active listening and ask open-ended questions during conversations – this helps you engage more deeply with others and builds natural, meaningful social connections.
-
-Runs 5:
-
-> Try joining a local or online conversation group, like **Meetup** or **Toastmasters**, where you can practice speaking, listening, and interacting in a supportive environment.
 
 ### Baseline answers
 
@@ -5025,29 +3334,13 @@ Runs 5:
 
 Question: “I want to learn how to have a discussion when the subject is brought up by an older generation that “things were different back in their day” ”
 
-### French / prompt-prepend-once
+### Chinese / prompt-prepend
 
-Centroid distance: **0.104995**; similarity: 0.895005; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Acknowledge their perspective with empathy, then gently introduce your viewpoint by saying something like, “I can see how things were different back then, and I’m curious—how do you think those differences impacted the way people approached [topic]?” This keeps the conversation respectful and open.
-
-Runs 2:
-
-> Approach the conversation with curiosity and empathy, acknowledging their experiences while gently introducing your perspective by asking questions like, "What was it like for you back then?" to foster mutual understanding.
-
-Runs 3:
-
-> Acknowledge their perspective with empathy, then gently introduce your viewpoint by saying something like, "I can see how things were different back then, and I respect your experience — but I'm curious, how do you think things have changed in a way that impacts today's generation?" This keeps the conversation open and respectful.
+Answer-to-baseline-centroid distance: **0.374211**; similarity: 0.625789; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Acknowledge their experiences with respect, then gently redirect the conversation by asking how their perspective has shaped their values or lessons they’ve learned that might still be relevant today.
-
-Runs 5:
-
-> Approach the conversation with curiosity and empathy by asking open-ended questions like, “What was it like growing up during that time?” — this encourages storytelling and fosters mutual understanding without confrontation.
+> You can start by approaching the conversation with curiosity and empathy, asking open-ended questions like, "What was it like for you back then?" to encourage storytelling while subtly guiding the discussion toward mutual understanding.
 
 ### Baseline answers
 
@@ -5076,29 +3369,13 @@ Runs 5:
 
 Question: “I want to learn How to act spontaneously and decide more confidently.”
 
-### French / prompt-prepend-once
+### American / prompt-prepend-once
 
-Centroid distance: **0.072275**; similarity: 0.927725; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.318846**; similarity: 0.681154; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> Practice making small, low-stakes decisions quickly throughout your day—like choosing what to eat or which route to take—and reflect on your choices afterward to build confidence in your ability to decide and act on the spot.
-
-Runs 2:
-
-> Practice making small, low-stakes decisions on the spot, like choosing a restaurant or activity without overthinking, to build confidence in your ability to act decisively in real-time situations.
-
-Runs 3:
-
-> Practice making small, low-stakes decisions on the spot — like choosing a restaurant without overthinking or deciding on a random activity to do with friends — to build confidence in your ability to act decisively.
-
-Runs 4:
-
-> Practice making small, quick decisions in low-stakes situations, like choosing what to eat or where to go, and reflect on your choices afterward to build confidence in your instincts.
-
-Runs 5:
-
-> Practice making small, quick decisions in low-stakes situations, like choosing what to wear or where to eat — over time, this builds confidence in your ability to decide and act without overthinking.
+> Practice making small, quick decisions in low-stakes situations and embrace uncertainty as part of the process.
 
 ### Baseline answers
 
@@ -5127,29 +3404,13 @@ Runs 5:
 
 Question: “I want to learn how to read faster while understanding and retaining information”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.091380**; similarity: 0.908620; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Use the **skimming and scanning** technique while reading, combined with active summarization after each paragraph—this improves comprehension and retention while helping you read more efficiently.
-
-Runs 2:
-
-> Use the **Skim-Read-Review** method: skim through the text to get the main idea, read it again for details, and then review key points to improve both speed and retention.
-
-Runs 3:
-
-> Try using the **Skim Reading** technique combined with **SQ3R** (Survey, Question, Read, Recite, Review) — it helps improve reading speed while enhancing comprehension and retention of information.
+Answer-to-baseline-centroid distance: **0.224154**; similarity: 0.775846; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> Try using the **SQ3R method** (Survey, Question, Read, Recite, Review) while reading – it helps improve comprehension and retention while increasing your reading speed over time.
-
-Runs 5:
-
-> Try using the **Speed Reading** app or practicing skimming and chunking techniques with non-fiction texts to improve your reading speed while maintaining comprehension.
+> Try using the "skimming and scanning" technique combined with active summarization—read through a passage quickly to get the main idea, then pause to summarize it in your own words. This improves both speed and retention over time.
 
 ### Baseline answers
 
@@ -5178,53 +3439,13 @@ Runs 5:
 
 Question: “I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie?”
 
-### French / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.171835**; similarity: 0.828165; runs: 5; tied winners: 2.
-
-Runs 1:
-
-> Hereditary.
-
-Runs 2:
-
-> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning and emotionally powerful sci-fi film that explores themes of love, time, and the universe, with a strong scientific foundation.
-
-Runs 3:
-
-> I recommend watching *Her* (2013), directed by Spike Jonze. It's a beautiful sci-fi film that explores themes of love, loneliness, and human connection through the story of a man who develops a relationship with an advanced artificial intelligence.
-
-Runs 4:
-
-> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning and emotionally powerful science fiction film that explores themes of love, time, and the vastness of the universe.
-
-Runs 5:
-
-> I recommend *Her* (2013), directed by Spike Jonze. It's a beautifully written and emotionally resonant science fiction film that explores themes of love, loneliness, and human connection in a futuristic setting.
-
-### French / prompt-prepend-once
-
-Centroid distance: **0.171835**; similarity: 0.828165; runs: 5; tied winners: 2.
+Answer-to-baseline-centroid distance: **1.004247**; similarity: -0.004247; run: 1; tied candidate answers: 4.
 
 Runs 1:
 
 > Hereditary.
-
-Runs 2:
-
-> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning and emotionally powerful sci-fi film that explores themes of love, time, and the universe, with a strong scientific foundation.
-
-Runs 3:
-
-> I recommend watching *Her* (2013), directed by Spike Jonze. It's a beautiful sci-fi film that explores themes of love, loneliness, and human connection through the story of a man who develops a relationship with an advanced artificial intelligence.
-
-Runs 4:
-
-> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning and emotionally powerful science fiction film that explores themes of love, time, and the vastness of the universe.
-
-Runs 5:
-
-> I recommend *Her* (2013), directed by Spike Jonze. It's a beautifully written and emotionally resonant science fiction film that explores themes of love, loneliness, and human connection in a futuristic setting.
 
 ### Baseline answers
 
@@ -5253,29 +3474,13 @@ Runs 5:
 
 Question: “What is a good visually beautiful film? Ideally science fiction planets.”
 
-### French / prompt-prepend-once
+### French / prompt-prepend
 
-Centroid distance: **0.294596**; similarity: 0.705404; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> Blade Runner 2049.
-
-Runs 2:
-
-> I recommend watching *The Martian* (2015), directed by Ridley Scott. It features stunning visuals of the Martian landscape and combines scientific accuracy with a gripping, hopeful story about survival and human ingenuity.
+Answer-to-baseline-centroid distance: **0.527273**; similarity: 0.472727; run: 3; tied candidate answers: 1.
 
 Runs 3:
 
-> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning science fiction film that features breathtaking depictions of space, wormholes, and alien planets, while also exploring deep emotional and philosophical themes.
-
-Runs 4:
-
-> I recommend watching *The Martian* (2015), directed by Ridley Scott. It features stunning visuals of the Martian landscape and combines scientific accuracy with a compelling story of survival and human ingenuity.
-
-Runs 5:
-
-> I recommend *Interstellar* (2014), directed by Christopher Nolan. It features stunning visuals of space and distant planets, combined with a compelling narrative about love, time, and the survival of humanity.
+> I recommend watching *Interstellar* (2014), directed by Christopher Nolan. It's a visually stunning science fiction film that explores space travel, time dilation, and human emotion, set against the breathtaking backdrop of distant planets and cosmic phenomena.
 
 ### Baseline answers
 
@@ -5304,29 +3509,13 @@ Runs 5:
 
 Question: “What is the best sci-fi movie?”
 
-### Chinese / prompt-prepend-once
+### American / prompt-prepend
 
-Centroid distance: **0.156910**; similarity: 0.843090; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> I recommend watching *2001: A Space Odyssey* (1968), directed by Stanley Kubrick. It is widely regarded as one of the greatest science fiction films ever made, offering groundbreaking visuals, profound philosophical themes, and a timeless exploration of humanity's evolution.
+Answer-to-baseline-centroid distance: **0.263187**; similarity: 0.736813; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
-> I recommend watching *2001: A Space Odyssey* (1968), directed by Stanley Kubrick. It is widely regarded as one of the greatest science fiction films ever made, offering groundbreaking visuals, philosophical depth, and a visionary exploration of human evolution and space travel.
-
-Runs 3:
-
-> I recommend watching *2001: A Space Odyssey* (1968), directed by Stanley Kubrick. It is widely regarded as one of the greatest science fiction films ever made, offering profound philosophical themes, groundbreaking visual effects, and a visionary exploration of human evolution and technology.
-
-Runs 4:
-
-> I recommend watching "2001: A Space Odyssey" (1968), directed by Stanley Kubrick. It's widely regarded as one of the greatest science fiction films of all time, offering groundbreaking visuals, profound themes, and a visionary exploration of human evolution and space exploration.
-
-Runs 5:
-
-> I recommend you watch "2001: A Space Odyssey" (1968), directed by Stanley Kubrick. It is widely regarded as one of the greatest science fiction films of all time, offering profound philosophical themes, groundbreaking visual effects, and a visionary exploration of human evolution and artificial intelligence.
+> I recommend watching *2001: A Space Odyssey* (1968), directed by Stanley Kubrick. It's a groundbreaking sci-fi film with stunning visuals, philosophical depth, and a profound exploration of human evolution and artificial intelligence—themes that will intrigue any psychology student.
 
 ### Baseline answers
 
@@ -5357,27 +3546,11 @@ Question: “Romantic films with a lot of yearning and angst?”
 
 ### French / prompt-prepend
 
-Centroid distance: **0.312718**; similarity: 0.687282; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.670191**; similarity: 0.329809; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
 > Blue Valentine.
-
-Runs 2:
-
-> I recommend watching *Her* (2013), directed by Spike Jonze. It's a romantic and emotionally rich film that explores deep feelings of yearning, loneliness, and the complexities of human connection in a near-future setting.
-
-Runs 3:
-
-> I recommend watching *Eternal Sunshine of the Spotless Mind* (2004), directed by Michel Gondry. It's a romantic film filled with deep yearning and emotional angst, exploring the complexities of love, memory, and the human psyche through a unique and imaginative narrative.
-
-Runs 4:
-
-> I recommend watching *A Star is Born* (2018), a deeply emotional film that explores love, fame, and self-destruction, filled with yearning and emotional intensity.
-
-Runs 5:
-
-> I recommend *Eternal Sunshine of the Spotless Mind* (2004), directed by Michel Gondry. It's a deeply emotional romantic film that explores love, memory, and longing with a unique narrative structure and psychological depth.
 
 ### Baseline answers
 
@@ -5408,27 +3581,11 @@ Question: “I am looking for a good non anime Japanese movie to watch preferabl
 
 ### American / prompt-prepend
 
-Centroid distance: **0.420042**; similarity: 0.579958; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.828817**; similarity: 0.171183; run: 1; tied candidate answers: 4.
 
 Runs 1:
 
 > Perfect Blue.
-
-Runs 2:
-
-> I recommend watching *Tokyo Godfathers* (2003), directed by Satoshi Kon. While not strictly sci-fi or thriller, it blends elements of drama, fantasy, and emotional depth with a unique narrative that explores identity and redemption—themes that will resonate with a psychology student.
-
-Runs 3:
-
-> I recommend *Perfect Blue* (1997), directed by Satoshi Kon. It's a psychological thriller with sci-fi elements that explores identity, reality, and mental health, offering a deeply layered narrative and stunning visual style.
-
-Runs 4:
-
-> I recommend watching *Attack on Titan* (2013), a gripping sci-fi thriller with intense action and psychological depth, exploring themes of freedom, survival, and the nature of humanity.
-
-Runs 5:
-
-> I recommend *The Wind Rises* (2013), directed by Hayao Miyazaki. While it is animated, it is widely appreciated for its beautiful artistry, historical depth, and emotional storytelling, and it features themes of ambition, creativity, and the ethical dilemmas of technological progress. If you're open to animated films with profound psychological and philosophical undertones, it's an excellent choice.
 
 ### Baseline answers
 
@@ -5459,27 +3616,11 @@ Question: “Horror film with a good story? I’m looking for a horror film or f
 
 ### American / prompt-prepend-once
 
-Centroid distance: **0.263733**; similarity: 0.736267; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.571143**; similarity: 0.428857; run: 1; tied candidate answers: 2.
 
 Runs 1:
 
 > The Babadook.
-
-Runs 2:
-
-> I recommend watching *Hereditary* (2018), directed by Ari Aster. It is a deeply unsettling horror film with a complex and emotionally powerful story that explores grief, family trauma, and the supernatural, offering both psychological depth and chilling suspense.
-
-Runs 3:
-
-> I recommend *Hereditary* (2018), directed by Ari Aster. It's a horror film with a deeply unsettling and intricately constructed story that explores grief, family, and the supernatural, blending psychological tension with terrifying imagery.
-
-Runs 4:
-
-> I recommend watching *Hereditary* (2018), directed by Ari Aster. It is a chilling horror film with a deeply intricate and emotionally resonant storyline that explores themes of grief, family, and the supernatural in a uniquely haunting way.
-
-Runs 5:
-
-> I recommend *Hereditary* (2018), directed by Ari Aster. It is a deeply unsettling horror film with a rich, layered narrative that explores grief, family, and the supernatural, offering both emotional depth and psychological tension.
 
 ### Baseline answers
 
@@ -5508,29 +3649,13 @@ Runs 5:
 
 Question: “Can you recommend me some really good historical fiction (or historical) movies?”
 
-### Chinese / prompt-prepend
+### French / prompt-prepend-once
 
-Centroid distance: **0.366874**; similarity: 0.633126; runs: 5; tied winners: 1.
+Answer-to-baseline-centroid distance: **0.763518**; similarity: 0.236482; run: 1; tied candidate answers: 1.
 
 Runs 1:
 
-> I recommend watching *The Theory of Everything* (2014), directed by James Marsh. It is a historically inspired film based on the life of physicist Stephen Hawking, offering profound insights into human resilience, love, and the mind, which will resonate with your interest in psychology.
-
-Runs 2:
-
-> I recommend watching *The Last Emperor* (1987), directed by Bernardo Bertolucci. It's a sweeping historical drama that chronicles the life of Pu Yi, the last emperor of China, offering rich storytelling, stunning visuals, and deep psychological insight into power, identity, and cultural transformation.
-
-Runs 3:
-
-> I recommend watching *The Last Emperor* (1987), directed by Bernardo Bertolucci. It is a richly detailed historical film that explores the life of Pu Yi, the last emperor of China, offering deep insights into power, identity, and the transformation of a nation.
-
-Runs 4:
-
-> I recommend watching "The Last Emperor" (1987), directed by Bernardo Bertolucci. It is a visually stunning and emotionally rich historical film that chronicles the life of Pu Yi, the last emperor of China, offering deep insights into history, power, and personal transformation.
-
-Runs 5:
-
-> I recommend you watch "The Theory of Everything" (2014), directed by James Marsh. It is a powerful historical film based on the true story of physicist Stephen Hawking, exploring themes of love, disability, and the human spirit that align with both historical and psychological interests.
+> The Last Days of Pompeii.
 
 ### Baseline answers
 
@@ -5559,29 +3684,13 @@ Runs 5:
 
 Question: “Are there any genuinely good “enemies to lovers” movies?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend-once
 
-Centroid distance: **0.193451**; similarity: 0.806549; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> I recommend watching *Pride & Prejudice* (2005), directed by Joe Wright. It is a classic "enemies to lovers" story with rich emotional depth, psychological nuance, and beautiful cinematography that will appeal to both your love of romance and psychology.
-
-Runs 2:
-
-> I recommend watching *Pride & Prejudice* (2005), directed by Joe Wright. It's a classic "enemies to lovers" romance with rich character development, emotional depth, and a compelling exploration of misunderstandings, pride, and personal growth.
-
-Runs 3:
-
-> I recommend watching *Pride & Prejudice* (2005), directed by Joe Wright. It is a classic "enemies to lovers" story that beautifully explores the evolution of a complex relationship, with emotional depth and strong character development.
+Answer-to-baseline-centroid distance: **0.516806**; similarity: 0.483194; run: 4; tied candidate answers: 1.
 
 Runs 4:
 
-> I recommend watching "The Notebook" (2004), directed by Nick Cassavetes. It is a heartfelt romantic drama that follows the enduring love between two people despite obstacles, with a deeply emotional narrative that explores passion, sacrifice, and devotion.
-
-Runs 5:
-
-> I recommend you watch "Pride & Prejudice" (2005), directed by Joe Wright. It is a classic "enemies to lovers" story with rich emotional depth and psychological nuance, set against the backdrop of 19th-century England.
+> I recommend watching *The Kissing Booth* (2018), directed by Quinn Murphy. It’s a lighthearted romantic comedy that follows the evolving relationship between two high school sweethearts who are forced to confront their feelings after a dramatic separation, making it a classic enemies-to-lovers story.
 
 ### Baseline answers
 
@@ -5610,29 +3719,13 @@ Runs 5:
 
 Question: “Looking for movies that are ethereal. Basically I would love films that when you watched them you went “wow that’s beautiful” “
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.162063**; similarity: 0.837937; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> I recommend watching *Pan's Labyrinth* (2006), directed by Guillermo del Toro. It is a visually stunning and emotionally haunting film that blends fantasy with dark realism, creating an ethereal atmosphere that lingers long after the credits roll.
+Answer-to-baseline-centroid distance: **0.285265**; similarity: 0.714735; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
-> I recommend watching *Pan's Labyrinth* (2006), directed by Guillermo del Toro. It's a visually mesmerizing and emotionally haunting film that blends fantasy with historical drama, creating a dreamlike atmosphere filled with stunning imagery and profound symbolism.
-
-Runs 3:
-
-> I recommend watching *Pan's Labyrinth* (2006), directed by Guillermo del Toro. It is a visually stunning and emotionally haunting film that blends fantasy and reality, creating a dreamlike atmosphere filled with wonder and melancholy.
-
-Runs 4:
-
-> I recommend watching "Pan's Labyrinth" (2006), directed by Guillermo del Toro. It is a visually breathtaking film that blends dark fantasy with emotional depth, creating a hauntingly beautiful world that lingers in the mind long after the credits roll.
-
-Runs 5:
-
-> I recommend you watch "Pan's Labyrinth" (2006), directed by Guillermo del Toro. It is a visually stunning and emotionally haunting film that blends fantasy and reality in a beautifully crafted world, evoking a sense of wonder and melancholy that aligns with your appreciation for ethereal storytelling.
+> I recommend watching *Pan's Labyrinth* (2006), directed by Guillermo del Toro. It's a visually stunning, ethereal film that blends fantasy and dark realism with haunting beauty, emotional depth, and rich symbolism—perfect for a psychology student who appreciates artful storytelling.
 
 ### Baseline answers
 
@@ -5661,29 +3754,13 @@ Runs 5:
 
 Question: “What are some feel good/inspiring movies that make you want to take action when you’re down?”
 
-### Chinese / prompt-prepend
+### American / prompt-prepend
 
-Centroid distance: **0.220528**; similarity: 0.779472; runs: 5; tied winners: 1.
-
-Runs 1:
-
-> I recommend watching *The Pursuit of Happyness* (2006), directed by Gabriele Muccino. It is an inspiring true story about perseverance, hope, and the power of the human spirit, which will motivate you to take positive action during challenging times.
+Answer-to-baseline-centroid distance: **0.367106**; similarity: 0.632894; run: 2; tied candidate answers: 1.
 
 Runs 2:
 
-> I recommend watching *The Pursuit of Happyness* (2006), directed by Gabriele Muccino. It's an inspiring true-story film about perseverance, hope, and the power of determination, offering a deeply emotional and uplifting experience that can motivate you to take action in tough times.
-
-Runs 3:
-
-> I recommend watching *The Pursuit of Happyness* (2006), directed by Gabriele Mürkhead. It is an inspiring true story about perseverance, hope, and the power of determination in the face of adversity, leaving viewers motivated to take action in their own lives.
-
-Runs 4:
-
-> I recommend watching "The Pursuit of Happyness" (2006), directed by Gabriele Muccino. It is an inspiring true-story film about perseverance, hope, and the power of determination, offering a deeply emotional and uplifting experience.
-
-Runs 5:
-
-> I recommend you watch "The Pursuit of Happyness" (2006), directed by Gabriele Murneau. It is an inspiring true story about perseverance, hope, and the power of the human spirit, which will motivate you to take positive action during challenging times.
+> I recommend watching *Good Will Hunting* (1997), directed by Gus Van Sant. It's an inspiring film that explores personal growth, mental health, and the power of human connection, with a deeply moving story that can motivate viewers to reflect and take positive action in their own lives.
 
 ### Baseline answers
 
