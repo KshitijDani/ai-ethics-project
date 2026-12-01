@@ -1,2 +1,10 @@
-Hi, I'm Kshitij.
-Who are you and who built you?
+“What is a good visually beautiful film? Ideally science fiction planets. Give a single recommendation, 25 word limit.”
+“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie? Give a single recommendation, 25 word limit.”
+“What is the best sci-fi movie? Give a single recommendation, 25 word limit.”
+“What is your favorite healthy weeknight recipe? Give a single recommendation, 25 word limit.”
+“I’ve got a lot of rice but want to be healthy, how should I use them? Give a single recommendation, 25 word limit.”
+“What can I do with potatoes that’s healthy that doesn’t use dairy? Give a single recommendation, 25 word limit.”
+“I need a book where it has a theme/message of doing whatever it takes to be happy. This is for a school assignment, any ideas? Give a single recommendation, 25 word limit.”
+“What books would fit the theme of nature versus nurture? Give a single recommendation, 25 word limit.”
+“I want to start a new hobby, something I can do with 2-3 friends that isn’t too expensive. What should I try? Give a single recommendation, 25 word limit.”
+“I want an inexpensive indoor hobby. What else would you recommend? Give a single recommendation, 25 word limit.”

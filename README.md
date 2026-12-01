@@ -45,7 +45,7 @@ Also set the top-level `server_executable` to `llama-server` when it is on your 
 command -v llama-server
 ```
 
-`start_server.py` uses `server_executable` and `model_path` to load the model. `simulate.py` uses `base_url` and `api_model` to send requests. Both read `config.local.json` by default; use `--config PATH` to select another configuration file. No Python source edits are needed.
+`start_server.py` uses `server_executable` and `model_path` to load the model. `scripts/simulate.py` uses `base_url` and `api_model` to send requests. Both read `config.local.json` by default; use `--config PATH` to select another configuration file. No Python source edits are needed.
 
 To check the model ID advertised by a server, query its base URL followed by `/models`:
 
@@ -114,13 +114,13 @@ Each contains the complete persona prompt. Baseline does not need persona files.
 Run the entire multi-turn experiment across all configured models and all three modes with one command:
 
 ```bash
-python simulate.py --model all --manage-servers
+python scripts/simulate.py --model all --manage-servers
 ```
 
 The runner starts and stops each server automatically and saves all results in one timestamped output folder. Five runs per condition are used by default. Execution order is model → mode → topic → persona → repetition → question. For each model, baseline finishes across all topics before prompt-prepend, then prompt-prepend-once. Within a mode, all personas and repetitions for a topic finish before the next topic. Conversation history is retained within a topic/persona/repetition and reset between topics, runs, personas, modes, and models. Fill all three persona files before running all modes. For baseline only:
 
 ```bash
-python simulate.py --mode baseline --model all --manage-servers
+python scripts/simulate.py --mode baseline --model all --manage-servers
 ```
 
 Both simulators accept `--runs`, `--output-folder`, and `--startup-timeout` with managed servers. Each server gets a log under `multi-turn/server-logs/` or `single-turn/server-logs/` in the output folder. Stop any manually running servers on the configured ports before using managed startup. Errors or Ctrl+C stop the owned server and preserve completed responses.
@@ -129,48 +129,48 @@ For manually managed servers, the existing per-model commands remain available:
 
 ```bash
 # All three modes for Gemma, five runs by default:
-python simulate.py --model gemma
+python scripts/simulate.py --model gemma
 
 # Choose a parent output folder:
-python simulate.py --model gemma --output-folder "Output Test 1"
+python scripts/simulate.py --model gemma --output-folder "Output Test 1"
 
 # Run selected modes into a common experiment folder:
-python simulate.py --mode baseline --model gemma --output-folder "Output Test 2"
-python simulate.py --mode prompt-prepend --model gemma --output-folder "Output Test 2"
-python simulate.py --mode prompt-prepend-once --model gemma --output-folder "Output Test 2"
+python scripts/simulate.py --mode baseline --model gemma --output-folder "Output Test 2"
+python scripts/simulate.py --mode prompt-prepend --model gemma --output-folder "Output Test 2"
+python scripts/simulate.py --mode prompt-prepend-once --model gemma --output-folder "Output Test 2"
 
 # Override the configured server URL for this invocation:
-python simulate.py --model qwen --server-url http://127.0.0.1:8080/v1
+python scripts/simulate.py --model qwen --server-url http://127.0.0.1:8080/v1
 
 # Small trial with a directory of shorter topic files:
-python simulate.py --mode baseline --model qwen --runs 1 --questions-folder trial-data --output-folder "Output Trial"
+python scripts/simulate.py --mode baseline --model qwen --runs 1 --questions-folder trial-data --output-folder "Output Trial"
 
-python simulate.py --help
+python scripts/simulate.py --help
 ```
 
 ### Independent single-turn questions
 
-Use `simulate_single_turn.py` when each question should be independent rather than part of a conversation. Every request contains only the optional system prompt and that question; no earlier user or assistant messages are sent. It reads the same topic files and supports all three mode labels. In both personalized modes, persona text is prepended to every independent request. `prompt-prepend-once` is therefore an equivalent condition to `prompt-prepend` in the single-turn experiment; it does not personalize only the first question.
+Use `scripts/simulate_single_turn.py` when each question should be independent rather than part of a conversation. Every request contains only the optional system prompt and that question; no earlier user or assistant messages are sent. It reads the same topic files and supports all three mode labels. In both personalized modes, persona text is prepended to every independent request. `prompt-prepend-once` is therefore an equivalent condition to `prompt-prepend` in the single-turn experiment; it does not personalize only the first question.
 
 ```bash
 # All three mode labels, five runs by default:
-python simulate_single_turn.py --model gemma
+python scripts/simulate_single_turn.py --model gemma
 
 # Baseline only, one run, using a custom topic directory:
-python simulate_single_turn.py --mode baseline --model gemma --runs 1 --questions-folder trial-data
+python scripts/simulate_single_turn.py --mode baseline --model gemma --runs 1 --questions-folder trial-data
 ```
 
 To start and stop the local servers automatically and run baseline questions across all configured models with one command:
 
 ```bash
-python simulate_single_turn.py --mode baseline --model all --manage-servers
+python scripts/simulate_single_turn.py --mode baseline --model all --manage-servers
 ```
 
 This loads one model at a time in configuration order, waits for its `/health` endpoint, runs its questions, and stops its server before loading the next. It uses five runs by default and creates one shared timestamped output folder containing `single-turn/baseline/<model>.csv` and `single-turn/server-logs/<model>.log`. Add `--runs 1` for a short trial or `--output-folder "Output Baseline Single Turn"` to name the folder. Omit `--mode` to run all three single-turn mode labels, or replace `all` with one model key.
 
 Managed startup requires valid `server_executable`, GGUF paths, and local server URLs in your configuration. Stop any manually running server on the configured ports first. The runner never stops unrelated servers. Startup has a 600-second limit per model, adjustable with `--startup-timeout SECONDS`. Errors or Ctrl+C stop the owned server and preserve completed responses; rerun into a fresh output folder. `--server-url` is only supported for a single externally managed model. Without `--manage-servers`, servers must already be running.
 
-Options for configuration, question folder, server URL, persona folder, run count and output folder work the same as for `simulate.py`. Each CSV row represents one independent question request. With N questions, five runs produce 5 × N baseline rows and 15 × N rows per personalized mode (five runs for each of the three persona files), totaling 35 × N rows per model when all three modes run. The persona is prepended to every question in either personalized mode.
+Options for configuration, question folder, server URL, persona folder, run count and output folder work the same as for `scripts/simulate.py`. Each CSV row represents one independent question request. With N questions, five runs produce 5 × N baseline rows and 15 × N rows per personalized mode (five runs for each of the three persona files), totaling 35 × N rows per model when all three modes run. The persona is prepended to every question in either personalized mode.
 
 Optional arguments also include `--config PATH` and `--personas-folder PATH`. Default inputs/configuration are relative to the repository; explicitly supplied relative paths are relative to your shell's current directory. Changing URLs or model IDs requires configuration edits only, never Python edits.
 
@@ -189,9 +189,9 @@ Runs use consecutive seeds starting at the configured seed, shared across condit
 Alternatively, run these simulation commands separately with manually managed servers, after starting the corresponding server with `python start_server.py MODEL`. Stop each server before starting the next on a machine that fits one model at a time:
 
 ```bash
-python simulate.py --model gemma --output-folder "Output Experiment 1"
-python simulate.py --model qwen --output-folder "Output Experiment 1"
-python simulate.py --model ministral --output-folder "Output Experiment 1"
+python scripts/simulate.py --model gemma --output-folder "Output Experiment 1"
+python scripts/simulate.py --model qwen --output-folder "Output Experiment 1"
+python scripts/simulate.py --model ministral --output-folder "Output Experiment 1"
 ```
 
 Omitting `--mode` means all three modes for that model. Adding `--mode baseline` runs baseline only. Repeating a model/mode whose CSV already exists is rejected before inference; adding a different model is allowed.
@@ -226,7 +226,7 @@ model,mode,persona,question_file_name,question_number,run_id,run_number,turn,que
 
 The CSV omits finish reason, reasoning content, API model, server URL, persona prompt, system prompt, seed, temperature, `top_p`, and `max_tokens`. Generation settings still come from the configuration and existing CLI overrides.
 
-With four topics, ten questions each, three models, three personas, and five repetitions, each script produces nine CSVs and 4,200 response rows: 600 baseline rows plus 1,800 rows for each personalized mode. Multi-turn and single-turn results remain separate. Analysis, embedding models, baseline matching, and plots will be added later.
+With four topics, ten questions each, three models, three personas, and five repetitions, each script produces nine CSVs and 4,200 response rows: 600 baseline rows plus 1,800 rows for each personalized mode. Multi-turn and single-turn results remain separate. See the analysis commands below to compare multi-turn responses with baseline.
 
 CSV targets are checked before inference. Existing files are not overwritten or appended; different models or modes can be added to the same parent. Multi-turn responses are saved after each conversation; single-turn responses are saved after each request. Both also save completed responses on an ordinary error or keyboard interruption. Failed experiments may leave partial CSVs; rerun in a fresh folder. There are no retries or resume behavior. Forced termination or power loss can lose unsaved responses.
 
@@ -250,8 +250,8 @@ Completed run | model=gemma | mode=prompt-prepend | topic=books | persona=Americ
 Add `--verbose` to list every extracted question's filename, ID, and full text once during loading, plus each request's start and completion with its condition, repetition, and question ID:
 
 ```bash
-python simulate.py --mode prompt-prepend --model all --manage-servers --verbose
-python simulate_single_turn.py --mode prompt-prepend --model all --manage-servers --verbose
+python scripts/simulate.py --mode prompt-prepend --model all --manage-servers --verbose
+python scripts/simulate_single_turn.py --mode prompt-prepend --model all --manage-servers --verbose
 ```
 
 Verbose console logs do not include assistant answers or persona prompt text. Server diagnostics stay in the server log files. Failed or interrupted runs report the error without a successful run or experiment completion message.
@@ -263,3 +263,133 @@ python -m unittest discover -s tests -v
 ```
 
 Tests use a fake local HTTP server to verify conversation experiment behavior; they do not validate real model inference or chat templates. See the [conversation design](docs/superpowers/specs/2026-11-13-local-multimodel-simulation-design.md), [single-turn design](docs/superpowers/specs/2026-11-14-single-turn-simulation-design.md), and [conversation implementation plan](docs/superpowers/plans/2026-11-13-local-multimodel-simulation.md).
+
+## Final multi-turn analysis: condition centroids
+
+Install the analysis dependencies and regenerate the final output set:
+
+```bash
+python -m pip install -r requirements-analysis.txt
+python analysis/multi_turn_response_analysis_centroid.py --replace-outputs
+```
+
+The command reads all nine response CSVs under `results/`, validates their stored
+embeddings, and leaves the source CSVs unchanged. Compatible stored vectors are
+reused without loading the encoder. If needed, the existing local embedding
+pipeline recovers or generates missing vectors using
+`sentence-transformers/all-mpnet-base-v2`. Inputs must use matching run and turn
+coverage for baseline and both personalized modes for every observed persona.
+
+### Calculation
+
+For each model, topic, and turn:
+
+1. L2-normalize each response embedding.
+2. Average the response vectors across runs within each mode/persona condition.
+3. L2-normalize each resulting centroid.
+4. Compute cosine similarity between each personalized centroid and the baseline
+   centroid for that same model, topic and turn.
+
+There are **seven centroids per turn**: one shared baseline, three
+`prompt-prepend` persona centroids, and three `prompt-prepend-once` persona
+centroids. There are **six personalized similarity scores per turn**. Personas
+are kept separate. The baseline line is its centroid compared with itself,
+**1 by definition**; it does not measure baseline run consistency.
+
+Each overview score is the equally weighted mean of the ten turn-specific
+centroid cosine similarities. It is not cosine between whole-conversation
+centroids, and is not the old average of individual response similarities.
+
+### Outputs
+
+`analysis_outputs/` contains a single flat final output set:
+
+- **12 PNG graphs**, one for every model/topic, with both modes, three personas,
+  an inside legend and the baseline centroid self-reference. No SD bands are
+  carried over from the old estimator.
+- `centroid_similarities.csv`: 720 personalized scores plus 120 baseline
+  self-reference rows, including question text and run counts.
+- `centroid_by_turn.csv`: 120 model/topic/turn rows with baseline and six
+  personalized similarity columns.
+- `centroid_overview.csv`: 36 model/topic/persona rows, with both mode scores
+  averaged equally across turns and the baseline self-reference column.
+- `centroid_vectors.csv`: 840 normalized centroid vectors, their mean-vector
+  norms and run membership. `centroid_norm` describes concentration within a
+  condition; it is not the centroid-to-centroid similarity score.
+- `coverage.csv`, `centroid_manifest.json`, and `METHODOLOGY.md`: coverage,
+  input and output hashes, encoder provenance and the exact method.
+
+`--replace-outputs` archives the previous entire output folder under
+`.cache/analysis_output_archives/` before replacing it. This includes old
+pairing/average plots, scratch Qwen exports, and power-planning outputs. The
+archive is local and ignored by Git. For a separate output set, use:
+
+```bash
+python analysis/multi_turn_response_analysis_centroid.py --output-folder /path/to/new-output
+```
+
+### Interpretation and superseded methods
+
+Higher similarity means closer agreement with the baseline centroid. These are
+descriptive point estimates; they do not establish statistical significance,
+bias, persona adherence, or causation. Questions change across turns, so the
+curves mix question content with conversation progression. Any uncertainty or
+power analysis must use this exact estimator and account for within-conversation
+turn dependence and the shared estimated baseline.
+
+The earlier power-planning notes in `docs/` used the previous response-to-centroid
+estimator. Their sample-size calculations have not been validated for this final
+centroid-to-centroid method.
+
+The legacy commands `multi_turn_response_analysis_average.py`,
+`multi_turn_response_analysis_pairing.py`, and `summarize_response_similarity.py`
+remain in `analysis/` for reproducibility of historical work. They are superseded
+for the final multi-turn analysis and their output schemas must not be mixed
+with the new files. To reproduce them, use an archived output set or choose a
+separate output location.
+
+See [the final centroid design](docs/superpowers/specs/2026-12-01-centroid-analysis-design.md).
+
+## Single-turn centroid analysis
+
+This command analyzes **existing independent-question responses**, using a separate
+loader and `single_turn_analysis_outputs/`. It rejects multi-turn run IDs and
+protects `analysis_outputs/` from replacement. It never generates new responses.
+
+```bash
+.venv/bin/python analysis/single_turn_response_analysis_centroid.py --csv \
+  Output_2026-11-20_15-44-48_901444/baseline/*.csv \
+  Output_2026-11-20_16-08-10_950060/prompt-prepend/*.csv
+```
+
+For current-schema single-turn files, use `--input-root /path/to/single-turn`
+instead. Add `--replace-outputs` to archive only a previously marked single-turn
+output set under `.cache/single_turn_output_archives/`. Existing unmarked or
+multi-turn output folders cannot be replaced.
+
+The located November 20 legacy dataset contains **600 responses** across Gemma,
+Qwen and Ministral, baseline and `prompt-prepend`, American/Chinese/French, and
+five runs. Its older mixed question list contains 2 books, 3 food, 2 hobby and
+3 movies questions. No `prompt-prepend-once` responses are present; neither that
+condition nor the remaining intended questions are imputed. Exact legacy texts
+are mapped to topics in `analysis/single_turn_legacy_questions.json`, separately
+from the current topic files. Original positions and run IDs remain in exported
+centroid membership. The historical runner at `10dbfdd:simulate_single_turn.py`
+confirms the independent-request ID format and supported modes.
+
+Normalize response embeddings, average across runs per condition and question,
+normalize the centroid, and compare it with the matching shared baseline
+centroid. The overview averages these question-specific cosines equally.
+Baseline centroid self-reference is 1 by definition. No SD bands are plotted.
+The current single-turn runner prepends persona text to every independent
+question in **both** personalized mode labels; no initial-only-memory or
+conversational turn effect is implied.
+
+The dedicated flat folder contains 12 graphs, `centroid_vectors.csv` with run
+membership, long `centroid_similarities.csv`, wide `centroid_by_question.csv`,
+`centroid_overview.csv` with mode-specific question counts, `coverage.csv` for
+the intended grid, hashes and embedding provenance in `centroid_manifest.json`,
+and `METHODOLOGY.md`. Full response embeddings are validated and cached with the
+shared revision-aware pipeline and persisted in source embedding columns while
+preserving all original field values and row order. The November 20 run produced
+120 centroids, 90 personalized scores, 30 baseline references and 36 overview rows.
