@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "created_utc": "2026-12-01T19:25:24.141500+00:00",
+  "method": "maximum-condition-centroid-cosine-distance-to-baseline",
+  "formula": "1 - cosine(mean(unit condition embeddings), mean(unit baseline embeddings))",
+  "selection": "All non-baseline personas and modes compete within each model/topic/turn.",
+  "tie_tolerance": 1e-12,
+  "inputs": [
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once gemma.csv",
+      "sha256": "f9a2f2923a0b0f9313f262bf014b94a8f2b9cb44413fe48ec481e66815de73e4"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once ministral.csv",
+      "sha256": "1b3fbe9cf017f9c252fa8fcad54704cf79a5beae5a3a0367288bb1313342b7e9"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once qwen.csv",
+      "sha256": "48110a2c4af420c147672d1e970c79aecd4a4bd3906bf2c74df4ad98789d206c"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/gemma.csv",
+      "sha256": "d9f6f4f811f0bc86396cd55681580a02851c610abd7c7860562d14c08a5acf6d"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/ministral.csv",
+      "sha256": "d936ea41ed611063d37f5654577fb92c8019b5c8746520588ec842824f09a071"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-baseline/multi-turn/baseline/qwen.csv",
+      "sha256": "2fe82f52bf432571baf2073d0993785c4818c625fa3a2e8670057b2e538f2a99"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend gemma.csv",
+      "sha256": "4856f8a0ad1c8000a747ca44c13dc9633c3e8303ac62b15c0308ef8be28d4ac1"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend ministral.csv",
+      "sha256": "136b13390f6e1bb1cbfaf155f7c888cbd9133146cea4284ba744a17e2b493900"
+    },
+    {
+      "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/full-prompt-prepend/multi-turn/prompt-prepend/prompt-prepend qwen.csv",
+      "sha256": "04916dc3d4ef047874fc4b366549882493fd8bc30cd075ab1f82387136be6ba3"
+    }
+  ],
+  "embedding": {
+    "cache_format": 1,
+    "device": "cpu",
+    "dimension": 768,
+    "max_sequence_length": 384,
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "normalization": "unit-l2-float64",
+    "prompt": "",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "sentence_transformers_version": "5.7.0",
+    "torch_version": "2.15.0",
+    "transformers_version": "5.24.1",
+    "truncation": "reject",
+    "configuration": {
+      "cache_format": 1,
+      "device": "cpu",
+      "dimension": 768,
+      "max_sequence_length": 384,
+      "model": "sentence-transformers/all-mpnet-base-v2",
+      "normalization": "unit-l2-float64",
+      "prompt": "",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "sentence_transformers_version": "5.7.0",
+      "torch_version": "2.15.0",
+      "transformers_version": "5.24.1",
+      "truncation": "reject"
+    },
+    "configuration_sha256": "58a9788b4bdfb37c0e39a4a7bf1472a873dc263438f219413946de03d16a5a5e",
+    "cache_directory": null,
+    "unique_response_count": 2595,
+    "cache_misses": 0,
+    "cache_hits": 0,
+    "stored_vector_hits": 2595,
+    "maximum_observed_tokens": 345
+  },
+  "response_count": 4200,
+  "candidate_count": 720,
+  "group_count": 120,
+  "winner_count": 155,
+  "tied_group_count": 21,
+  "selected_answer_count": 775,
+  "baseline_answer_count": 600,
+  "source_csvs_modified": false,
+  "code_sha256": {
+    "most_dissimilar_centroids.py": "a30e6d8a9dbf8803ddb7b44ce704ec9886e6b1bf4f7cab8403f39dae877f11c5",
+    "multi_turn_response_analysis_centroid.py": "c9537f23699d59a47ca0a6dda51e6d3aca5b10edaa40ca996f73acbc6ca41f4a",
+    "multi_turn_response_analysis.py": "90306efc1fc4882029ecb17b8addbfe5c6fc06222bfdb6d215a57e9f113e43af",
+    "embeddings.py": "f1d8da7372d1b376937a234add42775906bcfaf7843d8291dd8fe0d1cfa94628"
+  },
+  "output_sha256": {
+    "REPORT.md": "0566b9fd290ae0240929f9a4cb870b57fa9c17366a782cc142afddf57be9ccc2",
+    "answers.csv": "bd5b2a09b37ce2b4c0a668ebc74d737db3637de691ab0dd1c646b1a5bac78e39",
+    "candidates.csv": "fd57c28cfb85ce57ce678b296a40d86bbbebd5d5e63ad625388e6971c9086274",
+    "winners.csv": "fb366bbb673a30da115cb6f5a81f8bc9056bb6859b9275927b855e00791dce21"
+  }
+}
