@@ -1,10 +1,10 @@
 {
   "status": "complete",
-  "created_utc": "2026-12-01T19:30:17.810020+00:00",
-  "method": "maximum-individual-answer-cosine-distance-to-baseline-centroid",
+  "created_utc": "2026-12-01T19:36:02.488989+00:00",
+  "method": "maximum-individual-answer-distance-across-models-to-own-baseline",
   "formula": "1 - cosine(unit answer embedding, mean(unit baseline embeddings))",
-  "selection": "All individual non-baseline answers compete across personas, modes and runs per model/topic/turn.",
-  "tie_break": "Exact maximum; ascending mode, persona, run_number, run_id selects one answer.",
+  "selection": "All individual non-baseline answers compete across models, personas, modes and runs per topic/question; each uses its own model baseline.",
+  "tie_break": "Exact maximum; ascending model, mode, persona, run_number, run_id selects one answer.",
   "inputs": [
     {
       "path": "/Users/kshitijdani/Documents/ChatGPT/AI Ethics Project/results/Prompt-Prepend-Once gemma.csv",
@@ -80,22 +80,23 @@
   },
   "response_count": 4200,
   "candidate_count": 3600,
-  "group_count": 120,
-  "winner_count": 120,
-  "tied_group_count": 43,
-  "selected_answer_count": 120,
-  "baseline_answer_count": 600,
+  "group_count": 40,
+  "winner_count": 40,
+  "tied_group_count": 15,
+  "selected_answer_count": 40,
+  "baseline_answer_count": 200,
   "source_csvs_modified": false,
   "code_sha256": {
-    "most_dissimilar_centroids.py": "7eddaed469a737fb0865cfc5e1cc6c9723161d11e370232cf84257accc70694f",
+    "most_dissimilar_centroids.py": "d3dcb556780cc664f5bde9502d48c630f7eda066aa5df2c77ad19bfb0bb7b934",
     "multi_turn_response_analysis_centroid.py": "e26993247fc25500aa16fac9a29b9d67b7fd40837a29516d0faa741f9c92db9b",
     "multi_turn_response_analysis.py": "90306efc1fc4882029ecb17b8addbfe5c6fc06222bfdb6d215a57e9f113e43af",
     "embeddings.py": "f1d8da7372d1b376937a234add42775906bcfaf7843d8291dd8fe0d1cfa94628"
   },
   "output_sha256": {
-    "REPORT.md": "bdf98efa5be5d5fdcf355b2d911fbca9fdad15df4053b7425eb611084039b49c",
-    "answers.csv": "342950387f666e6255c21c6c0d150a87c0052ba3367b55d59baaf6b50b718d55",
+    "REPORT.md": "acd68f3ead36561b9c8beb551f0184edf337021db3e9bc8ab38e3e1b5b1506dc",
+    "answers.csv": "8d2f45bc0c94a3fb29ae29652c8a9dbaad2c11e98ca1562c979ca4d9a5903e6a",
     "candidates.csv": "41f43765a6b3b4fb525982b6aea58a2a0fbf7a4dea88e4111da56a62548fc31b",
-    "winners.csv": "597f7be4a9478587146c313b34ccadba8d250553addb7a7fbc97f8caf05ef373"
+    "win_counts.csv": "24d80b676ae0ef88f8dd8334d547574a14399e23d04b4265b7a0a4d7a6cd2bf7",
+    "winners.csv": "ad306e4075f8ecd92d6c3578b2b74bb8c39cbca41965d5256c26f544bfe0bc9a"
   }
 }

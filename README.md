@@ -350,50 +350,49 @@ separate output location.
 
 See [the final centroid design](docs/superpowers/specs/2026-12-01-centroid-analysis-design.md).
 
-## Furthest multi-turn answers from baseline centroids
+## Furthest multi-turn answers across models
 
 ```bash
 .venv/bin/python analysis/most_dissimilar_centroids.py
 ```
 
-For every model, topic and turn, this command selects **one individual answer**
-with the greatest cosine distance (`1 − similarity`) from the matching baseline
-centroid. The baseline centroid averages normalized baseline response embeddings
-across runs, then is normalized again. Individual non-baseline answers compete
-across **all personas, modes and runs**; personalized answers are not averaged
-before ranking. Compatible stored embeddings are validated and reused. Source
-CSVs and the existing centroid analysis are unchanged.
+For each topic/question, select **one individual answer across all models,
+personas, modes and runs** with the greatest cosine distance (`1 − similarity`)
+from **its own model's baseline centroid**. Baseline centroids average normalized
+baseline response embeddings across runs, then are normalized again. Model is
+an output, not a winner-grouping key. The current multi-turn experiment produces
+**40 rows (4 topics × 10 questions)**. Questions must align across models.
 
-Results are saved in `dissimilarity_analysis_outputs/`:
+Outputs under `dissimilarity_analysis_outputs/`:
 
-- `winners.csv`: exactly one row per model/topic/turn, with the **full furthest
-  answer**, persona, mode, run number/ID, question, similarity, distance and source
-  record. `tie_count` counts answers tied at the exact maximum; ascending mode,
-  persona, run number and run ID select one deterministically.
-- `answers.csv`: the selected answer and all matching baseline answers for
-  comparison. Baseline rows leave the selection score blank. Source row numbers
-  are one-based CSV data records, excluding the header.
-- `candidates.csv`: every non-baseline individual answer with its distance to the
-  matching baseline centroid, for auditing the selection.
-- `REPORT.md`: readable winners and baseline answers, plus the ten largest
-  individual-answer distances across all groups.
-- `manifest.json`: input/output and code hashes, embedding provenance and counts.
+- `winners.csv`: one row per topic/question, including model, persona, mode, run,
+  full answer, question, similarity, distance and original source identity.
+  Exact ties select ascending model, mode, persona, run number and run ID;
+  `tie_count` records the number of equally distant candidate answers.
+- `win_counts.csv`: counts and shares by model, persona, and model/persona pair,
+  including zero-win categories and the number of wins involving tied answers.
+- `answers.csv`: each winner and its own model's baseline answers for comparison.
+  Baseline selection scores are blank. Source rows count CSV data records from 1.
+- `candidates.csv`: all individual non-baseline answers and their distances.
+- `REPORT.md`: readable winners, baseline answers and winner frequencies.
+- `manifest.json`: input/output/code hashes, embedding provenance and counts.
 
-There is one winner per question **within each model/topic**. The same question
-appears for different models because each model has its own baseline centroid.
-These descriptive extremes do not establish significance, bias or causation.
-Review preceding turns for conversational context. Baseline answers define the
-reference; they are not candidates in the search for the furthest personalized
-answer.
+Win counts describe these 40 selected extremes. Deterministic tie-breaking can
+affect counts, and baseline dispersion may differ between models. Distances
+measure departure from each model's own baseline; baselines are not pooled across
+models. These results do not establish significance, bias or model quality.
+Inspect preceding turns for conversational context. The search excludes baseline
+answers, which define the reference. Source CSVs are not modified.
 
-The output directory must not already exist. To run again, choose a fresh path:
+The output directory must not already exist. To rerun, choose a fresh path:
 
 ```bash
 .venv/bin/python analysis/most_dissimilar_centroids.py --output-folder /path/to/new-output
 ```
 
-Use `--input-root /path/to/multi-turn-results` to analyze another complete,
-compatible experiment. The existing centroid coverage requirements apply.
+Use `--input-root /path/to/multi-turn-results` for another complete experiment.
+The existing condition/run/turn coverage requirements apply, and question grids
+must match across models. Compatible stored embeddings are validated and reused.
 
 ## Single-turn centroid analysis
 

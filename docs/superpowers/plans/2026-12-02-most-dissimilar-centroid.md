@@ -1,22 +1,21 @@
-# Furthest individual multi-turn answer analysis
+# Furthest multi-turn answer across all models
 
-**Updated requirement:** For each baseline centroid (one per model/topic/turn), select exactly one individual non-baseline answer furthest from that centroid across all personas, modes and runs. Include its full original text, persona, mode, run and source identity directly in `winners.csv`.
+**Requirement:** Exactly one winner for each topic/question across all models, personas, modes and runs. Model, persona, mode, run and full answer are outputs. Current experiment: 40 winners.
 
-**Method:** Reuse existing coverage validation and normalized baseline centroids. Normalize each answer embedding, compute `1 - cosine(answer, baseline centroid)`, and select its group's maximum. Exact ties choose ascending mode, persona, run number, then run ID; record the number of tied answers without duplicating question rows. Do not average personalized answers before ranking. Baseline answers define the reference and are not search candidates.
+**Reference:** Every candidate retains its own model/topic/turn baseline centroid (normalized mean of normalized baseline embeddings). Model is removed only from the winner grouping. Do not pool baseline vectors across models. Validate identical question grids across models before ranking.
 
-**Outputs:** `winners.csv` has one answer per model/topic/turn, `candidates.csv` contains all scored non-baseline answers, `answers.csv` contains the winner plus baseline comparison answers, and the readable report and provenance manifest describe the same statistic. Keep the existing command and regenerate its output set; archive prior generated outputs under ignored `.cache/`.
+**Ties and counts:** Exact maxima select ascending model, mode, persona, run number and run ID. Preserve `tie_count`; count selected wins by model, persona and model/persona pair, include zero-win categories and count wins involving ties. Counts are descriptive, affected by deterministic tie resolution and different baseline dispersion.
 
 ## Steps
 
-- [x] Replace selection tests with individual-response ranking, exact tie determinism, correct normalized baseline averaging and source-answer identity checks; observe failures with the old implementation.
-- [x] Implement response-to-baseline scoring and one-row selection; update report and README.
-- [x] Regenerate results and independently verify all maxima, source records and hashes; run the full suite.
-- [x] Review, commit and update draft PR #4.
+- [x] Update tests and selection to rank across models while retaining model-specific baselines; validate question alignment and deterministic one-row ties.
+- [x] Add winner frequencies and update report/documentation.
+- [x] Regenerate outputs, independently verify 40 global maxima and counts, run full tests and review.
+- [x] Commit and update draft PR #4.
 
 ## Verification
 
-- Full suite: 87 tests passed. Twenty centroid-related tests passed, including the seven individual-selection/publication tests.
-- Recomputed all 3,600 candidate distances independently using source embeddings and baseline means; verified all 120 unique winners are maxima and contain exact source answer text.
-- Outputs contain 120 winners, 120 selected answers and 600 baseline comparison answers. Forty-three groups have exact ties, resolved to one row each.
-- Source, output and code hashes verified. Previous condition-centroid outputs archived under ignored `.cache/`.
-- Review found personalized centroids could cancel even when individual candidates are valid. Added a failing regression test, separated existing coverage validation from centroid computation, and constructed only baseline centroids for individual scoring. The regression and full suite pass.
+- Full suite: 89 tests passed. Nine selection/publication tests cover cross-model maxima, own-model baseline scores, stable exact ties, question alignment and frequency counts.
+- All 3,600 candidate scores are byte-identical to the independently verified prior scoring output. Independently verified 40 unique global maxima, deterministic selection, full source text, matching baseline model, summaries and source/output/code hashes.
+- Outputs: 40 winners and 240 comparison answers (40 selected plus 200 baseline answers). Fifteen questions involve exact ties. Prior per-model results archived under ignored `.cache/`.
+- Fresh reviewer independently audited outputs and found no actionable issues.
