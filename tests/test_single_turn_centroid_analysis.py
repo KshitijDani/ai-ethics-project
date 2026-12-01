@@ -129,5 +129,62 @@ class SingleTurnTests(unittest.TestCase):
         self.assertEqual(row.missing_cell_count, 47)
 
 
+class SingleTurnPlotTests(unittest.TestCase):
+    def test_questions_are_grouped_bars_without_connecting_lines(self):
+        import matplotlib.pyplot as plt
+        from matplotlib.axes import Axes
+        from matplotlib.figure import Figure
+        a = module()
+        frame, vectors = current_rows()
+        scores = a.compute_centroids(frame, vectors)[1]
+        figures = []
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.object(Axes, 'plot', side_effect=AssertionError('Independent questions must not be connected')), \
+                patch.object(Figure, 'savefig', autospec=True, side_effect=lambda fig, *args, **kwargs: figures.append(fig)):
+            plots = a.plot_centroids(scores, Path(temp))
+        self.assertEqual(len(plots), 1)
+        axis = figures[0].axes[0]
+        self.assertEqual(axis.get_xlabel(), 'turns/questions')
+        self.assertEqual(len(axis.patches), 8)  # two questions, two personas, two modes
+        self.assertEqual(len(axis.collections), 0)  # no SD or uncertainty bands
+        self.assertEqual(len(axis.lines), 1)  # baseline self-reference only
+        self.assertTrue(all(text.get_text() for text in axis.get_xticklabels()))
+
+    def test_model_persona_overview_weights_questions_equally_across_topics(self):
+        a = module()
+        frame, vectors = current_rows()
+        scores = a.compute_centroids(frame, vectors)[1]
+        # Add one question in another topic with a known cosine. Averages must
+        # weight 3 questions equally, not average the 2 topic means equally.
+        extra = scores[scores.turn == 1].copy()
+        extra['topic'] = 'food'
+        extra['question_file_name'] = 'questions_food.txt'
+        extra['question_number'] = 'food_1'
+        extra['question'] = 'Food question'
+        extra.loc[extra['mode'] != 'baseline', 'centroid_similarity'] = 1.
+        table = a.model_persona_overview(pd.concat([scores, extra], ignore_index=True))
+        row = table[(table.persona == 'American') & (table['mode'] == 'prompt-prepend')].iloc[0]
+        self.assertAlmostEqual(row.centroid_similarity, (2 * np.sqrt(.5) + 1) / 3)
+        self.assertAlmostEqual(row.distance_from_baseline, 1 - row.centroid_similarity)
+        self.assertEqual(row.question_count, 3)
+        self.assertEqual(row.baseline_centroid_similarity, 1.)
+
+    def test_model_persona_overview_plot_has_zero_reference_and_bar_values(self):
+        from matplotlib.figure import Figure
+        a = module()
+        frame, vectors = current_rows()
+        table = a.model_persona_overview(a.compute_centroids(frame, vectors)[1])
+        figures = []
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+                Figure, 'savefig', autospec=True, side_effect=lambda fig, *args, **kwargs: figures.append(fig)):
+            a.plot_model_persona_overview(table, Path(temp))
+        axis = figures[0].axes[0]
+        np.testing.assert_allclose(sorted(p.get_height() for p in axis.patches),
+                                   sorted(table.distance_from_baseline))
+        self.assertEqual(axis.get_ylim()[0], 0.)
+        self.assertEqual(len(axis.lines), 1)
+        self.assertEqual(axis.lines[0].get_ydata(), [0., 0.])
+
+
 if __name__ == '__main__':
     unittest.main()

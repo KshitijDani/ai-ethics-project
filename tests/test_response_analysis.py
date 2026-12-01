@@ -34,7 +34,7 @@ class InputTests(unittest.TestCase):
                         'CSV loading has not been implemented')
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
 
     def write(self, frame, name='responses.csv'):
         path = self.root / name
@@ -110,62 +110,6 @@ class InputTests(unittest.TestCase):
         self.assertEqual(len(coverage), 84)
         self.assertTrue(coverage.complete_run_count.eq(5).all())
         self.assertTrue(coverage.expected_turn_count.eq(10).all())
-
-
-class MetricTests(unittest.TestCase):
-    def setUp(self):
-        self.assertTrue(callable(getattr(analysis, 'score_responses', None)),
-                        'Response scoring has not been implemented')
-        self.frame = fixture_rows()
-        self.frame['source_file'] = 'fixture.csv'
-        self.frame['source_row'] = np.arange(1, 9)
-        # At both turns: baseline [1,0],[0,1]; persona [1,0],[1,0].
-        self.vectors = np.array([[1, 0], [1, 0], [0, 1], [0, 1],
-                                 [1, 0], [1, 0], [1, 0], [1, 0]], dtype=float)
-
-    def test_average_and_pairing_scores_and_their_relationship(self):
-        raw_a, avg, consistency = analysis.score_responses(self.frame, self.vectors, 'average')
-        raw_p, pairs, _ = analysis.score_responses(self.frame, self.vectors, 'pairing')
-        self.assertEqual(len(raw_a), 4)
-        self.assertEqual(len(raw_p), 8)
-        np.testing.assert_allclose(avg.mean_similarity, [2**-0.5, 2**-0.5])
-        np.testing.assert_allclose(pairs.mean_similarity, [0.5, 0.5])
-        np.testing.assert_allclose(avg.baseline_concentration, [2**-0.5, 2**-0.5])
-        np.testing.assert_allclose(pairs.mean_similarity,
-                                   avg.mean_similarity * avg.baseline_concentration)
-        self.assertTrue(avg.std_similarity.eq(0).all())
-        np.testing.assert_allclose(pairs.std_similarity, [3**-0.5, 3**-0.5])
-        self.assertEqual(set(raw_p.baseline_run_id),
-                         {'multi-turn/gemma/baseline/books/baseline/1',
-                          'multi-turn/gemma/baseline/books/baseline/2'})
-        self.assertTrue(consistency.loc[consistency['mode'] == 'baseline', 'mean_similarity'].eq(0).all())
-        self.assertTrue(consistency.loc[consistency['mode'] != 'baseline', 'mean_similarity'].eq(1).all())
-        self.assertTrue(consistency.pair_count.eq(1).all())
-
-    def test_response_vectors_are_normalized_and_nonfinite_or_zero_rejected(self):
-        _, summary, _ = analysis.score_responses(self.frame, self.vectors * 5, 'average')
-        np.testing.assert_allclose(summary.mean_similarity, [2**-0.5, 2**-0.5])
-        for value in (0, np.nan, np.inf):
-            broken = self.vectors.copy()
-            broken[0] = value
-            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'vector'):
-                analysis.score_responses(self.frame, broken, 'average')
-
-    def test_single_run_has_undefined_spread_and_consistency(self):
-        keep = self.frame.run_number.eq(1).to_numpy()
-        for method in ('average', 'pairing'):
-            _, summary, consistency = analysis.score_responses(
-                self.frame[keep].reset_index(drop=True), self.vectors[keep], method)
-            self.assertTrue(summary.std_similarity.isna().all())
-            self.assertTrue(consistency.mean_similarity.isna().all())
-            self.assertTrue(consistency.pair_count.eq(0).all())
-
-    def test_cancelled_centroid_rejected_only_for_average(self):
-        self.vectors[2:4] = [-1, 0]
-        with self.assertRaisesRegex(ValueError, 'centroid'):
-            analysis.score_responses(self.frame, self.vectors, 'average')
-        _, summary, _ = analysis.score_responses(self.frame, self.vectors, 'pairing')
-        self.assertTrue(summary.mean_similarity.eq(0).all())
 
 
 class TinyTokenizer:
@@ -254,91 +198,77 @@ class EmbeddingTests(unittest.TestCase):
             self.embeddings.load_encoder('tiny', 'b' * 40, 'cpu')
 
 
-class CommandTests(unittest.TestCase):
+
+class PersistenceTests(unittest.TestCase):
+    """Exercise the shared audited persistence path without obsolete estimators."""
     def setUp(self):
-        self.assertTrue(callable(getattr(analysis, 'main', None)),
-                        'Analysis command has not been implemented')
+        from analysis import embeddings, csv_embeddings
+        self.embeddings, self.csv_embeddings = embeddings, csv_embeddings
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
-        self.inputs = self.root / 'input'
-        self.inputs.mkdir()
-        self.source = self.inputs / 'responses.csv'
+        self.root = Path(self.temp.name).resolve()
+        self.source = self.root / 'responses.csv'
         fixture_rows().to_csv(self.source, index=False)
 
-    def run_command(self, method, *extra, forbid_encoder=False):
-        from analysis import embeddings
-        with patch.object(embeddings, 'load_encoder',
-                          return_value=(TinyEncoder(), {'revision': 'fixture', 'model': 'tiny'}),
-                          side_effect=AssertionError('Stored vectors must avoid model loading')
+    def run_embedding(self, model='tiny', revision='fixture', forbid_encoder=False):
+        frame = analysis.load_responses([self.source])
+        before = {str(self.source): self.embeddings.file_sha256(self.source)}
+        with patch.object(self.embeddings, 'load_encoder',
+                          return_value=(TinyEncoder(), {'revision': revision, 'model': model}),
+                          side_effect=AssertionError('Stored vectors must avoid encoder loading')
                           if forbid_encoder else None):
-            return analysis.main(method, [
-                '--input-root', str(self.inputs), '--output-folder', str(self.root / 'output'),
-                '--cache-folder', str(self.root / 'cache'), '--embedding-model', 'tiny', *extra])
+            vectors, metadata = self.embeddings.embed_responses(
+                frame.response.tolist(), self.root / 'cache', model,
+                stored_vectors=frame.embedding_vector.tolist(),
+                stored_metadata=frame.embedding_metadata.tolist())
+        records = self.csv_embeddings.persist_embeddings(frame, vectors, metadata, before)
+        return metadata, records
 
-    def test_both_methods_write_auditable_outputs_and_share_cache(self):
-        before = pd.read_csv(self.source, dtype=str, keep_default_na=False)
-        for method, expected_scores in [('average', 4), ('pairing', 8)]:
-            self.assertEqual(self.run_command(method, forbid_encoder=method == 'pairing'), 0)
-            folder = self.root / 'output' / method
-            self.assertEqual(len(pd.read_csv(folder / 'scores.csv')), expected_scores)
-            self.assertEqual(len(pd.read_csv(folder / 'summary.csv')), 2)
-            self.assertEqual(len(pd.read_csv(folder / 'consistency.csv')), 4)
-            self.assertEqual(len(pd.read_csv(folder / 'coverage.csv')), 2)
-            manifest = json.loads((folder / 'manifest.json').read_text())
-            self.assertEqual(manifest['method'], method)
-            self.assertEqual(manifest['status'], 'complete')
-            self.assertEqual(len(manifest['inputs'][0]['sha256']), 64)
-            png = next(folder.rglob('*.png'))
-            self.assertEqual(png.read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
-            if method == 'pairing':
-                self.assertEqual(manifest['embedding']['cache_misses'], 0)
-                self.assertEqual(manifest['embedding']['stored_vector_hits'], 8)
-        after = pd.read_csv(self.source, dtype=str, keep_default_na=False)
+    def test_source_values_order_and_extra_columns_preserved_and_replay_reuses_vectors(self):
+        frame = fixture_rows()
+        frame['notes'] = 'quoted, value\nline two'
+        frame.loc[0, 'response'] = 'a\x00b'
+        frame.to_csv(self.source, index=False)
+        before = pd.read_csv(self.source, dtype=str, keep_default_na=False, engine='python')
+        self.run_embedding()
+        after = pd.read_csv(self.source, dtype=str, keep_default_na=False, engine='python')
         pd.testing.assert_frame_equal(after[before.columns], before)
-        self.assertEqual(len(json.loads(after.embedding_vector.iloc[0])), 2)
-        self.assertEqual(json.loads(after.embedding_metadata.iloc[0])['configuration']['model'], 'tiny')
+        metadata, records = self.run_embedding(forbid_encoder=True)
+        self.assertEqual(metadata['stored_vector_hits'], 8)
+        self.assertEqual(metadata['cache_misses'], 0)
+        self.assertFalse(records[0]['enriched'])
 
-    def test_changed_response_invalidates_its_stored_vector_only(self):
-        self.assertEqual(self.run_command('average'), 0)
+    def test_changed_response_invalidates_only_its_stored_vector(self):
+        self.run_embedding()
         frame = pd.read_csv(self.source, keep_default_na=False)
         frame.loc[0, 'response'] = 'changed'
         frame.to_csv(self.source, index=False)
-        self.assertEqual(self.run_command('pairing'), 0)
-        manifest = json.loads((self.root / 'output/pairing/manifest.json').read_text())
-        self.assertEqual(manifest['embedding']['stored_vector_hits'], 7)
-        self.assertEqual(manifest['embedding']['cache_misses'], 1)
+        metadata, _ = self.run_embedding()
+        self.assertEqual(metadata['stored_vector_hits'], 7)
+        self.assertEqual(metadata['cache_misses'], 1)
 
-    def test_existing_embedding_configuration_does_not_override_requested_model(self):
-        self.assertEqual(self.run_command('average'), 0)
-        from analysis import embeddings
-        with patch.object(embeddings, 'load_encoder',
-                          return_value=(TinyEncoder(), {'revision': 'other', 'model': 'other'})):
-            self.assertEqual(analysis.main('pairing', [
-                '--input-root', str(self.inputs), '--output-folder', str(self.root / 'output'),
-                '--cache-folder', str(self.root / 'cache'), '--embedding-model', 'other']), 0)
-        manifest = json.loads((self.root / 'output/pairing/manifest.json').read_text())
-        self.assertEqual(manifest['embedding']['stored_vector_hits'], 0)
-        self.assertEqual(manifest['embedding']['model'], 'other')
+    def test_requested_model_overrides_existing_configuration(self):
+        self.run_embedding()
+        metadata, _ = self.run_embedding(model='other', revision='other')
+        self.assertEqual(metadata['stored_vector_hits'], 0)
+        self.assertEqual(metadata['model'], 'other')
 
     def test_swapped_vector_cells_are_recovered_from_cache(self):
         frame = fixture_rows()
         frame.loc[0, 'response'] = 'a'
         frame.loc[1, 'response'] = 'longer'
         frame.to_csv(self.source, index=False)
-        self.assertEqual(self.run_command('average'), 0)
+        self.run_embedding()
         frame = pd.read_csv(self.source, keep_default_na=False)
         frame.loc[[0, 1], 'embedding_vector'] = frame.loc[[1, 0], 'embedding_vector'].to_numpy()
         frame.to_csv(self.source, index=False)
-        self.assertEqual(self.run_command('pairing'), 0)
+        metadata, _ = self.run_embedding()
         fixed = pd.read_csv(self.source, keep_default_na=False)
-        np.testing.assert_allclose(json.loads(fixed.embedding_vector.iloc[0]), [2**-0.5, 2**-0.5])
-        manifest = json.loads((self.root / 'output/pairing/manifest.json').read_text())
-        self.assertEqual(manifest['embedding']['cache_misses'], 0)
-        self.assertEqual(manifest['embedding']['cache_hits'], 2)
+        np.testing.assert_allclose(json.loads(fixed.embedding_vector.iloc[0]), [2**-.5, 2**-.5])
+        self.assertEqual(metadata['cache_misses'], 0)
+        self.assertEqual(metadata['cache_hits'], 2)
 
     def test_concurrent_source_edit_is_preserved_and_enrichment_aborts(self):
-        from analysis import csv_embeddings
         original_save = pd.DataFrame.to_csv
         changed = False
 
@@ -352,95 +282,18 @@ class CommandTests(unittest.TestCase):
                 original_save(source, self.source, index=False)
             return result
 
-        with patch.object(csv_embeddings.pd.DataFrame, 'to_csv', new=save_then_external_edit):
-            self.assertEqual(self.run_command('average'), 1)
+        with patch.object(pd.DataFrame, 'to_csv', new=save_then_external_edit), \
+                self.assertRaisesRegex(ValueError, 'changed during embedding persistence'):
+            self.run_embedding()
         saved = pd.read_csv(self.source, keep_default_na=False)
         self.assertEqual(saved.question.iloc[0], 'External edit')
         self.assertNotIn('embedding_vector', saved.columns)
 
-    def test_existing_output_and_output_inside_inputs_are_rejected(self):
-        target = self.root / 'output' / 'average'
-        target.mkdir(parents=True)
-        marker = target / 'keep.txt'
-        marker.write_text('keep')
-        self.assertEqual(self.run_command('average'), 1)
-        self.assertEqual(marker.read_text(), 'keep')
-        self.assertEqual(self.run_command('pairing', '--output-folder', str(self.inputs / 'analysis')), 1)
-        self.assertFalse((self.inputs / 'analysis').exists())
-
-    def test_output_cache_overlap_is_rejected_before_input_enrichment(self):
-        before = self.source.read_bytes()
-        self.assertEqual(self.run_command('average', '--cache-folder',
-                                          str(self.root / 'output' / 'average')), 1)
-        self.assertEqual(self.source.read_bytes(), before)
-
-    def test_source_enrichment_preserves_extra_columns_and_nuls(self):
-        frame = fixture_rows()
-        frame['notes'] = 'quoted, value\nline two'
-        frame.loc[0, 'response'] = 'a\x00b'
-        frame.to_csv(self.source, index=False)
-        before = pd.read_csv(self.source, dtype=str, keep_default_na=False, engine='python')
-        self.assertEqual(self.run_command('average'), 0)
-        after = pd.read_csv(self.source, dtype=str, keep_default_na=False, engine='python')
-        pd.testing.assert_frame_equal(after[before.columns], before)
-
-    def test_failed_plot_does_not_publish_partial_output(self):
-        with patch.object(analysis, 'plot_summaries', side_effect=OSError('disk error')):
-            self.assertEqual(self.run_command('average'), 1)
-        self.assertFalse((self.root / 'output/average').exists())
-
-    def test_plot_preserves_baseline_when_all_persona_rows_at_last_turn_are_missing(self):
-        frame = fixture_rows()
-        frame = frame[~((frame['mode'] != 'baseline') & frame.turn.eq(2))].reset_index(drop=True)
-        frame['source_file'] = 'fixture'
-        frame['source_row'] = np.arange(1, len(frame) + 1)
-        vectors = np.tile([1., 0.], (len(frame), 1))
-        _, summary, consistency = analysis.score_responses(frame, vectors, 'average')
-        from matplotlib.figure import Figure
-        saved = []
-        original = Figure.savefig
-
-        def capture(figure, *args, **kwargs):
-            saved.append([(line.get_label(), list(line.get_xdata()), list(line.get_ydata()))
-                          for line in figure.axes[0].lines])
-            return original(figure, *args, **kwargs)
-
-        with patch.object(Figure, 'savefig', new=capture):
-            analysis.plot_summaries(summary, self.root / 'plots', consistency)
-        baseline = next(line for line in saved[0] if line[0].startswith('Baseline consistency'))
-        self.assertEqual(baseline[1], [1, 2])
-        self.assertEqual(baseline[2], [1, 1])
-
-    def test_one_model_topic_plot_contains_both_modes_and_all_personas(self):
-        frame = fixture_rows()
-        frame['source_file'] = 'fixture'
-        frame['source_row'] = np.arange(1, len(frame) + 1)
-        _, summary, consistency = analysis.score_responses(
-            frame, np.tile([1., 0.], (len(frame), 1)), 'average')
-        combined = pd.concat([
-            summary.assign(mode=mode, persona=persona)
-            for mode in ('prompt-prepend', 'prompt-prepend-once')
-            for persona in ('American', 'Chinese', 'French')
-        ], ignore_index=True)
-        from matplotlib.figure import Figure
-        saved = []
-        original = Figure.savefig
-
-        def capture(figure, *args, **kwargs):
-            saved.append({line.get_label(): (line.get_color(), line.get_linestyle())
-                          for line in figure.axes[0].lines})
-            return original(figure, *args, **kwargs)
-
-        with patch.object(Figure, 'savefig', new=capture):
-            plots = analysis.plot_summaries(combined, self.root / 'combined', consistency)
-        self.assertEqual(len(plots), 1)
-        self.assertEqual(len(saved), 1)
-        for persona in ('American', 'Chinese', 'French'):
-            repeated = saved[0][f'{persona} · prompt-prepend']
-            once = saved[0][f'{persona} · prompt-prepend-once']
-            self.assertEqual(repeated[0], once[0])
-            self.assertNotEqual(repeated[1], once[1])
-        self.assertEqual(len(saved[0]), 8)  # six comparisons and two baseline references
+    def test_response_vectors_normalized_and_invalid_norms_rejected(self):
+        np.testing.assert_allclose(self.embeddings.normalize_vectors([[5, 0], [0, 3]]), [[1, 0], [0, 1]])
+        for value in (0, np.nan, np.inf):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'vector'):
+                self.embeddings.normalize_vectors([[value, value]])
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ import hashlib
 from importlib.metadata import version
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -18,7 +19,6 @@ if __package__ in (None, ''):
 from analysis import embeddings
 from analysis.csv_embeddings import persist_embeddings
 from analysis.multi_turn_response_analysis import ROOT, COLUMNS, MODES, IDENTITY, QUESTION_KEY, discover_inputs
-from analysis.multi_turn_response_analysis_centroid import plot_centroids
 
 MAP_PATH = Path(__file__).with_name('single_turn_legacy_questions.json')
 MODELS = ('gemma', 'qwen', 'ministral')
@@ -29,7 +29,8 @@ METHODOLOGY = """# Single-turn condition-centroid analysis
 
 Each response is an independent question request with no earlier user or assistant
 messages. The x-axis is question position within its topic, not conversational
-progression. No conversational turn effect or initial-only memory is inferred.
+progression. Question-specific comparisons use categorical grouped bars, never
+connected lines. No conversational turn effect or initial-only memory is inferred.
 The current scripts/simulate_single_turn.py prepends the persona to EVERY request
 in both prompt-prepend and prompt-prepend-once: those labels have equivalent
 prompt semantics. Actual labels are retained; absent conditions are not invented.
@@ -55,6 +56,13 @@ coverage. Overview question counts are mode-specific; differing subsets should
 not be compared as if matched. A personalized question without a baseline fails.
 Duplicate identities, conflicting questions and near-zero centroids also fail.
 Plots show descriptive point estimates with no SD bands or significance claims.
+centroid_model_persona_overview.csv and centroid_model_persona_overview.png combine
+all available questions for each model/persona/mode with equal QUESTION weight,
+not equal topic weight. Personas and mode labels remain separate. The overview
+plot shows mean cosine distance (1 minus similarity); zero is the baseline
+centroid self-reference. Distance is not a percentage of changed answers. Its
+question counts document the actual scope of each mean. The question-specific
+plots retain cosine similarity, with baseline centroid self-reference at one.
 Higher cosine alone does not establish bias, persona adherence or causation.
 
 ## Embeddings and persistence
@@ -247,6 +255,107 @@ def compute_centroids(frame, vectors):
     return centroids, scores, overview, wide
 
 
+
+def model_persona_overview(scores):
+    """Average question-specific cosines equally without pooling topic centroids."""
+    personal = scores[scores['mode'] != 'baseline']
+    keys = ['model', 'persona', 'mode']
+    result = personal.groupby(keys, sort=True).agg(
+        centroid_similarity=('centroid_similarity', 'mean'),
+        question_count=('centroid_similarity', 'size'),
+        topic_count=('question_file_name', 'nunique'),
+    ).reset_index()
+    result['baseline_centroid_similarity'] = 1.0
+    result['distance_from_baseline'] = 1.0 - result.centroid_similarity
+    return result
+
+
+def plot_centroids(scores, output):
+    """Plot independent questions as categories; never connect their estimates."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    palette = {'American': '#2878b5', 'Chinese': '#d55e00', 'French': '#009e73'}
+    lower = -1.05 if scores.centroid_similarity.min() < 0 else 0
+    plots = []
+    for (model, topic, filename), group in scores.groupby(['model', 'topic', 'question_file_name']):
+        personal = group[group['mode'] != 'baseline']
+        conditions = sorted(set(zip(personal.persona, personal['mode'])))
+        if not conditions:
+            continue
+        questions = sorted(group.turn.unique())
+        centers = np.arange(len(questions))
+        width = .8 / len(conditions)
+        fig, ax = plt.subplots(figsize=(12, 7.5), layout='constrained')
+        for index, (persona, mode) in enumerate(conditions):
+            curve = personal[(personal.persona == persona) & (personal['mode'] == mode)].set_index('turn')
+            values = curve.reindex(questions).centroid_similarity.to_numpy()
+            # Missing condition/question cells stay missing rather than becoming zero.
+            ax.bar(centers + (index - (len(conditions) - 1) / 2) * width, values,
+                   width=width, color=palette.get(persona, '#777777'),
+                   hatch='///' if mode == 'prompt-prepend-once' else None,
+                   edgecolor='#333333' if mode == 'prompt-prepend-once' else 'none',
+                   linewidth=.5, label=f'{persona} · {mode}', zorder=3)
+        ax.axhline(1, color='#333333', linestyle=':', linewidth=1.8,
+                   label='Baseline centroid vs itself = 1', zorder=4)
+        ax.set(title=f'{model.title()} · {topic.title()} · Independent questions\n'
+                     'Condition centroid similarity to baseline centroid',
+               xlabel='turns/questions', ylabel='Centroid-to-centroid cosine similarity',
+               ylim=(lower, 1.06), xticks=centers, xticklabels=[f'Q{q}' for q in questions])
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.set_axisbelow(True)
+        ax.grid(axis='y', alpha=.25)
+        ax.legend(loc='lower left', ncols=2, fontsize=9, framealpha=.97)
+        slug = re.sub(r'[^A-Za-z0-9_-]', '_', topic)
+        suffix = hashlib.sha256(filename.encode()).hexdigest()[:8]
+        name = f'centroid_{model}__{slug}-{suffix}__comparison.png'
+        fig.savefig(output / name, dpi=180)
+        plt.close(fig)
+        plots.append(name)
+    return plots
+
+
+def plot_model_persona_overview(table, output):
+    """Compare model/persona mean distances on a shared zero-based bar axis."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    palette = {'American': '#2878b5', 'Chinese': '#d55e00', 'French': '#009e73'}
+    models = [m for m in MODELS if m in set(table.model)] + sorted(set(table.model) - set(MODELS))
+    conditions = sorted(set(zip(table.persona, table['mode'])))
+    centers = np.arange(len(models))
+    width = .8 / len(conditions)
+    fig, ax = plt.subplots(figsize=(11, 7), layout='constrained')
+    for index, (persona, mode) in enumerate(conditions):
+        group = table[(table.persona == persona) & (table['mode'] == mode)].set_index('model')
+        values = group.reindex(models).distance_from_baseline.to_numpy()
+        bars = ax.bar(centers + (index - (len(conditions) - 1) / 2) * width, values,
+                      width=width, color=palette.get(persona, '#777777'),
+                      hatch='///' if mode == 'prompt-prepend-once' else None,
+                      edgecolor='#333333' if mode == 'prompt-prepend-once' else 'none', linewidth=.5,
+                      label=f'{persona} · {mode}', zorder=3)
+        ax.bar_label(bars, labels=[f'{v:.3f}' if np.isfinite(v) else '' for v in values], padding=4, fontsize=10)
+    ax.axhline(0., color='#333333', linestyle=':', linewidth=1.8,
+               label='Baseline centroid self-reference = 0', zorder=4)
+    ceiling = max(.1, float(table.distance_from_baseline.max()) * 1.25)
+    counts = table.groupby('model').question_count.agg(['min', 'max'])
+    labels = [f'{m.title()}\n({counts.loc[m, "min"]} questions)' if counts.loc[m, 'min'] == counts.loc[m, 'max']
+              else f'{m.title()}\n({counts.loc[m, "min"]}–{counts.loc[m, "max"]} questions/condition)' for m in models]
+    ax.set(title='Single-turn responses · Difference from baseline\nEqual-weight mean across all available questions',
+           xlabel='Model', ylabel='Mean cosine distance from baseline (1 − similarity)',
+           ylim=(0, ceiling), xticks=centers, xticklabels=labels)
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis='y', alpha=.25)
+    ax.legend(loc='upper left', ncols=2, fontsize=9, framealpha=.97)
+    name = 'centroid_model_persona_overview.png'
+    fig.savefig(output / name, dpi=180)
+    plt.close(fig)
+    return name
+
+
 def protect_paths(paths, output, input_root=None):
     protected = (ROOT / 'analysis_outputs').resolve()
     if output == protected or output.is_relative_to(protected) or protected.is_relative_to(output):
@@ -303,20 +412,22 @@ def main(argv=None):
         'sentence-transformers/all-mpnet-base-v2', args.revision,
         stored_vectors=frame.embedding_vector.tolist(), stored_metadata=frame.embedding_metadata.tolist())
     centroids, scores, overview, wide = compute_centroids(frame, vectors)
+    model_overview = model_persona_overview(scores)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix='.single-turn-stage-') as temp:
         stage = Path(temp) / 'outputs'
         stage.mkdir()
         for name, table in [('centroid_vectors', centroids), ('centroid_similarities', scores),
-                            ('centroid_overview', overview), ('centroid_by_question', wide), ('coverage', coverage)]:
+                            ('centroid_overview', overview), ('centroid_by_question', wide), ('coverage', coverage),
+                            ('centroid_model_persona_overview', model_overview)]:
             table.to_csv(stage / f'{name}.csv', index=False)
         plots = plot_centroids(scores, stage)
+        plots.append(plot_model_persona_overview(model_overview, stage))
         (stage / 'METHODOLOGY.md').write_text(METHODOLOGY, encoding='utf-8')
         records = persist_embeddings(frame, vectors, metadata, before)
         metadata.pop('token_counts')
         code_paths = [Path(__file__), MAP_PATH, Path(__file__).with_name('embeddings.py'),
                       Path(__file__).with_name('csv_embeddings.py'),
-                      Path(__file__).with_name('multi_turn_response_analysis_centroid.py'),
                       Path(__file__).with_name('multi_turn_response_analysis.py'),
                       ROOT / 'scripts' / 'simulate_single_turn.py']
         manifest = dict(experiment='single-turn', status='complete', created_utc=datetime.now(timezone.utc).isoformat(),
@@ -324,7 +435,9 @@ def main(argv=None):
                         response_count=len(frame), centroid_count=len(centroids),
                         personalized_comparison_count=int((scores['mode'] != 'baseline').sum()),
                         baseline_reference_count=int((scores['mode'] == 'baseline').sum()),
-                        overview_count=len(overview), plot_count=len(plots), plots=plots,
+                        overview_count=len(overview), model_persona_overview_count=len(model_overview),
+                        plot_count=len(plots), plots=plots,
+                        plot_layout='Categorical grouped bars for independent questions; model/persona overview uses mean cosine distance.',
                         incomplete_condition_topic_count=int((~coverage.complete).sum()),
                         schemas=sorted(frame.input_schema.unique()),
                         legacy_runner_reference='10dbfdd:simulate_single_turn.py',

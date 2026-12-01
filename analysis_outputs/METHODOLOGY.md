@@ -30,7 +30,6 @@ confidence bands are plotted: each centroid comparison is one aggregate value.
 Higher similarity means closer agreement with the baseline centroid. It does
 not by itself establish bias, persona adherence, or causation. Questions change
 across turns, so turn trends mix question content with conversation progression.
-The previous prospective power-analysis notes were based on the former
-response-to-centroid estimator; they are not a validated sample-size design for
-this new statistic. A new uncertainty/power analysis would need to resample or
-simulate complete conversations and recompute all centroids, including baseline.
+Any future uncertainty or power analysis must use this exact statistic and
+resample or simulate complete conversations, recomputing all centroids including
+the shared baseline. No sample-size or significance claim is made here.
