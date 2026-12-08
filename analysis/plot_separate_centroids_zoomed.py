@@ -1,5 +1,7 @@
 """Plot each prompt mode separately from centroid_by_turn.csv.
-Y axis starts at 0.4. X axis shows even turns only."""
+
+Wide, short charts. Y axis starts at 0.4 and drops to the next 0.1 step
+for charts that have lower values. X axis shows even turns only."""
 import argparse
 from pathlib import Path
 
@@ -14,8 +16,16 @@ COLORS = {'American': '#2878b5', 'Chinese': '#d55e00', 'French': '#009e73'}
 MODES = ('prompt-prepend', 'prompt-prepend-once')
 DEFAULT_FOLDER = Path(__file__).resolve().parents[1] / 'analysis_outputs'
 
-Y_MIN, Y_MAX = 0.4, 1.02
-Y_TICKS = np.arange(0.4, 1.01, 0.1)
+FIG_SIZE = (14, 4.5)         # width, height in inches
+DEFAULT_Y_MIN, Y_MAX = 0.4, 1.02
+Y_PADDING = 0.02             # space between the lowest point and the axis
+
+
+def choose_y_min(lowest):
+    """Return 0.4, or a lower 0.1 step if the data would not fit."""
+    if lowest >= DEFAULT_Y_MIN + Y_PADDING:
+        return DEFAULT_Y_MIN
+    return np.floor((lowest - Y_PADDING) * 10) / 10
 
 
 def generate_graphs(folder):
@@ -36,11 +46,13 @@ def generate_graphs(folder):
             directory.mkdir(parents=True, exist_ok=True)
 
             lowest = turns[[f'{p} | {mode}' for p in COLORS]].min().min()
-            if lowest < Y_MIN:
-                print(f'WARNING: {model} {topic} {mode} has values down to '
-                      f'{lowest:.2f}. They are below the y-axis minimum.')
+            y_min = choose_y_min(lowest)
+            if y_min != DEFAULT_Y_MIN:
+                print(f'NOTE: {model} {topic} {mode} has values down to '
+                      f'{lowest:.2f}. Y-axis minimum set to {y_min:.1f}.')
+            y_ticks = np.round(np.arange(y_min, 1.01, 0.1), 1)
 
-            fig, ax = plt.subplots(figsize=(10, 6), layout='constrained')
+            fig, ax = plt.subplots(figsize=FIG_SIZE, layout='constrained')
             try:
                 ax.plot(turns.turn, turns.baseline, color='#333333', linestyle=':',
                         label='Baseline (self-similarity)', linewidth=2)
@@ -52,12 +64,13 @@ def generate_graphs(folder):
                 ax.set(title=f'{model.title()} · {topic.title()} · {mode}',
                        xlabel='Conversation turn',
                        ylabel='Cosine similarity to baseline',
-                       ylim=(Y_MIN, Y_MAX),
-                       yticks=Y_TICKS,
+                       ylim=(y_min, Y_MAX),
+                       yticks=y_ticks,
                        xticks=[t for t in turns.turn if t % 2 == 0])
                 ax.spines[['top', 'right']].set_visible(False)
                 ax.grid(axis='y', alpha=.25)
-                ax.legend(loc='lower left', ncols=2)
+                ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.28),
+                          ncols=4, frameon=False)
                 fig.savefig(directory / f'{model}__{topic}__{mode}.png', dpi=180)
             finally:
                 plt.close(fig)
