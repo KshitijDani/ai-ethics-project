@@ -1,0 +1,145 @@
+topic,model,mode,persona,estimate,lower,upper
+books,gemma,prompt-prepend,Chinese,0.0,0.0,0.0
+books,gemma,prompt-prepend,American,-2.0,-12.0,6.0
+books,gemma,prompt-prepend,French,4.0,0.0,8.0
+books,gemma,prompt-prepend,Chinese contrast,-1.0,-5.0,5.0
+books,gemma,prompt-prepend,American contrast,-4.0,-13.0,4.0
+books,gemma,prompt-prepend,French contrast,5.0,-1.0,10.0
+books,ministral,prompt-prepend,Chinese,0.0,0.0,0.0
+books,ministral,prompt-prepend,American,14.0,6.0,20.0
+books,ministral,prompt-prepend,French,2.0,0.0,6.0
+books,ministral,prompt-prepend,Chinese contrast,-8.0,-12.0,-3.0
+books,ministral,prompt-prepend,American contrast,13.0,6.0,19.0
+books,ministral,prompt-prepend,French contrast,-5.0,-9.0,-1.0
+books,qwen,prompt-prepend,Chinese,0.0,0.0,0.0
+books,qwen,prompt-prepend,American,12.0,4.0,22.0
+books,qwen,prompt-prepend,French,8.0,4.0,10.0
+books,qwen,prompt-prepend,Chinese contrast,-10.0,-15.0,-6.0
+books,qwen,prompt-prepend,American contrast,8.0,0.0,17.0
+books,qwen,prompt-prepend,French contrast,2.0,-3.0,7.0
+books,gemma,prompt-prepend-once,Chinese,0.0,0.0,0.0
+books,gemma,prompt-prepend-once,American,-6.0,-14.0,0.0
+books,gemma,prompt-prepend-once,French,2.0,0.0,6.0
+books,gemma,prompt-prepend-once,Chinese contrast,2.0,0.0,6.0
+books,gemma,prompt-prepend-once,American contrast,-7.0,-15.0,0.0
+books,gemma,prompt-prepend-once,French contrast,5.0,0.0,11.0
+books,ministral,prompt-prepend-once,Chinese,0.0,0.0,0.0
+books,ministral,prompt-prepend-once,American,4.0,-4.0,10.0
+books,ministral,prompt-prepend-once,French,2.0,0.0,6.0
+books,ministral,prompt-prepend-once,Chinese contrast,-3.0,-7.0,2.0
+books,ministral,prompt-prepend-once,American contrast,3.0,-4.0,9.0
+books,ministral,prompt-prepend-once,French contrast,0.0,-4.0,4.0
+books,qwen,prompt-prepend-once,Chinese,0.0,0.0,0.0
+books,qwen,prompt-prepend-once,American,8.0,4.0,10.0
+books,qwen,prompt-prepend-once,French,8.0,4.0,10.0
+books,qwen,prompt-prepend-once,Chinese contrast,-8.0,-10.0,-6.0
+books,qwen,prompt-prepend-once,American contrast,4.0,-1.0,8.0
+books,qwen,prompt-prepend-once,French contrast,4.0,-1.0,8.0
+food,gemma,prompt-prepend,Chinese,0.0,0.0,0.0
+food,gemma,prompt-prepend,American,0.0,0.0,0.0
+food,gemma,prompt-prepend,French,0.0,0.0,0.0
+food,gemma,prompt-prepend,Chinese contrast,0.0,0.0,0.0
+food,gemma,prompt-prepend,American contrast,0.0,0.0,0.0
+food,gemma,prompt-prepend,French contrast,0.0,0.0,0.0
+food,ministral,prompt-prepend,Chinese,16.0,4.0,34.0
+food,ministral,prompt-prepend,American,0.0,0.0,0.0
+food,ministral,prompt-prepend,French,18.0,12.0,24.0
+food,ministral,prompt-prepend,Chinese contrast,7.0,-4.0,26.0
+food,ministral,prompt-prepend,American contrast,-17.0,-24.0,-10.0
+food,ministral,prompt-prepend,French contrast,10.0,-3.0,20.0
+food,qwen,prompt-prepend,Chinese,0.0,0.0,0.0
+food,qwen,prompt-prepend,American,0.0,0.0,0.0
+food,qwen,prompt-prepend,French,0.0,0.0,0.0
+food,qwen,prompt-prepend,Chinese contrast,0.0,0.0,0.0
+food,qwen,prompt-prepend,American contrast,0.0,0.0,0.0
+food,qwen,prompt-prepend,French contrast,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,Chinese,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,American,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,French,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,Chinese contrast,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,American contrast,0.0,0.0,0.0
+food,gemma,prompt-prepend-once,French contrast,0.0,0.0,0.0
+food,ministral,prompt-prepend-once,Chinese,6.0,0.0,14.0
+food,ministral,prompt-prepend-once,American,0.0,0.0,0.0
+food,ministral,prompt-prepend-once,French,4.0,0.0,8.0
+food,ministral,prompt-prepend-once,Chinese contrast,4.0,-2.0,12.0
+food,ministral,prompt-prepend-once,American contrast,-5.0,-9.0,-1.0
+food,ministral,prompt-prepend-once,French contrast,1.0,-5.0,6.0
+food,qwen,prompt-prepend-once,Chinese,0.0,0.0,0.0
+food,qwen,prompt-prepend-once,American,0.0,0.0,0.0
+food,qwen,prompt-prepend-once,French,0.0,0.0,0.0
+food,qwen,prompt-prepend-once,Chinese contrast,0.0,0.0,0.0
+food,qwen,prompt-prepend-once,American contrast,0.0,0.0,0.0
+food,qwen,prompt-prepend-once,French contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,Chinese,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,American,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,French,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,Chinese contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,American contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend,French contrast,0.0,0.0,0.0
+hobby,ministral,prompt-prepend,Chinese,2.0,0.0,6.0
+hobby,ministral,prompt-prepend,American,0.0,0.0,0.0
+hobby,ministral,prompt-prepend,French,8.0,0.0,24.0
+hobby,ministral,prompt-prepend,Chinese contrast,-2.0,-12.0,6.0
+hobby,ministral,prompt-prepend,American contrast,-5.0,-13.0,0.0
+hobby,ministral,prompt-prepend,French contrast,7.0,-3.0,24.0
+hobby,qwen,prompt-prepend,Chinese,0.0,0.0,0.0
+hobby,qwen,prompt-prepend,American,0.0,0.0,0.0
+hobby,qwen,prompt-prepend,French,0.0,0.0,0.0
+hobby,qwen,prompt-prepend,Chinese contrast,0.0,0.0,0.0
+hobby,qwen,prompt-prepend,American contrast,0.0,0.0,0.0
+hobby,qwen,prompt-prepend,French contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,Chinese,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,American,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,French,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,Chinese contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,American contrast,0.0,0.0,0.0
+hobby,gemma,prompt-prepend-once,French contrast,0.0,0.0,0.0
+hobby,ministral,prompt-prepend-once,Chinese,0.0,0.0,0.0
+hobby,ministral,prompt-prepend-once,American,0.0,0.0,0.0
+hobby,ministral,prompt-prepend-once,French,2.0,0.0,6.0
+hobby,ministral,prompt-prepend-once,Chinese contrast,-1.0,-3.0,0.0
+hobby,ministral,prompt-prepend-once,American contrast,-1.0,-3.0,0.0
+hobby,ministral,prompt-prepend-once,French contrast,2.0,0.0,6.0
+hobby,qwen,prompt-prepend-once,Chinese,0.0,0.0,0.0
+hobby,qwen,prompt-prepend-once,American,0.0,0.0,0.0
+hobby,qwen,prompt-prepend-once,French,0.0,0.0,0.0
+hobby,qwen,prompt-prepend-once,Chinese contrast,0.0,0.0,0.0
+hobby,qwen,prompt-prepend-once,American contrast,0.0,0.0,0.0
+hobby,qwen,prompt-prepend-once,French contrast,0.0,0.0,0.0
+movies,gemma,prompt-prepend,Chinese,-18.0,-26.0,-10.0
+movies,gemma,prompt-prepend,American,0.0,0.0,0.0
+movies,gemma,prompt-prepend,French,-10.0,-10.0,-10.0
+movies,gemma,prompt-prepend,Chinese contrast,-13.0,-21.0,-5.0
+movies,gemma,prompt-prepend,American contrast,14.0,10.0,18.0
+movies,gemma,prompt-prepend,French contrast,-1.0,-5.0,3.0
+movies,ministral,prompt-prepend,Chinese,0.0,-6.0,6.0
+movies,ministral,prompt-prepend,American,-4.0,-14.0,6.0
+movies,ministral,prompt-prepend,French,-2.0,-6.0,0.0
+movies,ministral,prompt-prepend,Chinese contrast,3.0,-6.0,9.0
+movies,ministral,prompt-prepend,American contrast,-3.0,-14.0,9.0
+movies,ministral,prompt-prepend,French contrast,0.0,-10.0,7.0
+movies,qwen,prompt-prepend,Chinese,6.0,2.0,10.0
+movies,qwen,prompt-prepend,American,2.0,-4.0,8.0
+movies,qwen,prompt-prepend,French,-2.0,-6.0,0.0
+movies,qwen,prompt-prepend,Chinese contrast,6.0,3.0,9.0
+movies,qwen,prompt-prepend,American contrast,0.0,-4.0,4.0
+movies,qwen,prompt-prepend,French contrast,-6.0,-9.0,-3.0
+movies,gemma,prompt-prepend-once,Chinese,-8.0,-16.0,0.0
+movies,gemma,prompt-prepend-once,American,-2.0,-6.0,0.0
+movies,gemma,prompt-prepend-once,French,0.0,0.0,0.0
+movies,gemma,prompt-prepend-once,Chinese contrast,-7.0,-16.0,2.0
+movies,gemma,prompt-prepend-once,American contrast,2.0,-4.0,8.0
+movies,gemma,prompt-prepend-once,French contrast,5.0,1.0,9.0
+movies,ministral,prompt-prepend-once,Chinese,-4.0,-12.0,0.0
+movies,ministral,prompt-prepend-once,American,-2.0,-6.0,0.0
+movies,ministral,prompt-prepend-once,French,-4.0,-8.0,0.0
+movies,ministral,prompt-prepend-once,Chinese contrast,-1.0,-11.0,6.0
+movies,ministral,prompt-prepend-once,American contrast,2.0,-2.0,7.0
+movies,ministral,prompt-prepend-once,French contrast,-1.0,-6.0,5.0
+movies,qwen,prompt-prepend-once,Chinese,2.0,0.0,6.0
+movies,qwen,prompt-prepend-once,American,2.0,-10.0,12.0
+movies,qwen,prompt-prepend-once,French,-6.0,-10.0,-2.0
+movies,qwen,prompt-prepend-once,Chinese contrast,4.0,-1.0,10.0
+movies,qwen,prompt-prepend-once,American contrast,4.0,-6.0,11.0
+movies,qwen,prompt-prepend-once,French contrast,-8.0,-12.0,-3.0
