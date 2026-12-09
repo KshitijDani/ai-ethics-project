@@ -66,7 +66,7 @@ def plot(topic, model, kind, curves, turns, folder):
     plt.close(fig)
 
 
-def main():
+def iter_interval_curves():
     frame = load_responses(discover_inputs(ROOT / 'results'))
     validate_condition_coverage(frame)
     raw, _ = embeddings.embed_responses(
@@ -74,7 +74,6 @@ def main():
         'sentence-transformers/all-mpnet-base-v2', stored_vectors=frame.embedding_vector.tolist(),
         stored_metadata=frame.embedding_metadata.tolist())
     vectors = embeddings.normalize_vectors(raw)
-    output = ROOT / 'analysis_outputs'
     for (model, filename), group in frame.groupby(['model', 'question_file_name']):
         topic = Path(filename).stem.removeprefix('questions_')
         weights, frequencies = run_weights(group.run_number.nunique())
@@ -91,6 +90,12 @@ def main():
                 curves[mode][persona] = intervals(similarity, frequencies, observed)
                 scores.append(similarity)
             curves['difference'][persona] = intervals(scores[0] - scores[1], frequencies, observed)
+        yield topic, model, turns, curves
+
+
+def main():
+    output = ROOT / 'analysis_outputs'
+    for topic, model, turns, curves in iter_interval_curves():
         for mode in MODES:
             plot(topic, model, mode, curves[mode], turns, output / 'similarity_intervals' / mode)
         plot(topic, model, 'difference', curves['difference'], turns, output / 'paired_differences')
