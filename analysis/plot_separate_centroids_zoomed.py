@@ -16,8 +16,8 @@ COLORS = {'American': '#2878b5', 'Chinese': '#d55e00', 'French': '#009e73'}
 MODES = ('prompt-prepend', 'prompt-prepend-once')
 DEFAULT_FOLDER = Path(__file__).resolve().parents[1] / 'analysis_outputs'
 
-FIG_SIZE = (14, 4.5)         # width, height in inches
-DEFAULT_Y_MIN, Y_MAX = 0.2, 1.02
+FIG_SIZE = (15, 4)         # width, height in inches
+DEFAULT_Y_MIN, Y_MAX = 0.25, 1.02
 Y_PADDING = 0.02             # space between the lowest point and the axis
 
 
