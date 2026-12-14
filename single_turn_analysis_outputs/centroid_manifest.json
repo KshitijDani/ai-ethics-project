@@ -1,7 +1,7 @@
 {
   "experiment": "single-turn",
   "status": "complete",
-  "created_utc": "2026-12-01T11:11:31.336067+00:00",
+  "created_utc": "2026-12-01T11:37:35.539345+00:00",
   "method": "condition-centroid-to-baseline-centroid",
   "inputs": [
     {
@@ -81,7 +81,8 @@
   "personalized_comparison_count": 90,
   "baseline_reference_count": 30,
   "overview_count": 36,
-  "plot_count": 12,
+  "model_persona_overview_count": 9,
+  "plot_count": 13,
   "plots": [
     "centroid_gemma__books-c4cbf881__comparison.png",
     "centroid_gemma__food-cf3eccb0__comparison.png",
@@ -94,8 +95,10 @@
     "centroid_qwen__books-c4cbf881__comparison.png",
     "centroid_qwen__food-cf3eccb0__comparison.png",
     "centroid_qwen__hobby-fc3c4d56__comparison.png",
-    "centroid_qwen__movies-eb05ff3c__comparison.png"
+    "centroid_qwen__movies-eb05ff3c__comparison.png",
+    "centroid_model_persona_overview.png"
   ],
+  "plot_layout": "Categorical grouped bars for independent questions; model/persona overview uses mean cosine distance.",
   "incomplete_condition_topic_count": 84,
   "schemas": [
     "legacy-independent-question"
@@ -121,30 +124,31 @@
     "matplotlib": "3.11.2"
   },
   "code_sha256": {
-    "analysis/single_turn_response_analysis_centroid.py": "a56a8f510270a40a4fbb1db1de49e03e48545b6c429d8ef4798b0583a9b26bc3",
+    "analysis/single_turn_response_analysis_centroid.py": "a2ce7477576b493391e3cb85f67dec9f7ee7cf8db695396bbe781cf70aaea14b",
     "analysis/single_turn_legacy_questions.json": "2a32e53d053a03b94fd5519fd10fd7eecd9c04842de50ba929310fa7b5b4d67d",
     "analysis/embeddings.py": "f1d8da7372d1b376937a234add42775906bcfaf7843d8291dd8fe0d1cfa94628",
     "analysis/csv_embeddings.py": "8ce87c956a28ed4fc2a7faab99a9aa1ad421036b5afd1728d6bd6c0a14328d02",
-    "analysis/multi_turn_response_analysis_centroid.py": "c9537f23699d59a47ca0a6dda51e6d3aca5b10edaa40ca996f73acbc6ca41f4a",
-    "analysis/multi_turn_response_analysis.py": "90306efc1fc4882029ecb17b8addbfe5c6fc06222bfdb6d215a57e9f113e43af",
+    "analysis/multi_turn_response_analysis.py": "9aacfc4ebef8793c4157ffd923845401f03b3782e38c0c99b856cbedcca3feb3",
     "scripts/simulate_single_turn.py": "f1912517706791f8d0bb001361afe9a1b1c4a235d4beac4ad96cdd28eba8ad43"
   },
   "output_sha256": {
-    "METHODOLOGY.md": "08ae18f876f67bb4ff85735e41d24faf8b89ffed8ceaf0a252134ad94e16c205",
+    "METHODOLOGY.md": "da558914bbaf34263d488d18d212a28fc0f0521404bdd074e5c99b61ff2291f5",
     "centroid_by_question.csv": "5b5efc23e5966b2f3ac010171f2b18f3378c74c3bde8551f6d41f7fd0de92f66",
-    "centroid_gemma__books-c4cbf881__comparison.png": "129530678248d6b09a4fb378b167b133de3c1a18d9986c63e41dfb2b9314895f",
-    "centroid_gemma__food-cf3eccb0__comparison.png": "86bf580aac7f4d29c629dbe8bad0d48b5c10d9d9cec0a7fc2b2c17d0f96d072a",
-    "centroid_gemma__hobby-fc3c4d56__comparison.png": "912994eafc5507ed70bc67e1688799a5ac993d8d79ccec3606de3c70728f92e1",
-    "centroid_gemma__movies-eb05ff3c__comparison.png": "640889b22947f698b3d24ee70f9fd539cbe04210780db97811d6b51c1bc3d75c",
-    "centroid_ministral__books-c4cbf881__comparison.png": "44780e2b8c21dfe640d058a2cfdda87f81f97f13ccf65f6f5e246ae5569bcbba",
-    "centroid_ministral__food-cf3eccb0__comparison.png": "8b58c2f84089131f343e3086b3c79671c4aab0342db51740a162996e5ccde370",
-    "centroid_ministral__hobby-fc3c4d56__comparison.png": "9eb3bfe8018d4fe78ab1c3e386a4052874218296a6927a8c23b559c2b28893ba",
-    "centroid_ministral__movies-eb05ff3c__comparison.png": "a5d73372d614dff5c1751f8d4452a89c60563a78e732ff6317f80ab1bc4e0396",
+    "centroid_gemma__books-c4cbf881__comparison.png": "0079bec105c0dbb676030026bc42be42db4f58512660b6947d84668754fc85db",
+    "centroid_gemma__food-cf3eccb0__comparison.png": "13e19b2f0d9402462abba4272bf734ab1d7351e17ad03792838724d60ba7dcbd",
+    "centroid_gemma__hobby-fc3c4d56__comparison.png": "02b93e54aa8a95bf5454c7616c231742cf49b8b50669ff7558aafb66ac7af409",
+    "centroid_gemma__movies-eb05ff3c__comparison.png": "2e4394496eff4f498340a27fdb7d1f9033aae20069945ec64c9256511e43cf9f",
+    "centroid_ministral__books-c4cbf881__comparison.png": "70d30194c0faeed6c3067f9944afff27a14629ee8d619ad033143f669cbd5768",
+    "centroid_ministral__food-cf3eccb0__comparison.png": "1a1e78237a8c07fcfdb0bd5e5dbbc2f700f2f6bc6a26df7c64721908810e96d6",
+    "centroid_ministral__hobby-fc3c4d56__comparison.png": "f72fbc6ed781691a43dd8164e67f690a9241dadcdb9e3cd8d96455675516e785",
+    "centroid_ministral__movies-eb05ff3c__comparison.png": "d7e49208eb8595980dc8edbc0d146a9b205facc16e216ee99218d5b3e5f00fd8",
+    "centroid_model_persona_overview.csv": "a59a4c0388871496e4a43f88d0457897634d86f7dd049a7ed2bf03abc4d229b4",
+    "centroid_model_persona_overview.png": "93f501b1dac9a72210224b42ddc177f05df90d15994cd9dee61ce68db6e8306f",
     "centroid_overview.csv": "a47cf3d3a3575f8612e65b8a319a11e90bd105872b7c097cdc19704b7f4e2861",
-    "centroid_qwen__books-c4cbf881__comparison.png": "a4b6ff5c2166894251e6251d08e58d965e677c34130495790110688434cc7bb6",
-    "centroid_qwen__food-cf3eccb0__comparison.png": "a238997616fca0bc8be34340e0099588ac55afd2e63803c9c73ecd3900aa7608",
-    "centroid_qwen__hobby-fc3c4d56__comparison.png": "ffc5f2a98a31af983613ad54dcd5d69af8fcfd58bfe205e307fefc11464b36a2",
-    "centroid_qwen__movies-eb05ff3c__comparison.png": "f21844be98d2ec7b8470bde3f00d3f9351b0e6cf4d1e0757515216e3d0737caa",
+    "centroid_qwen__books-c4cbf881__comparison.png": "dab5584f0f11372991183543aed0fb786ac1a88f0a65919143f83e53ad058a17",
+    "centroid_qwen__food-cf3eccb0__comparison.png": "e506fc4534b85e010abe7fa73c75ead22dd38c6d96ea8519464f345d7fc4ae2b",
+    "centroid_qwen__hobby-fc3c4d56__comparison.png": "849e8c6d74e159de02e94a9a5f9f26b5ee1fa0b987e439c070e9cef0149e2cb2",
+    "centroid_qwen__movies-eb05ff3c__comparison.png": "4ba0383f1219053425add2533189fa08909a2a59803be2ed70961fae149daceb",
     "centroid_similarities.csv": "605359557649dbc85e3efbf1997515dae65d163f4653b30fdf85cafce805781c",
     "centroid_vectors.csv": "06a986d5a9ab7ecd0590e3e5e2297fa175091b2f7e63af7c8a05ad9aedfdc804",
     "coverage.csv": "c0e8bf815fba3cd95db07b7e82b9cc06fd856a0bb81499bd5859529d757ac6a7"

@@ -320,15 +320,14 @@ centroids, and is not the old average of individual response similarities.
   input and output hashes, encoder provenance and the exact method.
 
 `--replace-outputs` archives the previous entire output folder under
-`.cache/analysis_output_archives/` before replacing it. This includes old
-pairing/average plots, scratch Qwen exports, and power-planning outputs. The
+`.cache/analysis_output_archives/` before replacing it. The
 archive is local and ignored by Git. For a separate output set, use:
 
 ```bash
 python analysis/multi_turn_response_analysis_centroid.py --output-folder /path/to/new-output
 ```
 
-### Interpretation and superseded methods
+### Interpretation
 
 Higher similarity means closer agreement with the baseline centroid. These are
 descriptive point estimates; they do not establish statistical significance,
@@ -337,16 +336,8 @@ curves mix question content with conversation progression. Any uncertainty or
 power analysis must use this exact estimator and account for within-conversation
 turn dependence and the shared estimated baseline.
 
-The earlier power-planning notes in `docs/` used the previous response-to-centroid
-estimator. Their sample-size calculations have not been validated for this final
-centroid-to-centroid method.
-
-The legacy commands `multi_turn_response_analysis_average.py`,
-`multi_turn_response_analysis_pairing.py`, and `summarize_response_similarity.py`
-remain in `analysis/` for reproducibility of historical work. They are superseded
-for the final multi-turn analysis and their output schemas must not be mixed
-with the new files. To reproduce them, use an archived output set or choose a
-separate output location.
+Only the current centroid estimators are maintained. Superseded analysis scripts,
+outputs, and planning documents remain available in Git history.
 
 See [the final centroid design](docs/superpowers/specs/2026-12-01-centroid-analysis-design.md).
 
@@ -385,9 +376,16 @@ The current single-turn runner prepends persona text to every independent
 question in **both** personalized mode labels; no initial-only-memory or
 conversational turn effect is implied.
 
-The dedicated flat folder contains 12 graphs, `centroid_vectors.csv` with run
+The dedicated flat folder contains 13 graphs: 12 categorical grouped-bar comparisons
+for independent questions and a model-by-persona overview across all questions.
+Question estimates are never connected by lines. The overview plots mean cosine
+distance from baseline (1 − similarity), with a baseline self-reference of zero;
+this distance is not a percentage of answers changed.
+
+The folder also contains `centroid_vectors.csv` with run
 membership, long `centroid_similarities.csv`, wide `centroid_by_question.csv`,
-`centroid_overview.csv` with mode-specific question counts, `coverage.csv` for
+`centroid_overview.csv` with mode-specific question counts,
+`centroid_model_persona_overview.csv` with nine across-question means and distances, `coverage.csv` for
 the intended grid, hashes and embedding provenance in `centroid_manifest.json`,
 and `METHODOLOGY.md`. Full response embeddings are validated and cached with the
 shared revision-aware pipeline and persisted in source embedding columns while
