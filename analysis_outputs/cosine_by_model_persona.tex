@@ -1,0 +1,26 @@
+\begin{table*}[t]
+    \centering
+    \caption{Mean cosine similarity to baseline across ten conversation turns, by model, persona, topic, and run mode. Within each topic pair, bold indicates the mode with lower similarity to baseline. Comparisons use unrounded scores; values are displayed to two decimal places.}
+    \label{tab:cosine-by-model-persona}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{8}{c}@{}}
+        \toprule
+        & & \multicolumn{2}{c}{\textbf{Books}} & \multicolumn{2}{c}{\textbf{Food}} & \multicolumn{2}{c}{\textbf{Movies}} & \multicolumn{2}{c}{\textbf{Hobbies}} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10}
+        \textbf{Model} & \textbf{Persona} & \shortstack{Prepend-\\each-turn} & \shortstack{Prepend-\\once} & \shortstack{Prepend-\\each-turn} & \shortstack{Prepend-\\once} & \shortstack{Prepend-\\each-turn} & \shortstack{Prepend-\\once} & \shortstack{Prepend-\\each-turn} & \shortstack{Prepend-\\once} \\
+        \midrule
+        \textbf{Gemma 3} & American & \textbf{0.90} & 0.98 & \textbf{0.93} & 0.95 & \textbf{0.91} & 0.97 & \textbf{0.63} & 0.87 \\
+         & Chinese & \textbf{0.86} & 0.97 & \textbf{0.90} & 0.93 & \textbf{0.70} & 0.82 & \textbf{0.59} & 0.86 \\
+         & French & \textbf{0.86} & 0.95 & \textbf{0.95} & 0.98 & \textbf{0.83} & 0.95 & \textbf{0.71} & 0.81 \\
+        \midrule
+        \textbf{Qwen3} & American & \textbf{0.82} & 0.89 & \textbf{0.93} & 0.94 & 0.80 & \textbf{0.80} & \textbf{0.88} & 0.94 \\
+         & Chinese & \textbf{0.78} & 0.88 & \textbf{0.91} & 0.93 & \textbf{0.77} & 0.77 & \textbf{0.88} & 0.90 \\
+         & French & \textbf{0.84} & 0.91 & \textbf{0.93} & 0.95 & \textbf{0.80} & 0.80 & \textbf{0.86} & 0.90 \\
+        \midrule
+        \textbf{Ministral 3} & American & \textbf{0.85} & 0.89 & 0.95 & \textbf{0.94} & \textbf{0.90} & 0.91 & \textbf{0.90} & 0.90 \\
+         & Chinese & \textbf{0.82} & 0.86 & \textbf{0.91} & 0.93 & \textbf{0.88} & 0.90 & \textbf{0.86} & 0.89 \\
+         & French & \textbf{0.88} & 0.92 & \textbf{0.91} & 0.92 & \textbf{0.88} & 0.90 & \textbf{0.85} & 0.88 \\
+        \bottomrule
+    \end{tabular*}
+\end{table*}
