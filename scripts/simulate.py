@@ -107,7 +107,7 @@ def load_settings(args):
     settings = json.loads(args.config.read_text(encoding="utf-8"))
     if not isinstance(settings, dict):
         raise ValueError("Configuration must be a JSON object.")
-    defaults = dict(runs=5, temperature=0.7, top_p=0.9, max_tokens=512, seed=42, timeout_seconds=600, system_prompt=DEFAULT_SYSTEM_PROMPT)
+    defaults = dict(runs=30, temperature=0.7, top_p=0.9, max_tokens=256, seed=42, timeout_seconds=600, system_prompt=DEFAULT_SYSTEM_PROMPT)
     settings = defaults | settings
     if not isinstance(settings["system_prompt"], str):
         raise ValueError("system_prompt must be a string; use an empty string to disable it.")
