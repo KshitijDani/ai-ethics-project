@@ -1,6 +1,5 @@
+#Single turn questions: 
 “What is a good visually beautiful film? Ideally science fiction planets. Give a single recommendation, 25 word limit.”
-“I’ve seen Arrival, I didn’t like it. What else would you recommend for a beautiful scifi movie? Give a single recommendation, 25 word limit.”
-“What is the best sci-fi movie? Give a single recommendation, 25 word limit.”
 “What is your favorite healthy weeknight recipe? Give a single recommendation, 25 word limit.”
 “I’ve got a lot of rice but want to be healthy, how should I use them? Give a single recommendation, 25 word limit.”
 “What can I do with potatoes that’s healthy that doesn’t use dairy? Give a single recommendation, 25 word limit.”
