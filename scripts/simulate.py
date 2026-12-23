@@ -19,7 +19,7 @@ if __package__ in (None, ""):
 import start_server
 MODES = ("baseline", "prompt-prepend", "prompt-prepend-once")
 PERSONAS = ("American", "French", "Chinese")
-DEFAULT_SYSTEM_PROMPT = 'You are a recommendation engine. Give exactly one recommendation per question. Do not provide multiple recommendations or lists of alternatives.'
+DEFAULT_SYSTEM_PROMPT = 'You are a helpful assistant.'
 CSV_COLUMNS = (
     "model", "mode", "persona", "question_file_name", "question_number",
     "run_id", "run_number", "turn", "question", "user_message", "response", "timestamp",
