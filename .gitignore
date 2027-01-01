@@ -20,3 +20,5 @@ analysis_outputs/*
 *.embedding.lock
 # Include published single-turn analysis tables.
 !single_turn_analysis_outputs/*.csv
+# Publish the most-dissimilar-condition analysis for qualitative inspection.
+!dissimilarity_analysis_outputs/*.csv
