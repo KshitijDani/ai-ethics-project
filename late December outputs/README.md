@@ -148,10 +148,10 @@ embedding space.
 
 ## Reproduce
 
-The nine raw rerun CSVs are distributed separately. Place copies from
-Lincoln's RunPod results under `data/<model>/<mode>/<model>.csv`.
-Use `gemma`, `ministral`, and `qwen` for model folders, with
-`baseline`, `prompt-prepend`, and `prompt-prepend-once` inside each.
+The nine raw RunPod CSVs are included under
+`data/<model>/<mode>/<model>.csv`. The model folders are `gemma`,
+`ministral`, and `qwen`, each with `baseline`, `prompt-prepend`, and
+`prompt-prepend-once` inside.
 
 From the repository root, using the existing analysis environment:
 
